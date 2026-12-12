@@ -66,7 +66,7 @@ export const weddingData = {
     inviterName: 'श्री मूलाराम पुत्र स्व. श्री पीरारामजी सुथार (कुलरिया परिवार)',
     venueLabel: 'आमंत्रण स्थल',
     venueAddress: 'मु.पो. निम्बा की ढाणी, बाड़मेर (राज.)',
-    venueMapsUrl: 'https://maps.google.com/?q=Nimba+Ki+Dhani+Barmer+Rajasthan',
+    venueMapsUrl: 'https://maps.app.goo.gl/9UgpkXQE6y5VCZY38',
     firmLabel: 'प्रतिष्ठान',
     firmName: 'जय भवानी फर्नीचर, नवसारी',
   },
