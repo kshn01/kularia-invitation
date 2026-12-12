@@ -1,43 +1,12 @@
-# Astro Starter Kit: Minimal
+# शुभ विवाह निमंत्रण — किशन एवं सरिता (कुलरिया परिवार)
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Astro 7, Tailwind CSS v4 और GitHub Pages (`withastro/action@v6`) पर आधारित **राजस्थानी शाही शैली (प्राथमिक हिन्दी)** डिजिटल विवाह पत्रिका।
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## संरचना एवं UX सिद्धांत
 
-## 🚀 Project Structure
+- **संतुलित एकल-पृष्ठ पठन प्रवाह ([`index.astro`](src/pages/index.astro))**: स्वागत, अभिमंत्रण पत्रिका, मांगलिक कार्यक्रम सारणी, स्वजन एवं पारिवारिक विवरण, तथा आमंत्रित स्थल व संपर्क सूत्र। `?to=नाम` पैरामीटर द्वारा व्यक्तिगत स्वागत प्रदर्शित किया जा सकता है (उदा. `?to=आदरणीय_मामाजी_एवं_सलुण_परिवार`)।
+- **सार्वभौमिक रिस्पॉन्सिव डिज़ाइन**: मोबाइल, टैबलेट, डेस्कटॉप और सभी ब्राउज़र ज़ूम स्तरों के लिए सहज लेआउट व पठनीय देवनागरी टाइपोग्राफी।
 
-Inside of your Astro project, you'll see the following folders and files:
+## विवरण व तिथियाँ अपडेट करना
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+सभी नाम, कार्यक्रम, स्वजन सूची, स्थान व संपर्क सूत्र [`src/data/wedding.ts`](src/data/wedding.ts) में हैं।

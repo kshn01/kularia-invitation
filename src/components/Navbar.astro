@@ -1,0 +1,21 @@
+---
+import { weddingData } from '../data/wedding';
+---
+
+<!-- Thin Sticky Top Bar -->
+<header class="sticky top-0 z-40 border-b border-brass/25 bg-indigo-royal/88 backdrop-blur-lg text-sandstone pt-[env(safe-area-inset-top)]">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-11 md:h-12 flex items-center justify-between gap-3">
+    <a
+      href="#top"
+      class="inline-flex items-center min-w-0 py-1 rounded-lg pr-2"
+    >
+      <span class="font-display text-sm sm:text-base font-semibold text-sandstone truncate">
+        {weddingData.couple.groomFirst} <span class="text-brass-bright font-normal">संग</span> {weddingData.couple.brideFirst}
+      </span>
+    </a>
+
+    <span class="text-xs sm:text-[13px] font-medium text-brass-bright shrink-0">
+      {weddingData.couple.shortDateDisplay}
+    </span>
+  </div>
+</header>

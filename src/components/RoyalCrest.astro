@@ -1,0 +1,105 @@
+---
+interface Props {
+  monogram?: string;
+  size?: 'sm' | 'md' | 'lg' | 'hero';
+  tone?: 'brass' | 'indigo';
+}
+
+const { monogram = 'KS', size = 'md', tone = 'brass' } = Astro.props;
+const sizeClasses = {
+  sm: 'w-11 h-11',
+  md: 'w-20 h-20',
+  lg: 'w-28 h-28',
+  hero: 'w-16 h-16 sm:w-20 sm:h-20',
+}[size];
+const strokeColor = tone === 'brass' ? '#D4A857' : '#0D1B2A';
+const accentColor = tone === 'brass' ? '#F0CE86' : '#1C3554';
+const textColor = tone === 'brass' ? '#E5BF78' : '#0D1B2A';
+---
+
+<div class={`relative inline-flex items-center justify-center shrink-0 ${sizeClasses}`} aria-hidden="true">
+  <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+    <!-- Top Rajputana crown / kalash finial seated above top vertex -->
+    <path
+      d="M53 11L56 5.5L60 8.5L64 5.5L67 11"
+      stroke={accentColor}
+      stroke-width="1.35"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="60" cy="3" r="1.6" fill={accentColor} />
+
+    <!-- Outer 8-pointed Rajwada star (two overlapping 68x68 squares) -->
+    <rect
+      x="26"
+      y="26"
+      width="68"
+      height="68"
+      rx="3"
+      stroke={strokeColor}
+      stroke-width="1.35"
+      stroke-opacity="0.85"
+    />
+    <rect
+      x="26"
+      y="26"
+      width="68"
+      height="68"
+      rx="3"
+      transform="rotate(45 60 60)"
+      stroke={strokeColor}
+      stroke-width="1.35"
+      stroke-opacity="0.85"
+    />
+
+    <!-- Lotus / Padma petal ring (8 petals meeting the inner medallion cleanly) -->
+    <g stroke={accentColor} stroke-width="1.05" stroke-opacity="0.7">
+      <path d="M60 16C63 22 63 28 60 33C57 28 57 22 60 16Z" fill={strokeColor} fill-opacity="0.14" />
+      <path d="M60 104C63 98 63 92 60 87C57 92 57 98 60 104Z" fill={strokeColor} fill-opacity="0.14" />
+      <path d="M16 60C22 57 28 57 33 60C28 63 22 63 16 60Z" fill={strokeColor} fill-opacity="0.14" />
+      <path d="M104 60C98 57 92 57 87 60C92 63 98 63 104 60Z" fill={strokeColor} fill-opacity="0.14" />
+      <path d="M29 29C35 31.4 39.2 35.6 40.9 40.9C35.6 39.2 31.4 35 29 29Z" />
+      <path d="M91 29C88.6 35 84.4 39.2 79.1 40.9C80.8 35.6 85 31.4 91 29Z" />
+      <path d="M29 91C31.4 85 35.6 80.8 40.9 79.1C39.2 84.4 35 88.6 29 91Z" />
+      <path d="M91 91C85 88.6 80.8 84.4 79.1 79.1C84.4 80.8 88.6 85 91 91Z" />
+    </g>
+
+    <!-- Royal circular inner medallion framing the monogram -->
+    <circle
+      cx="60"
+      cy="60"
+      r="27"
+      fill={tone === 'brass' ? '#0D1B2A' : '#FBF7F0'}
+      fill-opacity="0.78"
+      stroke={strokeColor}
+      stroke-width="1.4"
+    />
+    <circle
+      cx="60"
+      cy="60"
+      r="23"
+      stroke={accentColor}
+      stroke-width="0.85"
+      stroke-opacity="0.55"
+      stroke-dasharray="2 2.5"
+    />
+
+    <!-- Centered monogram inside SVG coordinate space (optical cap-height centering) -->
+    <text
+      x="60"
+      y="67"
+      text-anchor="middle"
+      fill={textColor}
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="20"
+      font-weight="600"
+    >
+      {monogram}
+    </text>
+
+    <!-- Cardinal jewel accents at side & bottom star tips -->
+    <circle cx="8" cy="60" r="1.6" fill={accentColor} />
+    <circle cx="112" cy="60" r="1.6" fill={accentColor} />
+    <circle cx="60" cy="112" r="1.6" fill={accentColor} />
+  </svg>
+</div>

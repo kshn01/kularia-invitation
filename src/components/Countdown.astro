@@ -1,0 +1,79 @@
+---
+interface Props {
+  targetIso: string;
+}
+
+const { targetIso } = Astro.props;
+---
+
+<!-- Shows live countdown automatically when targetIso is in the future; stays cleanly hidden for past dates so no empty gap or 00:00 zeros appear -->
+<div
+  hidden
+  class="w-full max-w-sm sm:max-w-md mx-auto grid grid-cols-4 gap-2 sm:gap-3"
+  data-countdown={targetIso}
+  aria-label="शुभ विवाह समय गणना"
+>
+  <div class="rounded-xl border border-brass/30 bg-indigo-mehran/75 backdrop-blur-sm py-2.5 px-1 text-center">
+    <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="days">--</span>
+    <span class="block text-xs sm:text-[13px] text-sandstone/85 mt-0.5">दिन</span>
+  </div>
+  <div class="rounded-xl border border-brass/30 bg-indigo-mehran/75 backdrop-blur-sm py-2.5 px-1 text-center">
+    <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="hours">--</span>
+    <span class="block text-xs sm:text-[13px] text-sandstone/85 mt-0.5">घंटे</span>
+  </div>
+  <div class="rounded-xl border border-brass/30 bg-indigo-mehran/75 backdrop-blur-sm py-2.5 px-1 text-center">
+    <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="minutes">--</span>
+    <span class="block text-xs sm:text-[13px] text-sandstone/85 mt-0.5">मिनट</span>
+  </div>
+  <div class="rounded-xl border border-brass/30 bg-indigo-mehran/75 backdrop-blur-sm py-2.5 px-1 text-center">
+    <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="seconds">--</span>
+    <span class="block text-xs sm:text-[13px] text-sandstone/85 mt-0.5">सेकंड</span>
+  </div>
+</div>
+
+<script>
+  let countdownInterval: number | undefined;
+
+  function initCountdowns() {
+    if (countdownInterval) window.clearInterval(countdownInterval);
+
+    const containers = document.querySelectorAll<HTMLElement>('[data-countdown]');
+    if (!containers.length) return;
+
+    const update = () => {
+      const now = Date.now();
+      containers.forEach((el) => {
+        const targetStr = el.dataset.countdown;
+        if (!targetStr) return;
+        const diff = new Date(targetStr).getTime() - now;
+
+        if (diff <= 0) {
+          el.hidden = true;
+          return;
+        }
+
+        el.hidden = false;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        const setUnit = (unit: string, value: number) => {
+          const node = el.querySelector(`[data-unit="${unit}"]`);
+          if (node) node.textContent = String(value).padStart(2, '0');
+        };
+
+        setUnit('days', days);
+        setUnit('hours', hours);
+        setUnit('minutes', minutes);
+        setUnit('seconds', seconds);
+      });
+    };
+
+    update();
+    countdownInterval = window.setInterval(update, 1000);
+  }
+
+  initCountdowns();
+</script>

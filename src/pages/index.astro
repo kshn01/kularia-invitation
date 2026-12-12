@@ -1,16 +1,248 @@
 ---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RoyalCrest from '../components/RoyalCrest.astro';
+import Countdown from '../components/Countdown.astro';
+import JaaliDivider from '../components/JaaliDivider.astro';
+import KalashEmblem from '../components/KalashEmblem.astro';
+import ManglikSarni from '../components/ManglikSarni.astro';
+import FamilyDirectory from '../components/FamilyDirectory.astro';
+import { weddingData } from '../data/wedding';
+
+import heroPalace from '../assets/jodhpur-palace-hero.jpg';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <!-- १. मुख्य स्वागत -->
+  <section class="hero-section relative overflow-hidden bg-indigo-royal text-sandstone min-h-[calc(100svh-2.75rem)] md:min-h-[calc(100svh-3rem)] flex items-center">
+    <Image
+      src={heroPalace}
+      alt="राजस्थान के शाही बलुआ पत्थर महल के आंगन का संध्या दृश्य"
+      widths={[640, 1280, 1920]}
+      sizes="100vw"
+      loading="eager"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-35"
+    />
+
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-indigo-royal/88 via-indigo-royal/72 to-indigo-royal/96"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 text-center flex flex-col items-center gap-4 sm:gap-5">
+      <!-- मंगलाचरण -->
+      <p class="font-display text-base sm:text-lg font-semibold text-brass-bright">
+        {weddingData.auspicious.om}
+      </p>
+
+      <!-- शाही मोहर व निमंत्रण शीर्षक -->
+      <div class="flex flex-col items-center gap-2 max-w-full">
+        <RoyalCrest monogram={weddingData.couple.monogram} size="hero" tone="brass" />
+        <p id="hero-guest-badge" class="text-sm sm:text-base text-sandstone-warm font-medium break-words">
+          सस्नेह आमंत्रण · आप सपरिवार सादर आमंत्रित हैं
+        </p>
+        <p class="text-xs sm:text-sm text-brass-bright font-semibold">
+          {weddingData.auspicious.headerTitle} निमंत्रण
+        </p>
+        <h1 class="font-display hero-couple-heading font-bold text-sandstone pt-1">
+          {weddingData.couple.groomFull}
+          <span class="flex items-center justify-center gap-3 text-base sm:text-lg text-brass-bright font-normal my-1.5">
+            <span class="h-px w-8 bg-brass/50" aria-hidden="true"></span>
+            <span>संग</span>
+            <span class="h-px w-8 bg-brass/50" aria-hidden="true"></span>
+          </span>
+          {weddingData.couple.brideFull}
+        </h1>
+      </div>
+
+      <!-- तिथि व पंचांग -->
+      <div class="w-full max-w-md border-y border-brass/25 py-2.5 space-y-0.5">
+        <p class="font-display text-base sm:text-lg font-semibold text-sandstone">
+          {weddingData.couple.mainWeddingDateDisplay}
+        </p>
+        <p class="text-[13px] sm:text-sm text-sandstone-warm/90">
+          {weddingData.couple.tithiDisplay}
+        </p>
+      </div>
+
+      <Countdown targetIso={weddingData.couple.countdownTargetIso} />
+
+      <div>
+        <a
+          href="#patrika"
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-brass to-brass-bright text-indigo-royal font-bold text-base shadow-lg hover:brightness-105 active:scale-[0.98] transition-all min-h-[48px]"
+        >
+          <span>निमंत्रण कार्ड पढ़ें</span>
+          <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- २. अभिमंत्रण पत्रिका -->
+  <section id="patrika" class="patrika-surface jaali-pattern py-12 sm:py-20 px-4 sm:px-6 lg:px-8 scroll-mt-11 md:scroll-mt-12">
+    <div class="max-w-4xl mx-auto royal-frame bg-sandstone-soft/95 rounded-2xl px-4 py-8 sm:px-10 md:px-12 sm:py-12 text-center shadow-[0_20px_50px_rgba(13,27,42,0.07)]">
+      <div class="flex flex-col lg:flex-row items-center justify-center gap-x-5 gap-y-1 text-[clamp(0.6rem,2.5vw,0.875rem)] lg:text-[13px] font-medium text-brass-muted mb-6">
+        <div class="flex items-center justify-center gap-x-2.5 sm:gap-x-5 whitespace-nowrap">
+          <span>{weddingData.auspicious.invocations[0]}</span>
+          <span>{weddingData.auspicious.invocations[1]}</span>
+        </div>
+        <div class="flex items-center justify-center gap-x-2.5 sm:gap-x-5 whitespace-nowrap">
+          <span>{weddingData.auspicious.invocations[2]}</span>
+          <span>{weddingData.auspicious.invocations[3]}</span>
+        </div>
+      </div>
+
+      <div class="flex justify-center mb-4 sm:mb-5">
+        <KalashEmblem />
+      </div>
+
+      <p class="font-display text-base sm:text-xl text-sindoor font-semibold leading-relaxed max-w-xl mx-auto whitespace-pre-line">
+        {weddingData.auspicious.ganeshVandana}
+      </p>
+
+      <JaaliDivider className="my-6 sm:my-8" />
+
+      <p class="text-base sm:text-lg leading-relaxed text-ink max-w-2xl mx-auto">
+        {weddingData.auspicious.blessingsText}
+      </p>
+
+      <!-- वर एवं वधू पक्ष -->
+      <div class="mt-8 sm:mt-9 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 text-center">
+        <div class="rounded-xl border border-brass/30 bg-sandstone/85 p-5 sm:p-6 space-y-2 min-w-0">
+          <p class="text-sm font-semibold text-brass-muted">
+            {weddingData.couple.groomTitle} पक्ष
+          </p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-indigo-royal">
+            {weddingData.couple.groomFull}
+          </h2>
+          <p class="text-base text-ink leading-relaxed">
+            {weddingData.couple.groomParents}
+          </p>
+          <p class="text-sm sm:text-base text-ink-muted pt-1">
+            {weddingData.couple.groomHouse}
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-brass/30 bg-sandstone/85 p-5 sm:p-6 space-y-2 min-w-0">
+          <p class="text-sm font-semibold text-brass-muted">
+            {weddingData.couple.brideTitle} पक्ष
+          </p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-indigo-royal">
+            {weddingData.couple.brideFull}
+          </h2>
+          <p class="text-base text-ink leading-relaxed">
+            {weddingData.couple.brideParents}
+          </p>
+          <p class="text-sm sm:text-base text-ink-muted pt-1">
+            {weddingData.couple.brideHouse}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ३. मांगलिक कार्यक्रम सारणी -->
+  <section id="karyakram" class="indigo-palace-surface text-sandstone py-12 sm:py-20 px-4 sm:px-6 lg:px-8 border-y border-brass/30 scroll-mt-11 md:scroll-mt-12">
+    <div class="max-w-4xl mx-auto">
+      <ManglikSarni />
+    </div>
+  </section>
+
+  <!-- ४. स्वजन एवं पारिवारिक विवरण (सभी नाम सीधे खुले हुए) -->
+  <section id="swajan" class="patrika-surface py-12 sm:py-20 px-4 sm:px-6 lg:px-8 scroll-mt-11 md:scroll-mt-12">
+    <div class="max-w-4xl mx-auto space-y-8 sm:space-y-10">
+      <div class="text-center space-y-2">
+        <p class="text-sm font-semibold text-brass-muted">
+          कुलरिया एवं आत्मीय स्वजन
+        </p>
+        <h2 class="font-display section-heading font-bold text-indigo-royal">
+          स्वजन एवं पारिवारिक विवरण
+        </h2>
+      </div>
+
+      <FamilyDirectory />
+    </div>
+  </section>
+
+  <!-- ५. निमंत्रक, आमंत्रण स्थल एवं प्रतिष्ठान -->
+  <section class="sandstone-band-surface py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-brass/25">
+    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5 text-center">
+      <div class="rounded-2xl border border-brass/35 bg-sandstone-soft p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+        <div class="space-y-1.5">
+          <p class="text-sm font-semibold text-brass-muted">{weddingData.host.inviterLabel}</p>
+          <p class="text-base text-ink font-medium leading-relaxed">
+            {weddingData.host.inviterName}
+          </p>
+        </div>
+        <a
+          href={weddingData.contacts[1].telHref}
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-royal hover:bg-indigo-twilight text-sandstone text-sm font-semibold min-h-[44px] transition-colors tabular-nums"
+        >
+          <svg viewBox="0 0 24 24" class="w-4 h-4 text-brass-bright shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>{weddingData.contacts[1].phoneDisplay}</span>
+        </a>
+      </div>
+
+      <div class="rounded-2xl border border-brass/35 bg-sandstone-soft p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+        <div class="space-y-1.5">
+          <p class="text-sm font-semibold text-brass-muted">{weddingData.host.venueLabel}</p>
+          <p class="text-base text-ink font-medium leading-relaxed">
+            {weddingData.host.venueAddress}
+          </p>
+        </div>
+        <a
+          href={weddingData.host.venueMapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-indigo-royal/30 bg-sandstone hover:bg-indigo-royal hover:text-sandstone text-indigo-royal text-sm font-semibold min-h-[44px] transition-colors"
+        >
+          <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+          <span>मैप देखें</span>
+        </a>
+      </div>
+
+      <div class="rounded-2xl border border-brass/35 bg-sandstone-soft p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+        <div class="space-y-1.5">
+          <p class="text-sm font-semibold text-brass-muted">{weddingData.host.firmLabel}</p>
+          <p class="text-base text-ink font-medium leading-relaxed">
+            {weddingData.host.firmName}
+          </p>
+        </div>
+        <a
+          href={weddingData.contacts[0].telHref}
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-royal hover:bg-indigo-twilight text-sandstone text-sm font-semibold min-h-[44px] transition-colors tabular-nums"
+        >
+          <svg viewBox="0 0 24 24" class="w-4 h-4 text-brass-bright shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>{weddingData.contacts[0].phoneDisplay}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initGuestPersonalization() {
+    const guestEl = document.getElementById('hero-guest-badge');
+    if (!guestEl) return;
+    const params = new URLSearchParams(window.location.search);
+    const rawGuest = params.get('to') || params.get('guest') || params.get('name');
+    if (rawGuest) {
+      const cleanName = rawGuest.replace(/[_+]+/g, ' ').trim();
+      if (cleanName) {
+        guestEl.textContent = `सस्नेह आमंत्रण · आदरणीय ${cleanName} सपरिवार सादर आमंत्रित हैं`;
+      }
+    }
+  }
+
+  initGuestPersonalization();
+</script>
