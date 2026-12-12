@@ -23,7 +23,7 @@ const { className = '' } = Astro.props;
         const yTop = isCenter ? 13 : idx % 2 === 0 ? 15 : 18;
         const leafLen = isCenter ? 28 : 22;
         return (
-          <g>
+          <g class="toran-hang" style={`animation-delay: ${(idx * 0.28).toFixed(2)}s`}>
             {/* Mango leaf */}
             <path
               d={`M${x} ${yTop} C${x - 7} ${yTop + leafLen * 0.45} ${x - 5} ${yTop + leafLen * 0.85} ${x} ${yTop + leafLen} C${x + 5} ${yTop + leafLen * 0.85} ${x + 7} ${yTop + leafLen * 0.45} ${x} ${yTop} Z`}

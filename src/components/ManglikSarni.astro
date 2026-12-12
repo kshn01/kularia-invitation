@@ -51,10 +51,8 @@ const ceremonyNoteMatch = weddingData.ceremonyNote?.match(/^([^:]+:)\s*(.+)$/);
     {dayGroups.map((group) => (
       <section
         class:list={[
-          'rounded-2xl border p-5 sm:p-7 md:p-8 transition-colors motion-reduce:transition-none',
-          group.isMainDay
-            ? 'border-brass/55 bg-indigo-mehran/95 shadow-[0_18px_50px_rgba(0,0,0,0.28)]'
-            : 'border-brass/25 bg-indigo-mehran/55',
+          'rounded-2xl p-6 sm:p-7 md:p-8 royal-reveal transition-colors motion-reduce:transition-none',
+          group.isMainDay ? 'designer-card-main-day' : 'designer-card-dark',
         ]}
       >
         <div class="flex flex-col items-start sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-2 border-b border-brass/25">
@@ -83,7 +81,7 @@ const ceremonyNoteMatch = weddingData.ceremonyNote?.match(/^([^:]+:)\s*(.+)$/);
               >
                 {ev.icon === 'vinayak' && (
                   <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3c1.6 2 2.5 3.6 2.5 5a2.5 2.5 0 0 1-5 0c0-1.4.9-3 2.5-5Z" />
+                    <path class="diya-flame" d="M12 3c1.6 2 2.5 3.6 2.5 5a2.5 2.5 0 0 1-5 0c0-1.4.9-3 2.5-5Z" />
                     <path d="M5 13h14a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6Z" />
                     <path d="M8 21h8" />
                   </svg>
@@ -112,7 +110,7 @@ const ceremonyNoteMatch = weddingData.ceremonyNote?.match(/^([^:]+:)\s*(.+)$/);
                 )}
                 {ev.icon === 'panigrahan' && (
                   <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3c2 3 4 5.3 4 8.2a4 4 0 1 1-8 0C8 8.3 10 6 12 3Z" />
+                    <path class="diya-flame" d="M12 3c2 3 4 5.3 4 8.2a4 4 0 1 1-8 0C8 8.3 10 6 12 3Z" />
                     <path d="M6 18h12M8 21h8" />
                   </svg>
                 )}
@@ -159,7 +157,7 @@ const ceremonyNoteMatch = weddingData.ceremonyNote?.match(/^([^:]+:)\s*(.+)$/);
   {weddingData.ceremonyNote && (
     <aside
       aria-label="विशेष सूचना"
-      class="rounded-2xl border border-brass/45 bg-indigo-mehran/80 px-5 py-4 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 sm:gap-5 shadow-[0_10px_28px_rgba(0,0,0,0.2)]"
+      class="designer-card-dark royal-reveal rounded-2xl px-6 py-5 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 sm:gap-5"
     >
       <div class="flex items-start sm:items-center gap-3.5 min-w-0">
         <span

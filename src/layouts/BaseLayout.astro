@@ -60,8 +60,9 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
       <slot />
     </main>
 
-    <footer class="indigo-palace-surface text-sandstone border-t border-brass/30 pt-12 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pt-16 md:pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
-      <div class="max-w-4xl mx-auto safe-x flex flex-col items-center text-center gap-4">
+    <footer id="invitation-footer" class="indigo-palace-surface text-sandstone border-t border-brass/45 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
+      <div class="jodhpuri-arch-border jodhpuri-arch-border-flip w-full" aria-hidden="true"></div>
+      <div class="max-w-4xl mx-auto safe-x pt-10 md:pt-12 flex flex-col items-center text-center gap-4">
         <RoyalCrest monogram={weddingData.couple.monogram} size="md" tone="brass" />
 
         <div class="space-y-2 max-w-xl">
@@ -276,7 +277,7 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
 
         const kinds: PushpaKind[] = ['marigold', 'rose-petal', 'rose-petal', 'jasmine', 'gold-petal'];
 
-        const spawnPushpaVarsha = () => {
+        const spawnPushpaVarsha = (customCount?: number) => {
           if (reducedMotionQuery.matches) return;
 
           // Cap concurrent active layers to keep GPU memory bounded on rapid taps
@@ -290,7 +291,7 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
           layer.setAttribute('aria-hidden', 'true');
 
           const isCompact = window.innerWidth < 640;
-          const count = isCompact ? 42 : 64;
+          const count = customCount ?? (isCompact ? 42 : 64);
           const fragment = document.createDocumentFragment();
           const animations: Animation[] = [];
           const vw = window.innerWidth;
@@ -363,7 +364,25 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
           });
         };
 
-        blessBtn.addEventListener('click', spawnPushpaVarsha);
+        blessBtn.addEventListener('click', () => spawnPushpaVarsha());
+
+        // Gentle celebratory surprise once when guest reaches the final royal blessing footer
+        const footerEl = document.getElementById('invitation-footer');
+        if (footerEl && 'IntersectionObserver' in window) {
+          let triggeredOnce = false;
+          const observer = new IntersectionObserver(
+            (entries) => {
+              if (triggeredOnce) return;
+              if (entries.some((entry) => entry.isIntersecting)) {
+                triggeredOnce = true;
+                observer.disconnect();
+                spawnPushpaVarsha(window.innerWidth < 640 ? 22 : 34);
+              }
+            },
+            { threshold: 0.45 }
+          );
+          observer.observe(footerEl);
+        }
       }
     </script>
   </body>

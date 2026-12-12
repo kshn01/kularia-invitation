@@ -25,17 +25,37 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
       widths={[640, 1280, 1920]}
       sizes="100vw"
       loading="eager"
-      class="absolute inset-0 w-full h-full object-cover object-center opacity-35"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-45"
     />
 
     <div
-      class="absolute inset-0 bg-gradient-to-b from-indigo-royal/88 via-indigo-royal/72 to-indigo-royal/96"
+      class="absolute inset-0 bg-gradient-to-b from-indigo-royal/82 via-indigo-royal/58 to-indigo-royal/90"
       aria-hidden="true"
     ></div>
 
-    <!-- Subtle royal Jodhpuri inner border & corner filigree on hero -->
+    <div class="pointer-events-none absolute inset-0 jaali-pattern opacity-40" aria-hidden="true"></div>
+
+    <!-- Floating courtyard diya sparks (zero-JS, GPU-composited) -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      {[
+        { left: '12%', size: '5px', bg: '#F4D284', dur: '7.8s', delay: '0s', drift: '22px' },
+        { left: '24%', size: '4px', bg: '#F59E0B', dur: '6.6s', delay: '1.4s', drift: '-18px' },
+        { left: '38%', size: '6px', bg: '#FFF1C1', dur: '8.4s', delay: '2.8s', drift: '16px' },
+        { left: '52%', size: '4px', bg: '#F4D284', dur: '7.1s', delay: '0.7s', drift: '-24px' },
+        { left: '66%', size: '5px', bg: '#F59E0B', dur: '8.9s', delay: '2.1s', drift: '20px' },
+        { left: '78%', size: '4px', bg: '#FFF1C1', dur: '6.9s', delay: '3.2s', drift: '-14px' },
+        { left: '89%', size: '6px', bg: '#F4D284', dur: '8.2s', delay: '1.1s', drift: '-22px' },
+      ].map((spark) => (
+        <span
+          class="hero-spark shadow-[0_0_10px_rgba(244,210,132,0.85)]"
+          style={`left:${spark.left};width:${spark.size};height:${spark.size};background-color:${spark.bg};--spark-dur:${spark.dur};--spark-delay:${spark.delay};--spark-drift:${spark.drift};`}
+        ></span>
+      ))}
+    </div>
+
+    <!-- Bright royal Jodhpuri inner border & corner filigree on hero -->
     <div
-      class="pointer-events-none absolute inset-3 sm:inset-5 rounded-2xl border border-brass/25"
+      class="pointer-events-none absolute inset-3 sm:inset-5 rounded-2xl border border-brass-bright/45 shadow-[inset_0_0_48px_rgba(244,210,132,0.12)]"
       aria-hidden="true"
     >
       <CornerFiligree position="tl" tone="bright" />
@@ -52,10 +72,15 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
 
       <!-- शाही मोहर व निमंत्रण शीर्षक -->
       <div class="flex flex-col items-center gap-2 max-w-full">
-        <div class="relative flex items-center justify-center">
-          <div class="absolute inset-0 rounded-full bg-marigold/20 blur-xl scale-125 pointer-events-none" aria-hidden="true"></div>
+        <button
+          type="button"
+          id="hero-crest-trigger"
+          aria-label="शाही मोहर पर टैप कर स्वर्ण आभा बिखेरें"
+          class="relative flex items-center justify-center rounded-full p-1 transition-transform hover:scale-105 active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
+        >
+          <div class="crest-aura absolute inset-0 rounded-full bg-marigold/25 blur-xl pointer-events-none" aria-hidden="true"></div>
           <RoyalCrest monogram={weddingData.couple.monogram} size="hero" tone="brass" />
-        </div>
+        </button>
         <p id="hero-guest-badge" class="text-sm sm:text-base text-sandstone-warm font-medium break-words">
           आप सपरिवार सादर आमंत्रित हैं
         </p>
@@ -119,7 +144,7 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
 
   <!-- २. अभिमंत्रण पत्रिका -->
   <section id="patrika" class="patrika-surface jaali-pattern py-12 sm:py-20 safe-x scroll-mt-[calc(3.75rem+env(safe-area-inset-top))]">
-    <div class="max-w-4xl mx-auto royal-frame bg-sandstone-soft/95 rounded-2xl px-5 pb-8 pt-10 sm:px-10 md:px-12 sm:pb-12 sm:pt-11 text-center">
+    <div class="max-w-4xl mx-auto royal-frame rounded-2xl px-5 pb-9 pt-11 sm:px-11 md:px-12 sm:pb-12 sm:pt-12 text-center">
       <CornerFiligree position="tl" />
       <CornerFiligree position="tr" />
       <CornerFiligree position="bl" />
@@ -149,8 +174,8 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
 
       <!-- वर एवं वधू पक्ष -->
       <div class="mt-8 sm:mt-9 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 text-center">
-        <div class="rounded-xl border border-brass/35 bg-sandstone/85 p-5 sm:p-6 flex flex-col items-center gap-3 min-w-0">
-          <div class="w-36 h-44 sm:w-40 sm:h-48 mx-auto jharokha-frame overflow-hidden border-2 border-brass/60 ring-1 ring-brass/25 ring-offset-2 ring-offset-sandstone bg-[#F7F1E7] shadow-md">
+        <div class="designer-card-light royal-reveal rounded-xl p-6 sm:p-7 flex flex-col items-center gap-3 min-w-0">
+          <div class="w-36 h-44 sm:w-40 sm:h-48 mx-auto jharokha-frame overflow-hidden border-2 border-brass/75 ring-2 ring-brass-bright/35 ring-offset-2 ring-offset-sandstone bg-[#FBF5EA] shadow-md">
             <Image
               src={dulhaPortrait}
               alt={`मारवाड़ी शाही साफा व शेरवानी में वर ${weddingData.couple.groomFull} का चित्र`}
@@ -176,8 +201,8 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
           </div>
         </div>
 
-        <div class="rounded-xl border border-brass/35 bg-sandstone/85 p-5 sm:p-6 flex flex-col items-center gap-3 min-w-0">
-          <div class="w-36 h-44 sm:w-40 sm:h-48 mx-auto jharokha-frame overflow-hidden border-2 border-brass/60 ring-1 ring-brass/25 ring-offset-2 ring-offset-sandstone bg-[#F7F1E7] shadow-md">
+        <div class="designer-card-light royal-reveal rounded-xl p-6 sm:p-7 flex flex-col items-center gap-3 min-w-0">
+          <div class="w-36 h-44 sm:w-40 sm:h-48 mx-auto jharokha-frame overflow-hidden border-2 border-brass/75 ring-2 ring-brass-bright/35 ring-offset-2 ring-offset-sandstone bg-[#FBF5EA] shadow-md">
             <Image
               src={dulhanPortrait}
               alt={`राजपूती पोशाक व बोरला में वधू ${weddingData.couple.brideFull} का चित्र`}
@@ -216,7 +241,7 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
   </section>
 
   <!-- ४. स्वजन एवं पारिवारिक विवरण (सभी नाम सीधे खुले हुए) -->
-  <section id="swajan" class="patrika-surface py-12 sm:py-20 safe-x scroll-mt-[calc(3.75rem+env(safe-area-inset-top))]">
+  <section id="swajan" class="patrika-surface jaali-pattern py-12 sm:py-20 safe-x scroll-mt-[calc(3.75rem+env(safe-area-inset-top))]">
     <div class="max-w-4xl mx-auto space-y-8 sm:space-y-10">
       <div class="text-center space-y-2">
         <p class="text-sm font-semibold text-brass-muted">
@@ -231,8 +256,10 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
     </div>
   </section>
 
+  <div class="designer-gota-border w-full bg-sandstone-deep border-t border-brass/40" aria-hidden="true"></div>
+
   <!-- ५. निमंत्रक, प्रतिष्ठान एवं आमंत्रण स्थल -->
-  <section id="sthal" class="sandstone-band-surface py-12 sm:py-16 safe-x border-t border-brass/25 scroll-mt-[calc(3.75rem+env(safe-area-inset-top))]">
+  <section id="sthal" class="sandstone-band-surface py-12 sm:py-16 safe-x border-t border-brass/30 scroll-mt-[calc(3.75rem+env(safe-area-inset-top))]">
     <div class="max-w-4xl mx-auto space-y-6 sm:space-y-8">
       <div class="text-center space-y-1.5">
         <p class="text-sm font-semibold text-brass-muted">
@@ -266,7 +293,7 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
               isExternal: true,
             },
           ].map((card) => (
-            <div class="rounded-2xl border border-brass/35 bg-sandstone-soft p-5 sm:p-6 shadow-[0_6px_22px_rgba(13,27,42,0.04)] flex flex-col justify-between gap-4 min-w-0">
+            <div class="designer-card-light royal-reveal rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-4 min-w-0">
               <div class="flex items-start gap-3.5">
                 <div class="w-11 h-11 rounded-xl bg-indigo-royal text-brass-bright border border-brass/35 flex items-center justify-center shrink-0" aria-hidden="true">
                   {card.kind === 'inviter' ? (
@@ -317,7 +344,7 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
         </div>
 
         <!-- आमंत्रण स्थल -->
-        <div class="rounded-2xl border border-brass/35 bg-sandstone-soft shadow-[0_6px_22px_rgba(13,27,42,0.04)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="designer-card-light royal-reveal rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div class="flex items-start sm:items-center gap-3.5 min-w-0">
             <div class="w-11 h-11 rounded-xl bg-indigo-royal text-brass-bright border border-brass/35 flex items-center justify-center shrink-0" aria-hidden="true">
               <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -365,4 +392,70 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
   }
 
   initGuestPersonalization();
+
+  function initHeroCrestSurprise() {
+    const crestBtn = document.getElementById('hero-crest-trigger');
+    if (!crestBtn) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const colors = ['#FFF1C1', '#F4D284', '#F59E0B', '#AD292B'];
+
+    crestBtn.addEventListener('click', () => {
+      if (reducedMotion.matches) return;
+
+      const rect = crestBtn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+
+      const host = document.createElement('div');
+      host.style.cssText = 'position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;';
+      host.setAttribute('aria-hidden', 'true');
+
+      const fragment = document.createDocumentFragment();
+      const animations: Animation[] = [];
+      const count = 14;
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const dist = 58 + Math.random() * 64;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist;
+        const size = 6 + Math.random() * 5;
+
+        const star = document.createElement('span');
+        star.style.cssText = `position:fixed;top:0;left:0;width:${size}px;height:${size}px;border-radius:9999px;background:${colors[i % colors.length]};will-change:transform,opacity;`;
+        fragment.appendChild(star);
+
+        const anim = star.animate(
+          [
+            {
+              transform: `translate3d(${cx}px, ${cy}px, 0) scale(0.4)`,
+              opacity: 1,
+            },
+            {
+              transform: `translate3d(${cx + dx}px, ${cy + dy}px, 0) scale(1.15)`,
+              opacity: 0.9,
+              offset: 0.65,
+            },
+            {
+              transform: `translate3d(${cx + dx * 1.25}px, ${cy + dy * 1.25 + 14}px, 0) scale(0)`,
+              opacity: 0,
+            },
+          ],
+          {
+            duration: 820 + Math.random() * 260,
+            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            fill: 'both',
+          }
+        );
+        animations.push(anim);
+      }
+
+      host.appendChild(fragment);
+      document.body.appendChild(host);
+      Promise.all(animations.map((a) => a.finished.catch(() => undefined))).then(() => host.remove());
+    });
+  }
+
+  initHeroCrestSurprise();
 </script>
