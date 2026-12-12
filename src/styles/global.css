@@ -179,17 +179,84 @@
   }
 }
 
+.scroll-cue-dot {
+  will-change: transform, opacity;
+  animation: scroll-dot-glide 1.8s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.scroll-cue-chevron {
+  will-change: transform, opacity;
+  animation: scroll-chevron-glide 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-dot-glide {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.9;
+    transform: translate3d(0, 9px, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 11px, 0);
+  }
+}
+
+@keyframes scroll-chevron-glide {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+.pushp-varsha-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout style paint;
+}
+
+.pushp-node {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .scroll-cue-dot,
+  .scroll-cue-chevron {
+    animation: none;
+    will-change: auto;
+  }
+
+  .pushp-varsha-layer {
+    display: none;
   }
 }
 
 @media print {
   header,
   .floating-actions,
-  #share-invite-btn,
-  a[href="#top"] {
+  .pushp-varsha-layer,
+  #pushp-varsha-btn {
     display: none !important;
   }
 

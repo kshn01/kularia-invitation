@@ -5,6 +5,7 @@ import { weddingData } from '../data/wedding';
 import { withBase } from '../utils/paths';
 import Navbar from '../components/Navbar.astro';
 import RoyalCrest from '../components/RoyalCrest.astro';
+import RoyalProcession from '../components/RoyalProcession.astro';
 import heroPalace from '../assets/jodhpur-palace-hero.jpg';
 
 interface Props {
@@ -36,7 +37,7 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:alt" content={`${weddingData.couple.groomFirst} एवं ${weddingData.couple.brideFirst} — शुभ विवाह निमंत्रण`} />
+    <meta property="og:image:alt" content={`${weddingData.couple.groomFirst} संग ${weddingData.couple.brideFirst} — शुभ विवाह निमंत्रण`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImageUrl} />
 
@@ -63,33 +64,41 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
       <div class="max-w-4xl mx-auto safe-x flex flex-col items-center text-center gap-4">
         <RoyalCrest monogram={weddingData.couple.monogram} size="md" tone="brass" />
 
-        <p class="font-display text-lg sm:text-xl text-brass-bright">
-          सपरिवार पधारने का स्नेहभरा निमंत्रण
-        </p>
+        <div class="space-y-2 max-w-xl">
+          <p class="font-display text-lg sm:text-xl font-semibold text-brass-bright">
+            {weddingData.footer.heading}
+          </p>
+          <p class="text-sm sm:text-base text-sandstone/90 leading-relaxed">
+            {weddingData.footer.message}
+          </p>
+        </div>
 
-        <div class="pt-1 flex flex-wrap items-center justify-center gap-3">
+        <div class="pt-2 flex flex-col items-center w-full max-w-md">
           <button
             type="button"
-            id="share-invite-btn"
-            data-share-title={`शुभ विवाह निमंत्रण — ${weddingData.couple.groomFirst} एवं ${weddingData.couple.brideFirst}`}
-            data-share-text={`${weddingData.couple.groomFirst} एवं ${weddingData.couple.brideFirst} के शुभ विवाह का सादर निमंत्रण (कुलरिया परिवार, निम्बा की ढाणी, बालोतरा):`}
-            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-brass/50 bg-indigo-mehran hover:bg-brass/15 text-sm font-semibold text-brass-bright transition-colors min-h-[44px]"
+            id="pushp-varsha-btn"
+            class="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-brass to-brass-bright text-indigo-royal font-bold text-sm sm:text-base shadow-[0_10px_28px_rgba(198,151,73,0.28)] hover:brightness-105 active:scale-[0.98] transition-all motion-reduce:transform-none motion-reduce:transition-none min-h-[46px]"
           >
-            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="18" cy="5" r="3" />
-              <circle cx="6" cy="12" r="3" />
-              <circle cx="18" cy="19" r="3" />
-              <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" />
+            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3c2 3.2 2 6.3 0 9.5C10 9.3 10 6.2 12 3Z" />
+              <path d="M12 12.5c3.2-2 6.3-2 9.5 0-3.2 2-6.3 2-9.5 0Z" />
+              <path d="M12 12.5c-3.2-2-6.3-2-9.5 0 3.2 2 6.3 2 9.5 0Z" />
+              <path d="M12 12.5c2 3.2 2 6.3 0 8.5-2-2.2-2-5.3 0-8.5Z" />
+              <circle cx="12" cy="12.5" r="1.5" fill="currentColor" />
             </svg>
-            <span>निमंत्रण आगे भेजें</span>
+            <span>पुष्प वर्षा कर आशीर्वाद दें</span>
           </button>
+        </div>
 
-          <a
-            href="#top"
-            class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full border border-brass/40 text-sm font-medium text-brass-bright hover:bg-brass/15 transition-colors min-h-[44px]"
-          >
-            शीर्ष पर लौटें ↑
-          </a>
+        <RoyalProcession tone="light" className="pt-2" />
+
+        <div class="space-y-1">
+          <p class="font-display text-base sm:text-lg font-semibold text-brass-bright tracking-wide">
+            ॥ शुभम् भवतु ॥
+          </p>
+          <p class="text-xs sm:text-sm text-sandstone-warm/85">
+            {weddingData.couple.groomFirst} संग {weddingData.couple.brideFirst} · {weddingData.couple.shortDateDisplay} · निम्बा की ढाणी, बालोतरा
+          </p>
         </div>
       </div>
     </footer>
@@ -121,7 +130,7 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
         href={weddingData.contacts[0].whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="9825298696 पर व्हाट्सऐप करें"
+        aria-label="व्हाट्सऐप पर संपर्क करें"
         title="व्हाट्सऐप"
         class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#166845] hover:bg-[#125538] text-white shadow-[0_8px_24px_rgba(0,0,0,0.28)] border border-white/25 transition-transform active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
       >
@@ -203,22 +212,158 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
     </script>
 
     <script>
-      const shareBtn = document.getElementById('share-invite-btn');
-      if (shareBtn) {
-        shareBtn.addEventListener('click', async () => {
-          const shareUrl = window.location.href;
-          const shareTitle = shareBtn.dataset.shareTitle || document.title;
-          const shareText = shareBtn.dataset.shareText || '';
-          if (navigator.share) {
-            try {
-              await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
-              return;
-            } catch {
-              // Fall back to WhatsApp share
-            }
+      const blessBtn = document.getElementById('pushp-varsha-btn');
+
+      if (blessBtn) {
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const svgNS = 'http://www.w3.org/2000/svg';
+
+        type PushpaKind = 'marigold' | 'rose-petal' | 'jasmine' | 'gold-petal';
+
+        function createPushpaSvg(kind: PushpaKind, size: number): SVGSVGElement {
+          const svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('width', String(size));
+          svg.setAttribute('height', String(size));
+          svg.setAttribute('aria-hidden', 'true');
+
+          if (kind === 'marigold') {
+            const outer = document.createElementNS(svgNS, 'path');
+            outer.setAttribute(
+              'd',
+              'M12 2c1.4 0 2.1 1.6 3.2 2.1 1.1.5 2.7-.2 3.6.8.9 1 .2 2.5.7 3.6.5 1.1 2.1 1.8 2.1 3.5s-1.6 2.4-2.1 3.5c-.5 1.1.2 2.6-.7 3.6-.9 1-2.5.3-3.6.8-1.1.5-1.8 2.1-3.2 2.1s-2.1-1.6-3.2-2.1c-1.1-.5-2.7.2-3.6-.8-.9-1-.2-2.5-.7-3.6C4 14.4 2.4 13.7 2.4 12s1.6-2.4 2.1-3.5c.5-1.1-.2-2.6.7-3.6.9-1 2.5-.3 3.6-.8C9.9 3.6 10.6 2 12 2Z'
+            );
+            outer.setAttribute('fill', Math.random() > 0.45 ? '#F7B733' : '#E07A16');
+            const center = document.createElementNS(svgNS, 'circle');
+            center.setAttribute('cx', '12');
+            center.setAttribute('cy', '12');
+            center.setAttribute('r', '4');
+            center.setAttribute('fill', '#B45309');
+            svg.append(outer, center);
+          } else if (kind === 'jasmine') {
+            const petals = document.createElementNS(svgNS, 'path');
+            petals.setAttribute(
+              'd',
+              'M12 2.5c1.7 2.6 1.7 5.5 0 8.5-1.7-3-1.7-5.9 0-8.5Zm0 19c-1.7-2.6-1.7-5.5 0-8.5 1.7 3 1.7 5.9 0 8.5Zm9.5-9.5c-2.6 1.7-5.5 1.7-8.5 0 3-1.7 5.9-1.7 8.5 0Zm-19 0c2.6-1.7 5.5-1.7 8.5 0-3 1.7-5.9 1.7-8.5 0Z'
+            );
+            petals.setAttribute('fill', '#FBF7F0');
+            const core = document.createElementNS(svgNS, 'circle');
+            core.setAttribute('cx', '12');
+            core.setAttribute('cy', '12');
+            core.setAttribute('r', '2.2');
+            core.setAttribute('fill', '#E5BF78');
+            svg.append(petals, core);
+          } else if (kind === 'rose-petal') {
+            const petal = document.createElementNS(svgNS, 'path');
+            petal.setAttribute(
+              'd',
+              'M12 3C16.8 5.2 19.5 10.2 17.8 15.2C16.5 19 13.8 21 11.4 20.6C7.8 20 5.2 16 6.2 11.2C7 7.4 9.2 4.8 12 3Z'
+            );
+            petal.setAttribute('fill', Math.random() > 0.4 ? '#9E2A2B' : '#C23B4B');
+            svg.append(petal);
+          } else {
+            const petal = document.createElementNS(svgNS, 'path');
+            petal.setAttribute(
+              'd',
+              'M12 3.5C15.8 6.4 17.6 11 16 15.5C14.8 18.8 12.6 20.4 10.6 19.9C7.6 19.1 6.4 14.9 7.8 10.6C8.8 7.5 10.3 5.2 12 3.5Z'
+            );
+            petal.setAttribute('fill', Math.random() > 0.5 ? '#E5BF78' : '#D4A857');
+            svg.append(petal);
           }
-          window.open(`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`, '_blank', 'noopener,noreferrer');
-        });
+
+          return svg;
+        }
+
+        const kinds: PushpaKind[] = ['marigold', 'rose-petal', 'rose-petal', 'jasmine', 'gold-petal'];
+
+        const spawnPushpaVarsha = () => {
+          if (reducedMotionQuery.matches) return;
+
+          // Cap concurrent active layers to keep GPU memory bounded on rapid taps
+          const activeLayers = document.querySelectorAll('.pushp-varsha-layer');
+          if (activeLayers.length >= 2) {
+            activeLayers[0].remove();
+          }
+
+          const layer = document.createElement('div');
+          layer.className = 'pushp-varsha-layer';
+          layer.setAttribute('aria-hidden', 'true');
+
+          const isCompact = window.innerWidth < 640;
+          const count = isCompact ? 42 : 64;
+          const fragment = document.createDocumentFragment();
+          const animations: Animation[] = [];
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+
+          for (let i = 0; i < count; i++) {
+            const kind = kinds[i % kinds.length];
+            const size = kind === 'marigold' || kind === 'jasmine' ? 18 + Math.random() * 12 : 14 + Math.random() * 10;
+            const node = document.createElement('span');
+            node.className = 'pushp-node';
+            node.appendChild(createPushpaSvg(kind, Math.round(size)));
+            fragment.appendChild(node);
+
+            const startX = Math.random() * vw;
+            const swayAmp = (Math.random() * 44 + 18) * (Math.random() > 0.5 ? 1 : -1);
+            const driftX = (Math.random() - 0.5) * 90;
+            const scale = 0.78 + Math.random() * 0.45;
+            const startRot = Math.random() * 360;
+            const spinDelta = (Math.random() > 0.5 ? 1 : -1) * (220 + Math.random() * 260);
+            const tilt = (Math.random() - 0.5) * 45;
+            const duration = 2800 + Math.random() * 1600;
+            const delay = Math.random() * 850;
+
+            // Animate strictly transform + opacity via WAAPI on the compositor thread
+            const anim = node.animate(
+              [
+                {
+                  transform: `translate3d(${startX}px, -48px, 0) rotate(${startRot}deg) scale(${scale})`,
+                  opacity: 0,
+                  offset: 0,
+                },
+                {
+                  transform: `translate3d(${startX + swayAmp * 0.5}px, ${vh * 0.14}px, 0) rotate(${startRot + spinDelta * 0.18}deg) rotateX(${tilt}deg) scale(${scale})`,
+                  opacity: 0.95,
+                  offset: 0.14,
+                },
+                {
+                  transform: `translate3d(${startX - swayAmp * 0.7}px, ${vh * 0.45}px, 0) rotate(${startRot + spinDelta * 0.48}deg) rotateY(${tilt}deg) scale(${scale})`,
+                  opacity: 0.92,
+                  offset: 0.45,
+                },
+                {
+                  transform: `translate3d(${startX + swayAmp * 0.6 + driftX * 0.6}px, ${vh * 0.78}px, 0) rotate(${startRot + spinDelta * 0.78}deg) rotateX(${-tilt}deg) scale(${scale})`,
+                  opacity: 0.82,
+                  offset: 0.78,
+                },
+                {
+                  transform: `translate3d(${startX + driftX}px, ${vh + 56}px, 0) rotate(${startRot + spinDelta}deg) scale(${scale * 0.9})`,
+                  opacity: 0,
+                  offset: 1,
+                },
+              ],
+              {
+                duration,
+                delay,
+                easing: 'cubic-bezier(0.32, 0.08, 0.24, 1)',
+                fill: 'both',
+              }
+            );
+
+            animations.push(anim);
+          }
+
+          layer.appendChild(fragment);
+          document.body.appendChild(layer);
+
+          // Deterministic lifecycle cleanup when all compositor animations settle
+          Promise.all(animations.map((a) => a.finished.catch(() => undefined))).then(() => {
+            layer.remove();
+          });
+        };
+
+        blessBtn.addEventListener('click', spawnPushpaVarsha);
       }
     </script>
   </body>
