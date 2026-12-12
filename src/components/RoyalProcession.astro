@@ -1,0 +1,73 @@
+---
+interface Props {
+  tone?: 'gold' | 'light';
+  className?: string;
+}
+const { tone = 'gold', className = '' } = Astro.props;
+const lineColor = tone === 'gold' ? '#C69749' : '#E5BF78';
+const accentColor = tone === 'gold' ? '#9E2A2B' : '#F4A226';
+const emeraldColor = tone === 'gold' ? '#1B6B4A' : '#4EA882';
+---
+
+<!-- Royal Rajasthani Facing Peacocks (Mor) & Lotus Ornamental Divider -->
+<div class={`flex items-center justify-center gap-3 w-full max-w-lg mx-auto ${className}`} aria-hidden="true">
+  <div class="h-px flex-1 bg-gradient-to-r from-transparent via-brass/65 to-brass"></div>
+  <svg viewBox="0 0 180 48" class="w-40 sm:w-44 h-11 shrink-0" fill="none">
+    <!-- Left facing Peacock (Mor) -->
+    <g stroke={lineColor} stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Tail plumage -->
+      <path d="M18 35C22 25 32 19 42 22C36 27 29 33 18 35Z" fill={emeraldColor} fill-opacity="0.28" />
+      <circle cx="25" cy="28" r="1.4" fill={lineColor} />
+      <circle cx="31" cy="24.5" r="1.4" fill={accentColor} stroke="none" />
+      <!-- Body & arched neck -->
+      <path d="M40 35C46 35 53 31 55 25C57 20 55 14 59 12C62 10.5 65 12 65 14.5" fill={lineColor} fill-opacity="0.14" />
+      <!-- Beak & crest -->
+      <path d="M65 14L69 14.5L65.5 16" />
+      <path d="M58 11.5L56 7M60 11L60 6.5M62 11.5L64 7.5" stroke-width="1" />
+      <!-- Eye -->
+      <circle cx="62" cy="13.5" r="0.9" fill={lineColor} stroke="none" />
+      <!-- Legs -->
+      <path d="M46 35V41M50 34.5V41" />
+    </g>
+
+    <!-- Center Sacred Lotus (Kamal) -->
+    <g>
+      <path
+        d="M90 11C94 18 94 25 90 31C86 25 86 18 90 11Z"
+        fill={accentColor}
+        fill-opacity="0.24"
+        stroke={lineColor}
+        stroke-width="1.3"
+      />
+      <path
+        d="M89 31C82 26 78 20 79 14C84 18 87 24 89 31Z"
+        fill={lineColor}
+        fill-opacity="0.16"
+        stroke={lineColor}
+        stroke-width="1.2"
+      />
+      <path
+        d="M91 31C98 26 102 20 101 14C96 18 93 24 91 31Z"
+        fill={lineColor}
+        fill-opacity="0.16"
+        stroke={lineColor}
+        stroke-width="1.2"
+      />
+      <path d="M78 35H102" stroke={lineColor} stroke-width="1.2" stroke-linecap="round" />
+      <circle cx="90" cy="39" r="1.8" fill={accentColor} />
+    </g>
+
+    <!-- Right facing Peacock (Mirrored) -->
+    <g transform="translate(180 0) scale(-1 1)" stroke={lineColor} stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 35C22 25 32 19 42 22C36 27 29 33 18 35Z" fill={emeraldColor} fill-opacity="0.28" />
+      <circle cx="25" cy="28" r="1.4" fill={lineColor} />
+      <circle cx="31" cy="24.5" r="1.4" fill={accentColor} stroke="none" />
+      <path d="M40 35C46 35 53 31 55 25C57 20 55 14 59 12C62 10.5 65 12 65 14.5" fill={lineColor} fill-opacity="0.14" />
+      <path d="M65 14L69 14.5L65.5 16" />
+      <path d="M58 11.5L56 7M60 11L60 6.5M62 11.5L64 7.5" stroke-width="1" />
+      <circle cx="62" cy="13.5" r="0.9" fill={lineColor} stroke="none" />
+      <path d="M46 35V41M50 34.5V41" />
+    </g>
+  </svg>
+  <div class="h-px flex-1 bg-gradient-to-l from-transparent via-brass/65 to-brass"></div>
+</div>

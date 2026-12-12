@@ -15,28 +15,24 @@ const { targetIso } = Astro.props;
 >
   <div class="rounded-xl border border-brass/30 bg-indigo-mehran/75 backdrop-blur-sm py-2.5 px-1 text-center">
     <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="days">--</span>
-    <span class="block text-xs sm:text-[13px] text-sandstone/85 mt-0.5">दिन</span>
+    <span class="block text-[13px] sm:text-sm text-sandstone/90 mt-0.5">दिन</span>
   </div>
   <div class="rounded-xl border border-brass/30 bg-indigo-mehran/75 backdrop-blur-sm py-2.5 px-1 text-center">
     <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="hours">--</span>
-    <span class="block text-xs sm:text-[13px] text-sandstone/85 mt-0.5">घंटे</span>
+    <span class="block text-[13px] sm:text-sm text-sandstone/90 mt-0.5">घंटे</span>
   </div>
   <div class="rounded-xl border border-brass/30 bg-indigo-mehran/75 backdrop-blur-sm py-2.5 px-1 text-center">
     <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="minutes">--</span>
-    <span class="block text-xs sm:text-[13px] text-sandstone/85 mt-0.5">मिनट</span>
+    <span class="block text-[13px] sm:text-sm text-sandstone/90 mt-0.5">मिनट</span>
   </div>
   <div class="rounded-xl border border-brass/30 bg-indigo-mehran/75 backdrop-blur-sm py-2.5 px-1 text-center">
     <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="seconds">--</span>
-    <span class="block text-xs sm:text-[13px] text-sandstone/85 mt-0.5">सेकंड</span>
+    <span class="block text-[13px] sm:text-sm text-sandstone/90 mt-0.5">सेकंड</span>
   </div>
 </div>
 
 <script>
-  let countdownInterval: number | undefined;
-
   function initCountdowns() {
-    if (countdownInterval) window.clearInterval(countdownInterval);
-
     const containers = document.querySelectorAll<HTMLElement>('[data-countdown]');
     if (!containers.length) return;
 
@@ -72,7 +68,7 @@ const { targetIso } = Astro.props;
     };
 
     update();
-    countdownInterval = window.setInterval(update, 1000);
+    window.setInterval(update, 1000);
   }
 
   initCountdowns();

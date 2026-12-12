@@ -1,0 +1,63 @@
+---
+interface Props {
+  className?: string;
+}
+const { className = '' } = Astro.props;
+---
+
+<!-- Traditional Rajasthani Toran (Bandhanwar) with Mango Leaves, Marigolds & Brass Bells -->
+<div class={`w-full overflow-hidden select-none ${className}`} aria-hidden="true">
+  <svg viewBox="0 0 720 64" class="w-full h-11 sm:h-14" preserveAspectRatio="xMidYMin meet" fill="none">
+    <!-- Top woven gold cord -->
+    <path
+      d="M8 8 Q180 26 360 12 Q540 26 712 8"
+      stroke="#C69749"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+
+    <!-- Hanging mango leaves & marigold buds along the garlands -->
+    {
+      [48, 108, 168, 228, 288, 360, 432, 492, 552, 612, 672].map((x, idx) => {
+        const isCenter = idx === 5;
+        const yTop = isCenter ? 13 : idx % 2 === 0 ? 15 : 18;
+        const leafLen = isCenter ? 28 : 22;
+        return (
+          <g>
+            {/* Mango leaf */}
+            <path
+              d={`M${x} ${yTop} C${x - 7} ${yTop + leafLen * 0.45} ${x - 5} ${yTop + leafLen * 0.85} ${x} ${yTop + leafLen} C${x + 5} ${yTop + leafLen * 0.85} ${x + 7} ${yTop + leafLen * 0.45} ${x} ${yTop} Z`}
+              fill="#235B40"
+              fill-opacity="0.88"
+              stroke="#17402C"
+              stroke-width="1"
+            />
+            <path
+              d={`M${x} ${yTop + 2} V${yTop + leafLen - 3}`}
+              stroke="#8EB69B"
+              stroke-width="0.7"
+              stroke-opacity="0.7"
+            />
+
+            {/* Marigold (Genda) blossom at top of each leaf */}
+            <circle cx={x} cy={yTop} r={isCenter ? 6.5 : 5} fill="#E07A16" stroke="#9E470A" stroke-width="0.9" />
+            <circle cx={x} cy={yTop} r={isCenter ? 3.2 : 2.4} fill="#F7B733" />
+
+            {/* Alternating Kumkum flower & Brass ghungroo bell */}
+            {idx % 2 === 1 && (
+              <g>
+                <line x1={x} y1={yTop + leafLen} x2={x} y2={yTop + leafLen + 7} stroke="#C69749" stroke-width="1.1" />
+                <circle cx={x} cy={yTop + leafLen + 9} r="3.2" fill="#9E2A2B" stroke="#C69749" stroke-width="0.9" />
+                <circle cx={x} cy={yTop + leafLen + 14} r="1.8" fill="#E5BF78" />
+              </g>
+            )}
+          </g>
+        );
+      })
+    }
+
+    <!-- Subtle Bandhani side accent knots -->
+    <circle cx="16" cy="10" r="4" fill="#9D2B59" stroke="#C69749" stroke-width="1.2" />
+    <circle cx="704" cy="10" r="4" fill="#9D2B59" stroke="#C69749" stroke-width="1.2" />
+  </svg>
+</div>

@@ -3,7 +3,6 @@
 @theme inline {
   --font-display: var(--font-astro-display), Georgia, serif;
   --font-sans: var(--font-astro-sans), system-ui, -apple-system, sans-serif;
-  --font-ornament: var(--font-astro-display), Georgia, serif;
 
   /* Jodhpur / Marwar Royal Palette */
   --color-indigo-royal: #0D1B2A;
@@ -22,6 +21,10 @@
   --color-ink: #1A1F28;
   --color-ink-muted: #3D4553;
   --color-sindoor: #8C2D2D;
+  --color-kumkum: #9E2A2B;
+  --color-marigold: #D97706;
+  --color-rani: #9D2B59;
+  --color-emerald: #1B6B4A;
 }
 
 @layer base {
@@ -84,31 +87,49 @@
 .indigo-palace-surface {
   background-color: var(--color-indigo-royal);
   background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(28, 53, 84, 0.72) 0%, transparent 65%),
-    radial-gradient(circle at 85% 90%, rgba(198, 151, 73, 0.09) 0%, transparent 45%);
+    url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C69749' stroke-opacity='0.055' stroke-width='0.75'%3E%3Cpath d='M28 4L52 28L28 52L4 28Z'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 0%, rgba(28, 53, 84, 0.78) 0%, transparent 65%),
+    radial-gradient(circle at 85% 90%, rgba(198, 151, 73, 0.1) 0%, transparent 45%);
+}
+
+/* Carved Jodhpuri scalloped arch border strip */
+.jodhpuri-arch-border {
+  height: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg width='36' height='14' viewBox='0 0 36 14' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 14 Q9 1 18 14 Q27 1 36 14' fill='none' stroke='%23C69749' stroke-opacity='0.72' stroke-width='1.2'/%3E%3Ccircle cx='9' cy='10' r='1.4' fill='%23E5BF78' fill-opacity='0.85'/%3E%3Ccircle cx='27' cy='10' r='1.4' fill='%239E2A2B' fill-opacity='0.85'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: bottom center;
+}
+
+.jodhpuri-arch-border-flip {
+  transform: scaleY(-1);
 }
 
 .jaali-pattern {
-  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C69749' stroke-opacity='0.09' stroke-width='0.75'%3E%3Cpath d='M24 2L46 24L24 46L2 24Z'/%3E%3Ccircle cx='24' cy='24' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C69749' stroke-opacity='0.11' stroke-width='0.75'%3E%3Cpath d='M24 2L46 24L24 46L2 24Z'/%3E%3Ccircle cx='24' cy='24' r='7'/%3E%3Ccircle cx='24' cy='24' r='1.5' fill='%239E2A2B' fill-opacity='0.14' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.jharokha-frame {
+  border-radius: 9999px 9999px 1rem 1rem;
 }
 
 .royal-frame {
   position: relative;
-  border: 1px solid rgba(198, 151, 73, 0.45);
+  border: 1.5px solid rgba(198, 151, 73, 0.62);
+  box-shadow: 0 22px 54px rgba(13, 27, 42, 0.09), inset 0 0 0 1px rgba(140, 45, 45, 0.1);
 }
 
 .royal-frame::before {
   content: "";
   position: absolute;
-  inset: 5px;
+  inset: 6px;
   border-radius: 0.75rem;
-  border: 1px solid rgba(198, 151, 73, 0.22);
+  border: 1px solid rgba(140, 45, 45, 0.24);
   pointer-events: none;
 }
 
 @media (min-width: 640px) {
   .royal-frame::before {
-    inset: 7px;
+    inset: 8px;
   }
 }
 
