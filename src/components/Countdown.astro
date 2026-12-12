@@ -4,30 +4,38 @@ interface Props {
 }
 
 const { targetIso } = Astro.props;
+const targetMs = new Date(targetIso).getTime();
+const initialDiff = Number.isFinite(targetMs) ? targetMs - Date.now() : 0;
+const isFutureAtBuild = initialDiff > 0;
+const pad = (n: number) => String(Math.max(0, n)).padStart(2, '0');
+const initDays = isFutureAtBuild ? pad(Math.floor(initialDiff / (1000 * 60 * 60 * 24))) : '--';
+const initHours = isFutureAtBuild ? pad(Math.floor((initialDiff / (1000 * 60 * 60)) % 24)) : '--';
+const initMinutes = isFutureAtBuild ? pad(Math.floor((initialDiff / (1000 * 60)) % 60)) : '--';
+const initSeconds = isFutureAtBuild ? pad(Math.floor((initialDiff / 1000) % 60)) : '--';
 ---
 
 <!-- Shows live countdown automatically when targetIso is in the future; stays cleanly hidden for past dates so no empty gap or 00:00 zeros appear -->
 <div
-  hidden
+  hidden={!isFutureAtBuild}
   class="w-full max-w-sm sm:max-w-md mx-auto grid grid-cols-4 gap-2 sm:gap-3"
   data-countdown={targetIso}
   aria-label="शुभ विवाह समय गणना"
 >
   <div class="rounded-xl border border-brass/30 bg-indigo-mehran/75 backdrop-blur-sm py-2.5 px-1 text-center">
-    <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="days">--</span>
-    <span class="block text-[13px] sm:text-sm text-sandstone/90 mt-0.5">दिन</span>
+    <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="days">{initDays}</span>
+    <span class="block text-[0.8125rem] sm:text-sm text-sandstone/90 mt-0.5">दिन</span>
   </div>
   <div class="rounded-xl border border-brass/30 bg-indigo-mehran/75 backdrop-blur-sm py-2.5 px-1 text-center">
-    <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="hours">--</span>
-    <span class="block text-[13px] sm:text-sm text-sandstone/90 mt-0.5">घंटे</span>
+    <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="hours">{initHours}</span>
+    <span class="block text-[0.8125rem] sm:text-sm text-sandstone/90 mt-0.5">घंटे</span>
   </div>
   <div class="rounded-xl border border-brass/30 bg-indigo-mehran/75 backdrop-blur-sm py-2.5 px-1 text-center">
-    <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="minutes">--</span>
-    <span class="block text-[13px] sm:text-sm text-sandstone/90 mt-0.5">मिनट</span>
+    <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="minutes">{initMinutes}</span>
+    <span class="block text-[0.8125rem] sm:text-sm text-sandstone/90 mt-0.5">मिनट</span>
   </div>
   <div class="rounded-xl border border-brass/30 bg-indigo-mehran/75 backdrop-blur-sm py-2.5 px-1 text-center">
-    <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="seconds">--</span>
-    <span class="block text-[13px] sm:text-sm text-sandstone/90 mt-0.5">सेकंड</span>
+    <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="seconds">{initSeconds}</span>
+    <span class="block text-[0.8125rem] sm:text-sm text-sandstone/90 mt-0.5">सेकंड</span>
   </div>
 </div>
 
@@ -43,7 +51,7 @@ const { targetIso } = Astro.props;
         if (!targetStr) return;
         const diff = new Date(targetStr).getTime() - now;
 
-        if (diff <= 0) {
+        if (!Number.isFinite(diff) || diff <= 0) {
           el.hidden = true;
           return;
         }
@@ -67,8 +75,25 @@ const { targetIso } = Astro.props;
       });
     };
 
-    update();
-    window.setInterval(update, 1000);
+    let timerId: number | undefined;
+
+    const startTimer = () => {
+      if (timerId !== undefined) return;
+      update();
+      timerId = window.setInterval(update, 1000);
+    };
+
+    const stopTimer = () => {
+      if (timerId === undefined) return;
+      window.clearInterval(timerId);
+      timerId = undefined;
+    };
+
+    startTimer();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopTimer();
+      else startTimer();
+    });
   }
 
   initCountdowns();

@@ -2,47 +2,30 @@
 import { weddingData, type FamilyBranch } from '../data/wedding';
 import RoyalProcession from './RoyalProcession.astro';
 
-// Layout tailored to current member counts and name lengths:
-// - nanihal (18 short) + vinit (11 long, 1-col on md+) pair in Row 1 with matching heights
-// - bhuada (4) spans full width as a clean 2x2 / 1x4 strip
-// - jawai (19 long with villages) spans full width in 2 generous columns so names stay on 1 line
-// - darshanabhilashi (38 short) spans full width in 4 columns
-const branchOrder = ['nanihal', 'vinit', 'bhuada', 'jawai', 'darshanabhilashi'];
+// Authentic cultural sequence with consistent full-width cards so no card has
+// uneven neighbor whitespace and every name fits cleanly without cramped wrapping.
+const branchOrder = ['nanihal', 'bhuada', 'jawai', 'vinit', 'darshanabhilashi'];
 const orderedBranches: FamilyBranch[] = branchOrder
   .map((id) => weddingData.familyBranches.find((b) => b.id === id))
   .filter((b): b is FamilyBranch => Boolean(b));
 ---
 
 <div class="space-y-8 sm:space-y-10">
-  <RoyalProcession tone="gold" />
-
-  <!-- पारिवारिक शाखाएँ: सभी नाम सीधे पठनीय रूप में -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+  <!-- पारिवारिक शाखाएँ: एकसमान चौड़ाई व सुव्यवस्थित क्रम -->
+  <div class="space-y-5">
     {orderedBranches.map((branch) => {
-      const isDarshan = branch.id === 'darshanabhilashi';
-      const isJawai = branch.id === 'jawai';
-      const isBhuada = branch.id === 'bhuada';
-      const isVinit = branch.id === 'vinit';
-      const isFullWidth = isDarshan || isJawai || isBhuada;
-
-      const listGridClass = isDarshan
-        ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4'
-        : isBhuada
-          ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
-          : isJawai
-            ? 'grid-cols-1 sm:grid-cols-2'
-            : isVinit
-              ? 'grid-cols-1 sm:grid-cols-2 md:grid-cols-1'
-              : 'grid-cols-1 min-[420px]:grid-cols-2';
+      const listGridClass =
+        branch.id === 'darshanabhilashi'
+          ? 'grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4'
+          : branch.id === 'nanihal'
+            ? 'grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3'
+            : branch.id === 'bhuada'
+              ? 'grid-cols-1 sm:grid-cols-2'
+              : 'grid-cols-1 md:grid-cols-2';
 
       return (
-        <section
-          class:list={[
-            'rounded-2xl border border-brass/30 bg-sandstone-soft/90 p-5 sm:p-7 shadow-[0_8px_28px_rgba(13,27,42,0.04)] flex flex-col gap-4 min-w-0',
-            isFullWidth ? 'md:col-span-2' : '',
-          ]}
-        >
-          <div class="border-b border-brass/25 pb-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
+        <section class="rounded-2xl border border-brass/30 bg-sandstone-soft/95 p-5 sm:p-7 shadow-[0_6px_22px_rgba(13,27,42,0.04)] flex flex-col gap-4">
+          <div class="border-b border-brass/20 pb-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
             <h3 class="font-display text-xl sm:text-2xl font-bold text-indigo-royal">
               {branch.title}
             </h3>
@@ -51,7 +34,7 @@ const orderedBranches: FamilyBranch[] = branchOrder
             </p>
           </div>
 
-          <ul class:list={['grid gap-x-4 sm:gap-x-5 gap-y-2.5 text-base text-ink', listGridClass]}>
+          <ul class:list={['grid gap-x-3 sm:gap-x-6 gap-y-2.5 text-[0.9375rem] sm:text-base text-ink', listGridClass]}>
             {branch.members.map((member) => (
               <li class="flex items-start gap-2.5 leading-relaxed min-w-0">
                 <span class="w-1.5 h-1.5 rounded-full bg-brass/80 shrink-0 mt-[0.65em]" aria-hidden="true"></span>
@@ -64,28 +47,31 @@ const orderedBranches: FamilyBranch[] = branchOrder
     })}
   </div>
 
+  <RoyalProcession tone="gold" />
+
   <!-- बाल मनुहार -->
-  <div class="max-w-2xl mx-auto rounded-2xl border border-brass/35 border-t-4 border-t-sindoor/80 bg-sandstone-soft px-5 py-6 sm:px-10 sm:py-8 text-center shadow-[0_12px_36px_rgba(13,27,42,0.05)] space-y-4">
-    <div class="space-y-3">
+  <div class="max-w-3xl mx-auto rounded-2xl border border-brass/35 bg-sandstone-soft px-5 py-6 sm:px-8 sm:py-8 text-center shadow-[0_12px_36px_rgba(13,27,42,0.05)] space-y-5">
+    <div class="space-y-2.5">
       <p class="text-sm sm:text-base font-semibold text-brass-muted">
         {weddingData.balManuhar.title}
       </p>
       <p class="font-display text-xl sm:text-2xl font-bold text-sindoor leading-relaxed">
         {weddingData.balManuhar.quote}
       </p>
-      <div class="pt-1 flex flex-wrap items-center justify-center gap-2">
+    </div>
+
+    <div class="space-y-2.5 pt-1">
+      <div class="flex flex-wrap items-center justify-center gap-2">
         {weddingData.balManuhar.kakosaChildren.map((child) => (
-          <span class="px-3.5 py-1.5 rounded-full bg-sandstone border border-brass/30 text-sm sm:text-base font-medium text-indigo-royal">
+          <span class="px-3.5 py-1.5 rounded-full bg-sandstone border border-brass/40 text-sm sm:text-base font-medium text-indigo-royal max-w-full break-words">
             {child}
           </span>
         ))}
       </div>
-    </div>
 
-    <div class="pt-4 border-t border-brass/20 space-y-2.5">
       <div class="flex flex-wrap items-center justify-center gap-2">
         {weddingData.balManuhar.mamosaChildren.map((child) => (
-          <span class="px-3.5 py-1.5 rounded-full bg-sandstone border border-brass/30 text-sm sm:text-base font-medium text-indigo-royal">
+          <span class="px-3.5 py-1.5 rounded-full bg-[#F4E6E1] border border-sindoor/30 text-sm sm:text-base font-medium text-[#6F1D1D] max-w-full break-words">
             {child}
           </span>
         ))}
