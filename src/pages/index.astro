@@ -44,7 +44,7 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
       <CornerFiligree position="br" tone="bright" />
     </div>
 
-    <div class="relative z-10 w-full max-w-3xl mx-auto px-6 sm:px-10 py-9 sm:py-12 text-center flex flex-col items-center gap-4 sm:gap-5">
+    <div class="hero-intro relative z-10 w-full max-w-3xl mx-auto px-6 sm:px-10 py-9 sm:py-12 text-center flex flex-col items-center gap-4 sm:gap-5">
       <!-- मंगलाचरण -->
       <p class="font-display text-base sm:text-lg font-semibold text-brass-bright">
         {weddingData.auspicious.om}
@@ -85,23 +85,22 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
 
       <Countdown targetIso={weddingData.couple.countdownTargetIso} />
 
-      <div>
-        <a
-          href="#patrika"
-          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-brass to-brass-bright text-indigo-royal font-bold text-base shadow-lg hover:brightness-105 active:scale-[0.98] transition-all min-h-[48px]"
-        >
-          <span>निमंत्रण कार्ड पढ़ें</span>
-          <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-      </div>
+      <a
+        href="#patrika"
+        class="scroll-cue inline-flex min-h-11 items-center gap-2 text-sm font-medium text-sandstone-warm hover:text-brass-bright transition-colors"
+        aria-label="नीचे स्क्रॉल करके निमंत्रण पढ़ें"
+      >
+        <span>आगे पढ़ने के लिए नीचे स्क्रॉल करें</span>
+        <svg viewBox="0 0 24 24" class="scroll-cue-arrow w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
     </div>
   </section>
 
   <!-- २. अभिमंत्रण पत्रिका -->
   <section id="patrika" class="patrika-surface jaali-pattern py-12 sm:py-20 px-4 sm:px-6 lg:px-8 scroll-mt-11 md:scroll-mt-12">
-    <div class="max-w-4xl mx-auto royal-frame bg-sandstone-soft/95 rounded-2xl px-4 pb-8 pt-7 sm:px-10 md:px-12 sm:pb-12 sm:pt-9 text-center">
+    <div class="scroll-reveal max-w-4xl mx-auto royal-frame bg-sandstone-soft/95 rounded-2xl px-4 pb-8 pt-7 sm:px-10 md:px-12 sm:pb-12 sm:pt-9 text-center">
       <CornerFiligree position="tl" />
       <CornerFiligree position="tr" />
       <CornerFiligree position="bl" />
@@ -196,7 +195,7 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
   <!-- ३. मांगलिक कार्यक्रम सारणी -->
   <section id="karyakram" class="relative indigo-palace-surface text-sandstone border-y border-brass/35 scroll-mt-11 md:scroll-mt-12">
     <div class="jodhpuri-arch-border jodhpuri-arch-border-flip w-full" aria-hidden="true"></div>
-    <div class="max-w-4xl mx-auto py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <div class="scroll-reveal max-w-4xl mx-auto py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
       <ManglikSarni />
     </div>
     <div class="jodhpuri-arch-border w-full" aria-hidden="true"></div>
@@ -205,7 +204,7 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
   <!-- ४. स्वजन एवं पारिवारिक विवरण (सभी नाम सीधे खुले हुए) -->
   <section id="swajan" class="patrika-surface py-12 sm:py-20 px-4 sm:px-6 lg:px-8 scroll-mt-11 md:scroll-mt-12">
     <div class="max-w-4xl mx-auto space-y-8 sm:space-y-10">
-      <div class="text-center space-y-2">
+      <div class="scroll-reveal text-center space-y-2">
         <p class="text-sm font-semibold text-brass-muted">
           कुलरिया एवं आत्मीय स्वजन
         </p>
@@ -214,14 +213,16 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
         </h2>
       </div>
 
-      <FamilyDirectory />
+      <div class="scroll-reveal">
+        <FamilyDirectory />
+      </div>
     </div>
   </section>
 
   <!-- ५. निमंत्रक, आमंत्रण स्थल एवं प्रतिष्ठान -->
   <section class="sandstone-band-surface py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-brass/25">
     <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5 text-center">
-      <div class="rounded-2xl border border-brass/35 border-t-4 border-t-brass bg-sandstone-soft p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+      <div class="scroll-reveal rounded-2xl border border-brass/35 border-t-4 border-t-brass bg-sandstone-soft p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
         <div class="space-y-1.5">
           <p class="text-sm sm:text-base font-bold text-brass-muted">{weddingData.host.inviterLabel}</p>
           <p class="text-base sm:text-[17px] text-ink font-medium leading-relaxed">
@@ -239,7 +240,7 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
         </a>
       </div>
 
-      <div class="rounded-2xl border border-brass/35 border-t-4 border-t-emerald bg-sandstone-soft p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+      <div class="scroll-reveal rounded-2xl border border-brass/35 border-t-4 border-t-emerald bg-sandstone-soft p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
         <div class="space-y-1.5">
           <p class="text-sm sm:text-base font-bold text-emerald">{weddingData.host.venueLabel}</p>
           <p class="text-base sm:text-[17px] text-ink font-medium leading-relaxed">
@@ -260,7 +261,7 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
         </a>
       </div>
 
-      <div class="rounded-2xl border border-brass/35 border-t-4 border-t-sindoor bg-sandstone-soft p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+      <div class="scroll-reveal rounded-2xl border border-brass/35 border-t-4 border-t-sindoor bg-sandstone-soft p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
         <div class="space-y-1.5">
           <p class="text-sm sm:text-base font-bold text-sindoor">{weddingData.host.firmLabel}</p>
           <p class="text-base sm:text-[17px] text-ink font-medium leading-relaxed">
@@ -295,5 +296,38 @@ import dulhanPortrait from '../assets/dulhan-marwari.jpg';
     }
   }
 
+  function initScrollReveals() {
+    const revealItems = document.querySelectorAll<HTMLElement>('.scroll-reveal');
+    if (
+      !revealItems.length ||
+      !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' },
+    );
+
+    revealItems.forEach((item) => {
+      if (item.getBoundingClientRect().top < window.innerHeight) {
+        item.classList.add('is-revealed');
+      } else {
+        item.classList.add('is-pending');
+        observer.observe(item);
+      }
+    });
+  }
+
   initGuestPersonalization();
+  initScrollReveals();
 </script>

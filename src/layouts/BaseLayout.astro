@@ -94,7 +94,7 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
       </div>
     </footer>
 
-    <audio id="wedding-audio" src={withBase('/wedding-music.mp3')} loop preload="metadata" playsinline></audio>
+    <audio id="wedding-audio" src={withBase('/wedding-music.mp3')} autoplay loop preload="metadata" playsinline></audio>
 
     <div class="floating-actions fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-6 z-50 flex flex-col items-center gap-3">
       <button
