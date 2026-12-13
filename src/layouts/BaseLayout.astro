@@ -37,6 +37,8 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
+    {ogImageUrl.startsWith('https://') && <meta property="og:image:secure_url" content={ogImageUrl} />}
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${weddingData.couple.groomFirst} संग ${weddingData.couple.brideFirst} — शुभ विवाह निमंत्रण`} />
@@ -49,7 +51,7 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
     <Font cssVariable="--font-astro-serif" preload />
     <Font cssVariable="--font-astro-sans" preload />
   </head>
-  <body id="top" class="min-h-screen flex flex-col bg-khadi text-ink antialiased">
+  <body id="top" data-share-card={withBase('/kankotri-card.jpg')} class="min-h-screen flex flex-col bg-khadi text-ink antialiased">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-sindoor focus:text-khadi-soft focus:font-semibold"
@@ -301,10 +303,46 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
       const shareTitle = 'शुभ विवाह निमंत्रण — कमलेश संग केसर';
       const shareText =
         'श्री गणेशाय नमः। कमलेश संग केसर के शुभ विवाह (9 मार्च 2027) में सपरिवार पधारने का सादर निमंत्रण। पूर्ण पत्रिका व स्थान मैप यहाँ देखें:';
+      const shareCardUrl = document.body.dataset.shareCard;
+      let cachedShareFile: File | null = null;
+
+      if (shareCardUrl && typeof navigator.canShare === 'function') {
+        const prefetchCard = () => {
+          fetch(shareCardUrl)
+            .then((res) => (res.ok ? res.blob() : null))
+            .then((blob) => {
+              if (!blob) return;
+              const file = new File([blob], 'kamlesh-kesar-vivah-nimantran.jpg', {
+                type: 'image/jpeg',
+              });
+              if (navigator.canShare?.({ files: [file] })) {
+                cachedShareFile = file;
+              }
+            })
+            .catch(() => undefined);
+        };
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(prefetchCard, { timeout: 2500 });
+        } else {
+          window.setTimeout(prefetchCard, 1200);
+        }
+      }
 
       shareButtons.forEach((btn) => {
         btn.addEventListener('click', async () => {
           const shareUrl = window.location.href;
+          if (cachedShareFile && navigator.share && navigator.canShare?.({ files: [cachedShareFile] })) {
+            try {
+              await navigator.share({
+                files: [cachedShareFile],
+                title: shareTitle,
+                text: `${shareText}\n${shareUrl}`,
+              });
+              return;
+            } catch (err) {
+              if ((err as Error)?.name === 'AbortError') return;
+            }
+          }
           if (navigator.share) {
             try {
               await navigator.share({
