@@ -10,44 +10,38 @@ const orderedBranches: FamilyBranch[] = branchOrder
   .filter((b): b is FamilyBranch => Boolean(b));
 ---
 
-<div class="space-y-8 sm:space-y-10">
+<div class="space-y-6 sm:space-y-8">
   <!-- पारिवारिक शाखाएँ: एकसमान चौड़ाई व सुव्यवस्थित क्रम -->
-  <div class="space-y-5">
-    {orderedBranches.map((branch) => {
-      const listGridClass =
-        branch.id === 'darshanabhilashi'
-          ? 'grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4'
-          : branch.id === 'nanihal'
-            ? 'grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3'
-            : branch.id === 'bhuada'
-              ? 'grid-cols-1 sm:grid-cols-2'
-              : 'grid-cols-1 md:grid-cols-2';
+  <div class="space-y-4 sm:space-y-5">
+    {orderedBranches.map((branch) => (
+      <section
+        id={`branch-${branch.id}`}
+        class="designer-card-light royal-reveal rounded-2xl p-4 sm:p-6 flex flex-col gap-3 scroll-mt-[calc(4rem+env(safe-area-inset-top))]"
+      >
+        <div class="border-b border-brass/30 pb-2 sm:pb-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
+          <h3 class="font-display text-lg sm:text-2xl text-sindoor">
+            {branch.title}
+          </h3>
+          <p class="text-xs sm:text-sm font-semibold text-brass-muted">
+            {branch.subtitle}
+          </p>
+        </div>
 
-      return (
-        <section
-          id={`branch-${branch.id}`}
-          class="designer-card-light royal-reveal rounded-2xl p-5 sm:p-7 flex flex-col gap-4 scroll-mt-[calc(4rem+env(safe-area-inset-top))]"
+        <ul
+          data-bullet-flow
+          class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[0.9375rem] sm:text-base text-ink leading-[1.8]"
         >
-          <div class="border-b border-brass/30 pb-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
-            <h3 class="font-display text-xl sm:text-2xl text-sindoor">
-              {branch.title}
-            </h3>
-            <p class="text-sm font-semibold text-brass-muted">
-              {branch.subtitle}
-            </p>
-          </div>
-
-          <ul class:list={['grid gap-x-3 sm:gap-x-6 gap-y-2.5 text-[0.9375rem] sm:text-base text-ink', listGridClass]}>
-            {branch.members.map((member) => (
-              <li class="flex items-start gap-2.5 leading-relaxed min-w-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-sindoor/75 shrink-0 mt-[0.65em]" aria-hidden="true"></span>
-                <span class="min-w-0 break-words">{member}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      );
-    })}
+          {branch.members.map((member, idx) => (
+            <li class="inline-flex items-baseline max-w-full">
+              <span>{member.replace(/^श्री\s+/, 'श्री\u00A0')}</span>
+              {idx < branch.members.length - 1 && (
+                <span data-bullet-sep class="text-sindoor/75 font-bold ml-2 select-none" aria-hidden="true">•</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
 
   <RoyalProcession tone="gold" />
@@ -55,34 +49,34 @@ const orderedBranches: FamilyBranch[] = branchOrder
   <!-- बाल मनुहार -->
   <div
     id="bal-manuhar"
-    class="max-w-3xl mx-auto designer-card-light royal-reveal rounded-2xl px-5 py-6 sm:px-9 sm:py-9 text-center space-y-5 scroll-mt-[calc(4rem+env(safe-area-inset-top))]"
+    class="max-w-3xl mx-auto designer-card-light royal-reveal rounded-2xl px-4 py-4 sm:px-7 sm:py-6 text-center space-y-3 sm:space-y-4 scroll-mt-[calc(4rem+env(safe-area-inset-top))]"
   >
-    <div class="space-y-2.5">
-      <p class="text-sm sm:text-base font-semibold text-brass-muted">
+    <div class="space-y-1 sm:space-y-1.5">
+      <p class="text-xs sm:text-sm font-semibold text-brass-muted">
         {weddingData.balManuhar.title}
       </p>
-      <p class="font-serif text-xl sm:text-2xl text-sindoor leading-relaxed">
+      <p class="font-serif text-base sm:text-xl text-sindoor leading-snug sm:leading-relaxed max-w-xl mx-auto">
         {weddingData.balManuhar.quote}
       </p>
     </div>
 
-    <div class="space-y-3.5 pt-1">
-      <div class="flex flex-wrap items-center justify-center gap-2">
+    <div class="space-y-2.5 pt-0.5">
+      <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
         {weddingData.balManuhar.kakosaChildren.map((child) => (
-          <span class="px-3.5 py-1.5 rounded-full bg-haldi-wash/85 border border-brass/50 text-sm sm:text-base font-medium text-ink max-w-full break-words">
+          <span class="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-haldi-wash/85 border border-brass/50 text-xs sm:text-sm font-medium text-ink max-w-full break-words">
             {child}
           </span>
         ))}
       </div>
 
       <div
-        class="w-40 sm:w-56 h-px mx-auto bg-gradient-to-r from-transparent via-brass/65 to-transparent"
+        class="w-32 sm:w-48 h-px mx-auto bg-gradient-to-r from-transparent via-brass/65 to-transparent"
         aria-hidden="true"
       ></div>
 
-      <div class="flex flex-wrap items-center justify-center gap-2">
+      <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
         {weddingData.balManuhar.mamosaChildren.map((child) => (
-          <span class="px-3.5 py-1.5 rounded-full bg-[#F6E3DD] border border-sindoor/35 text-sm sm:text-base font-medium text-[#6F1D1D] max-w-full break-words">
+          <span class="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#F6E3DD] border border-sindoor/35 text-xs sm:text-sm font-medium text-[#6F1D1D] max-w-full break-words">
             {child}
           </span>
         ))}
@@ -90,3 +84,35 @@ const orderedBranches: FamilyBranch[] = branchOrder
     </div>
   </div>
 </div>
+
+<script>
+  function syncBulletSeparators() {
+    const lists = document.querySelectorAll<HTMLElement>('[data-bullet-flow]');
+    lists.forEach((list) => {
+      const items = Array.from(list.children) as HTMLElement[];
+      if (items.length < 2) return;
+
+      const tops = items.map((item) => item.offsetTop);
+      items.forEach((item, idx) => {
+        const sep = item.querySelector<HTMLElement>('[data-bullet-sep]');
+        if (!sep) return;
+        const isLineEnd = idx < items.length - 1 && tops[idx + 1] > tops[idx];
+        sep.classList.toggle('invisible', isLineEnd);
+      });
+    });
+  }
+
+  syncBulletSeparators();
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(syncBulletSeparators);
+  }
+  if ('ResizeObserver' in window) {
+    const lists = document.querySelectorAll<HTMLElement>('[data-bullet-flow]');
+    if (lists.length) {
+      const ro = new ResizeObserver(syncBulletSeparators);
+      lists.forEach((list) => ro.observe(list));
+    }
+  } else {
+    window.addEventListener('resize', syncBulletSeparators, { passive: true });
+  }
+</script>
