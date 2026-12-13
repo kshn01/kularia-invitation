@@ -667,6 +667,54 @@
   }
 }
 
+.swipe-up-hand {
+  animation: swipe-up-motion 1.75s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.swipe-up-trail {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: swipe-up-trail-fade 1.75s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes swipe-up-motion {
+  0% {
+    transform: translate3d(0, 5px, 0);
+    opacity: 0.45;
+  }
+
+  55% {
+    transform: translate3d(0, -5px, 0);
+    opacity: 1;
+  }
+
+  85%,
+  100% {
+    transform: translate3d(0, -5px, 0);
+    opacity: 0.35;
+  }
+}
+
+@keyframes swipe-up-trail-fade {
+  0% {
+    transform: scaleY(0.4);
+    opacity: 0.25;
+  }
+
+  55% {
+    transform: scaleY(1);
+    opacity: 0.9;
+  }
+
+  85%,
+  100% {
+    transform: scaleY(0.6);
+    opacity: 0.2;
+  }
+}
+
 .pushp-node {
   position: fixed;
   top: 0;
@@ -687,6 +735,8 @@
   .pushp-tap-btn::after,
   .pushp-tap-hand,
   .pushp-tap-ring,
+  .swipe-up-hand,
+  .swipe-up-trail,
   .sarni-timeline-item--main .sarni-timeline-dot::after,
   .scroll-cue-chevron {
     animation: none !important;

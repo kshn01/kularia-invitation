@@ -27,7 +27,7 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
 
     <!-- Perimeter Kankotri rule & corner kalka filigree -->
     <div
-      class="pointer-events-none absolute inset-x-2.5 top-5 bottom-2.5 sm:inset-x-5 sm:top-6 sm:bottom-4 rounded-2xl border border-brass/40"
+      class="pointer-events-none absolute inset-x-3 top-5 bottom-3 sm:inset-x-5 sm:top-6 sm:bottom-4 rounded-2xl border border-brass/40"
       aria-hidden="true"
     >
       <CornerFiligree position="tl" tone="retro" />
@@ -36,16 +36,16 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
       <CornerFiligree position="br" tone="retro" />
     </div>
 
-    <div class="hero-inner relative z-10 flex-1 w-full max-w-5xl mx-auto px-5 sm:px-10 md:px-12 py-3.5 sm:py-10 flex items-center">
-      <div class="w-full grid grid-cols-1 md:grid-cols-12 items-center gap-2.5 sm:gap-5 md:gap-8">
+    <div class="hero-inner relative z-10 flex-1 w-full max-w-4xl mx-auto px-7 sm:px-12 py-5 sm:py-8 flex items-center justify-center">
+      <div class="w-full grid grid-cols-1 md:grid-cols-12 items-center gap-3.5 sm:gap-5 md:gap-8">
         <!-- दायाँ / मोबाइल पर शीर्ष: फ्रेम में श्री गणेश जी व शाही मोहर -->
         <div class="order-1 md:order-2 md:col-span-5 flex flex-col items-center">
-          <div class="ganesh-miniature-frame w-36 sm:w-52 md:w-full md:max-w-[19.5rem] aspect-[4/5] rounded-2xl overflow-hidden flex items-center justify-center">
+          <div class="ganesh-miniature-frame w-40 sm:w-48 md:w-full md:max-w-[18.5rem] aspect-[4/5] rounded-2xl overflow-hidden flex items-center justify-center">
             <Image
               src={ganeshHeroArt}
               alt="कमल आसन पर विराजित श्री गणेश जी का पारंपरिक राजस्थानी कंकू-पत्रिका चित्र"
               widths={[400, 760]}
-              sizes="(max-width: 767px) 160px, 312px"
+              sizes="(max-width: 767px) 192px, 296px"
               loading="eager"
               class="w-full h-full object-cover object-center scale-[1.10] mix-blend-multiply select-none"
             />
@@ -55,7 +55,7 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
             type="button"
             id="hero-crest-trigger"
             aria-label="शाही मोहर पर टैप कर पुष्प-कुमकुम आभा बिखेरें"
-            class="-mt-4 sm:-mt-6 relative z-10 flex items-center justify-center rounded-full bg-khadi p-1 shadow-[0_6px_18px_rgba(92,48,22,0.18)] ring-1 ring-brass/65 transition-transform hover:scale-105 active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
+            class="-mt-4 sm:-mt-5 relative z-10 flex items-center justify-center rounded-full bg-khadi p-1 shadow-[0_6px_18px_rgba(92,48,22,0.18)] ring-1 ring-brass/65 transition-transform hover:scale-105 active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
           >
             <RoyalCrest
               monogram={weddingData.couple.monogram}
@@ -65,9 +65,9 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
           </button>
         </div>
 
-        <!-- बायाँ / मुख्य निमंत्रण लेख -->
-        <div class="order-2 md:order-1 md:col-span-7 flex flex-col items-center md:items-start text-center md:text-left gap-2 sm:gap-3.5 min-w-0">
-          <p class="font-display text-base sm:text-xl text-sindoor">
+        <!-- बायाँ / मुख्य निमंत्रण लेख (पूर्णतः केंद्रित) -->
+        <div class="order-2 md:order-1 md:col-span-7 flex flex-col items-center text-center gap-2.5 sm:gap-3.5 min-w-0">
+          <p class="font-display text-lg sm:text-xl text-sindoor">
             {weddingData.auspicious.om}
           </p>
 
@@ -85,7 +85,7 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
 
           <h1 class="font-display hero-couple-heading text-sindoor max-w-full">
             {weddingData.couple.groomFull}
-            <span class="flex items-center justify-center md:justify-start gap-3 text-sm sm:text-lg text-brass-muted my-0.5 sm:my-1">
+            <span class="flex items-center justify-center gap-3 text-sm sm:text-lg text-brass-muted my-0.5 sm:my-1">
               <span class="h-px w-8 bg-brass/70" aria-hidden="true"></span>
               <span>संग</span>
               <span class="h-px w-8 bg-brass/70" aria-hidden="true"></span>
@@ -93,7 +93,7 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
             {weddingData.couple.brideFull}
           </h1>
 
-          <div class="w-full max-w-sm md:max-w-md border-y border-brass/45 py-1.5 sm:py-2.5 space-y-0.5">
+          <div class="w-full max-w-sm border-y border-brass/45 py-2 sm:py-2.5 space-y-0.5">
             <p class="font-serif text-base sm:text-xl text-ink">
               {weddingData.couple.mainWeddingDateDisplay}
             </p>
@@ -102,25 +102,24 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
             </p>
           </div>
 
-          <Countdown
-            targetIso={weddingData.couple.countdownTargetIso}
-            className="md:mx-0"
-          />
+          <Countdown targetIso={weddingData.couple.countdownTargetIso} />
         </div>
       </div>
     </div>
 
-    <!-- बीच का सूक्ष्म स्क्रॉल संकेत -->
-    <div class="relative z-10 pb-4 sm:pb-6 px-4 flex justify-center shrink-0">
+    <!-- TikTok-style pure CSS swipe-up coachmark -->
+    <div
+      id="hero-swipe-cue"
+      class="relative z-10 pt-1 pb-5 sm:pb-7 px-16 flex justify-center shrink-0 transition-opacity duration-300"
+    >
       <a
         href="#patrika"
-        class="inline-flex items-center gap-2.5 px-3 py-1.5 min-h-[44px] text-xs sm:text-sm font-semibold text-sindoor/90 hover:text-sindoor transition-colors"
+        aria-label="ऊपर स्वाइप करें या टैप कर निमंत्रण पत्रिका देखें"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[44px] rounded-full bg-khadi-soft/95 hover:bg-haldi-wash border border-brass/55 shadow-[0_6px_18px_rgba(92,48,22,0.1)] text-xs sm:text-sm font-bold text-sindoor whitespace-nowrap transition-colors"
       >
-        <span class="h-px w-6 sm:w-10 bg-brass/65" aria-hidden="true"></span>
-        <span>आगे पढ़ने के लिए नीचे सरकाएँ</span>
         <svg
           viewBox="0 0 24 24"
-          class="scroll-cue-chevron w-4 h-4 shrink-0"
+          class="w-4 h-4 shrink-0 text-sindoor"
           fill="none"
           stroke="currentColor"
           stroke-width="2"
@@ -128,10 +127,13 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
           stroke-linejoin="round"
           aria-hidden="true"
         >
-          <path d="m7 7 5 5 5-5" />
-          <path d="m7 13 5 5 5-5" />
+          <path class="swipe-up-trail" d="M12 20V8" stroke-opacity="0.55" />
+          <g class="swipe-up-hand">
+            <path d="m7 11 5-5 5 5" />
+            <circle cx="12" cy="17" r="2.2" fill="currentColor" stroke="none" />
+          </g>
         </svg>
-        <span class="h-px w-6 sm:w-10 bg-brass/65" aria-hidden="true"></span>
+        <span>ऊपर स्वाइप करें</span>
       </a>
     </div>
   </section>
@@ -139,79 +141,87 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
   <!-- २. अभिमंत्रण पत्रिका -->
   <section
     id="patrika"
-    class="patrika-surface jaali-pattern py-12 sm:py-20 safe-x scroll-mt-[calc(3.75rem+env(safe-area-inset-top))]"
+    class="patrika-surface jaali-pattern py-8 sm:py-16 safe-x scroll-mt-[calc(3.75rem+env(safe-area-inset-top))]"
   >
-    <div class="max-w-4xl mx-auto royal-frame rounded-2xl px-5 pb-9 pt-11 sm:px-11 md:px-12 sm:pb-12 sm:pt-12 text-center">
+    <div class="max-w-4xl mx-auto royal-frame rounded-2xl px-5 pb-7 pt-10 sm:px-11 md:px-12 sm:pb-12 sm:pt-12 text-center">
       <CornerFiligree position="tl" />
       <CornerFiligree position="tr" />
       <CornerFiligree position="bl" />
       <CornerFiligree position="br" />
 
-      <ToranBandhanwar className="max-w-2xl mx-auto px-4 sm:px-6 mb-4 sm:mb-5" />
+      <ToranBandhanwar className="max-w-2xl mx-auto px-4 sm:px-6 mb-3.5 sm:mb-5" />
 
-      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs sm:text-sm font-semibold text-[#5C3D0C] mb-5 sm:mb-6">
+      <div class="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-5 gap-y-1 text-xs sm:text-sm font-semibold text-[#5C3D0C] mb-4 sm:mb-6">
         {weddingData.auspicious.invocations.map((invocation) => (
           <span>{invocation}</span>
         ))}
       </div>
 
-      <div class="flex justify-center mb-4 sm:mb-5">
+      <div class="flex justify-center mb-3.5 sm:mb-5">
         <KalashEmblem />
       </div>
 
-      <p class="font-serif text-lg sm:text-xl text-sindoor leading-relaxed max-w-xl mx-auto whitespace-pre-line">
+      <p class="font-serif text-base sm:text-xl text-sindoor leading-relaxed max-w-xl mx-auto whitespace-pre-line">
         {weddingData.auspicious.ganeshVandana}
       </p>
 
-      <JaaliDivider className="my-6 sm:my-8" />
+      <JaaliDivider className="my-5 sm:my-7" />
 
-      <p class="text-base sm:text-lg leading-relaxed text-ink max-w-2xl mx-auto">
+      <p class="text-[0.9375rem] sm:text-lg leading-relaxed text-ink max-w-2xl mx-auto">
         {weddingData.auspicious.blessingsText}
       </p>
 
-      <!-- वर एवं वधू पक्ष -->
-      <div class="mt-8 sm:mt-9 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 text-center">
-        <div class="designer-card-light royal-reveal rounded-xl p-5 sm:p-6 flex flex-col items-center gap-2.5 min-w-0">
-          <div class="w-24 h-28 sm:w-28 sm:h-34 mx-auto jharokha-frame overflow-hidden border-2 border-sindoor/55 ring-2 ring-brass/45 ring-offset-2 ring-offset-khadi bg-khadi-soft shadow-md">
-            <Image
-              src={dulhaPortrait}
-              alt={`मारवाड़ी शाही साफा व शेरवानी में वर ${weddingData.couple.groomFull} का चित्र`}
-              widths={[224, 320]}
-              sizes="(max-width: 640px) 96px, 112px"
-              loading="lazy"
-              class="w-full h-full object-cover object-top retro-photo-grade"
-            />
-          </div>
-          <div class="space-y-1.5 pt-1">
-            <h2 class="font-display text-2xl sm:text-3xl text-sindoor">
-              {weddingData.couple.groomFull}
-            </h2>
-            <p class="text-base text-ink leading-relaxed">
-              {weddingData.couple.groomParents}
-            </p>
-          </div>
-        </div>
+      <!-- वर एवं वधू -->
+      <div class="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 text-center">
+        {[
+          {
+            portrait: dulhaPortrait,
+            alt: `मारवाड़ी शाही साफा व शेरवानी में वर ${weddingData.couple.groomFull} का चित्र`,
+            fullName: weddingData.couple.groomFull,
+            relation: weddingData.couple.groomRelation,
+            mother: weddingData.couple.groomMother,
+            father: weddingData.couple.groomFather,
+          },
+          {
+            portrait: dulhanPortrait,
+            alt: `राजपूती पोशाक व बोरला में वधू ${weddingData.couple.brideFull} का चित्र`,
+            fullName: weddingData.couple.brideFull,
+            relation: weddingData.couple.brideRelation,
+            mother: weddingData.couple.brideMother,
+            father: weddingData.couple.brideFather,
+          },
+        ].map((person) => (
+          <div class="designer-card-light royal-reveal rounded-xl p-4 sm:p-5 md:p-6 flex flex-row md:flex-col items-center text-left md:text-center gap-3.5 sm:gap-4 md:gap-2.5 min-w-0">
+            <div class="w-[4.5rem] h-[5.5rem] sm:w-20 sm:h-24 md:w-28 md:h-34 shrink-0 md:mx-auto jharokha-frame overflow-hidden border-2 border-sindoor/55 ring-2 ring-brass/45 ring-offset-2 ring-offset-khadi bg-khadi-soft shadow-md">
+              <Image
+                src={person.portrait}
+                alt={person.alt}
+                widths={[224, 320]}
+                sizes="(max-width: 767px) 80px, 112px"
+                loading="lazy"
+                class="w-full h-full object-cover object-top retro-photo-grade"
+              />
+            </div>
 
-        <div class="designer-card-light royal-reveal rounded-xl p-5 sm:p-6 flex flex-col items-center gap-2.5 min-w-0">
-          <div class="w-24 h-28 sm:w-28 sm:h-34 mx-auto jharokha-frame overflow-hidden border-2 border-sindoor/55 ring-2 ring-brass/45 ring-offset-2 ring-offset-khadi bg-khadi-soft shadow-md">
-            <Image
-              src={dulhanPortrait}
-              alt={`राजपूती पोशाक व बोरला में वधू ${weddingData.couple.brideFull} का चित्र`}
-              widths={[224, 320]}
-              sizes="(max-width: 640px) 96px, 112px"
-              loading="lazy"
-              class="w-full h-full object-cover object-top retro-photo-grade"
-            />
+            <div class="flex-1 min-w-0 space-y-1.5 md:w-full md:pt-1">
+              <h2 class="font-display text-xl sm:text-2xl md:text-3xl text-sindoor leading-tight">
+                {person.fullName}
+              </h2>
+
+              <div class="space-y-0.5 text-[0.875rem] sm:text-[0.9375rem] md:text-base text-ink leading-snug sm:leading-relaxed">
+                <p class="flex flex-wrap items-center justify-start md:justify-center gap-x-1.5 gap-y-0.5">
+                  <span class="px-2 py-0.5 rounded-full bg-haldi-wash/90 border border-brass/40 text-[0.6875rem] sm:text-xs font-bold text-brass-muted">
+                    {person.relation}
+                  </span>
+                  <span class="font-semibold">{person.mother}</span>
+                </p>
+                <p class="text-ink-muted text-[0.8125rem] sm:text-sm md:text-[0.9375rem]">
+                  एवं <span class="text-ink font-semibold">{person.father}</span>
+                </p>
+              </div>
+            </div>
           </div>
-          <div class="space-y-1.5 pt-1">
-            <h2 class="font-display text-2xl sm:text-3xl text-sindoor">
-              {weddingData.couple.brideFull}
-            </h2>
-            <p class="text-base text-ink leading-relaxed">
-              {weddingData.couple.brideParents}
-            </p>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   </section>
@@ -234,9 +244,9 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
   <!-- ४. स्वजन एवं पारिवारिक विवरण (सभी नाम सीधे खुले हुए) -->
   <section
     id="swajan"
-    class="patrika-surface jaali-pattern py-12 sm:py-20 safe-x scroll-mt-[calc(3.75rem+env(safe-area-inset-top))]"
+    class="patrika-surface jaali-pattern py-9 sm:py-16 safe-x scroll-mt-[calc(3.75rem+env(safe-area-inset-top))]"
   >
-    <div class="max-w-4xl mx-auto space-y-8 sm:space-y-10">
+    <div class="max-w-4xl mx-auto space-y-6 sm:space-y-9">
       <div class="text-center space-y-2">
         <p class="text-sm font-semibold text-brass-muted">
           कुलरिया एवं आत्मीय स्वजन
@@ -255,7 +265,7 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
   <!-- ५. निमंत्रक, प्रतिष्ठान एवं आमंत्रण स्थल -->
   <section
     id="sthal"
-    class="retro-parchment-surface py-12 sm:py-16 safe-x scroll-mt-[calc(3.75rem+env(safe-area-inset-top))]"
+    class="retro-parchment-surface py-9 sm:py-16 safe-x scroll-mt-[calc(3.75rem+env(safe-area-inset-top))]"
   >
     <div class="max-w-4xl mx-auto space-y-6 sm:space-y-8">
       <div class="text-center space-y-1.5">
@@ -550,98 +560,23 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
 
   initHeroCrestSurprise();
 
-  function initInitialScrollPeek() {
-    if (window.location.hash || window.scrollY > 4) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function initSwipeCueDismiss() {
+    const cue = document.getElementById("hero-swipe-cue");
+    if (!cue) return;
 
-    const root = document.documentElement;
-    const maxScroll = root.scrollHeight - window.innerHeight;
-    if (maxScroll < 140) return;
-
-    let cancelled = false;
-    let rafId = 0;
-    let timerId = 0;
-    const prevScrollBehavior = root.style.scrollBehavior;
-
-    const events = ["touchstart", "wheel", "pointerdown", "keydown"] as const;
-    const cleanup = () => {
-      events.forEach((evt) => window.removeEventListener(evt, cancelPeek));
-      root.removeAttribute("data-peeking");
-      root.style.scrollBehavior = prevScrollBehavior;
-    };
-
-    const cancelPeek = () => {
-      cancelled = true;
-      if (timerId) window.clearTimeout(timerId);
-      if (rafId) cancelAnimationFrame(rafId);
-      cleanup();
-    };
-
-    events.forEach((evt) =>
-      window.addEventListener(evt, cancelPeek, { passive: true, once: true }),
-    );
-
-    const easeOutQuint = (t: number) => 1 - Math.pow(1 - t, 5);
-    const easeInOutQuart = (t: number) =>
-      t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
-
-    const runPeek = () => {
-      if (cancelled || window.scrollY > 4) {
-        cleanup();
-        return;
+    const onScroll = () => {
+      if (window.scrollY > 40) {
+        cue.classList.add("opacity-0", "pointer-events-none");
+        window.removeEventListener("scroll", onScroll);
       }
-
-      const currentMax = root.scrollHeight - window.innerHeight;
-      if (currentMax < 140) {
-        cleanup();
-        return;
-      }
-
-      const peekDistance = Math.min(136, Math.round(currentMax * 0.25));
-      const downMs = 520;
-      const holdMs = 180;
-      const upMs = 620;
-      const totalMs = downMs + holdMs + upMs;
-
-      root.setAttribute("data-peeking", "true");
-      root.style.scrollBehavior = "auto";
-
-      const start = performance.now();
-      const step = (now: number) => {
-        if (cancelled) return;
-        const elapsed = now - start;
-        let y = 0;
-
-        if (elapsed < downMs) {
-          y = peekDistance * easeOutQuint(elapsed / downMs);
-        } else if (elapsed < downMs + holdMs) {
-          y = peekDistance;
-        } else if (elapsed < totalMs) {
-          const backT = (elapsed - downMs - holdMs) / upMs;
-          y = peekDistance * (1 - easeInOutQuart(backT));
-        } else {
-          window.scrollTo(0, 0);
-          cleanup();
-          return;
-        }
-
-        window.scrollTo(0, Math.round(y));
-        rafId = requestAnimationFrame(step);
-      };
-
-      rafId = requestAnimationFrame(step);
     };
 
-    const schedulePeek = () => {
-      timerId = window.setTimeout(runPeek, 700);
-    };
-
-    if (document.readyState === "complete") {
-      schedulePeek();
+    if (window.scrollY > 40) {
+      cue.classList.add("opacity-0", "pointer-events-none");
     } else {
-      window.addEventListener("load", schedulePeek, { once: true });
+      window.addEventListener("scroll", onScroll, { passive: true });
     }
   }
 
-  initInitialScrollPeek();
+  initSwipeCueDismiss();
 </script>
