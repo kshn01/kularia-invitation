@@ -1,9 +1,10 @@
 ---
 interface Props {
   targetIso: string;
+  className?: string;
 }
 
-const { targetIso } = Astro.props;
+const { targetIso, className = '' } = Astro.props;
 const targetMs = new Date(targetIso).getTime();
 const initialDiff = Number.isFinite(targetMs) ? targetMs - Date.now() : 0;
 const isFutureAtBuild = initialDiff > 0;
@@ -17,25 +18,25 @@ const initSeconds = isFutureAtBuild ? pad(Math.floor((initialDiff / 1000) % 60))
 <!-- Shows live countdown automatically when targetIso is in the future; stays cleanly hidden for past dates so no empty gap or 00:00 zeros appear -->
 <div
   hidden={!isFutureAtBuild}
-  class="w-full max-w-sm sm:max-w-md mx-auto grid grid-cols-4 gap-2 sm:gap-3"
+  class={`w-full max-w-sm mx-auto grid grid-cols-4 gap-2 sm:gap-2.5 ${className}`}
   data-countdown={targetIso}
   aria-label="शुभ विवाह समय गणना"
 >
-  <div class="rounded-xl border border-brass/30 bg-indigo-mehran/75 backdrop-blur-sm py-2.5 px-1 text-center">
-    <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="days">{initDays}</span>
-    <span class="block text-[0.8125rem] sm:text-sm text-sandstone/90 mt-0.5">दिन</span>
+  <div class="rounded-lg border border-brass/50 bg-khadi-soft/90 py-2 px-1 text-center shadow-xs">
+    <span class="block font-bold text-xl sm:text-2xl text-sindoor tabular-nums leading-tight" data-unit="days">{initDays}</span>
+    <span class="block text-xs sm:text-[0.8125rem] font-medium text-ink-muted mt-0.5">दिन</span>
   </div>
-  <div class="rounded-xl border border-brass/30 bg-indigo-mehran/75 backdrop-blur-sm py-2.5 px-1 text-center">
-    <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="hours">{initHours}</span>
-    <span class="block text-[0.8125rem] sm:text-sm text-sandstone/90 mt-0.5">घंटे</span>
+  <div class="rounded-lg border border-brass/50 bg-khadi-soft/90 py-2 px-1 text-center shadow-xs">
+    <span class="block font-bold text-xl sm:text-2xl text-sindoor tabular-nums leading-tight" data-unit="hours">{initHours}</span>
+    <span class="block text-xs sm:text-[0.8125rem] font-medium text-ink-muted mt-0.5">घंटे</span>
   </div>
-  <div class="rounded-xl border border-brass/30 bg-indigo-mehran/75 backdrop-blur-sm py-2.5 px-1 text-center">
-    <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="minutes">{initMinutes}</span>
-    <span class="block text-[0.8125rem] sm:text-sm text-sandstone/90 mt-0.5">मिनट</span>
+  <div class="rounded-lg border border-brass/50 bg-khadi-soft/90 py-2 px-1 text-center shadow-xs">
+    <span class="block font-bold text-xl sm:text-2xl text-sindoor tabular-nums leading-tight" data-unit="minutes">{initMinutes}</span>
+    <span class="block text-xs sm:text-[0.8125rem] font-medium text-ink-muted mt-0.5">मिनट</span>
   </div>
-  <div class="rounded-xl border border-brass/30 bg-indigo-mehran/75 backdrop-blur-sm py-2.5 px-1 text-center">
-    <span class="block font-display text-2xl sm:text-3xl font-bold text-brass-bright tabular-nums leading-tight" data-unit="seconds">{initSeconds}</span>
-    <span class="block text-[0.8125rem] sm:text-sm text-sandstone/90 mt-0.5">सेकंड</span>
+  <div class="rounded-lg border border-brass/50 bg-khadi-soft/90 py-2 px-1 text-center shadow-xs">
+    <span class="block font-bold text-xl sm:text-2xl text-sindoor tabular-nums leading-tight" data-unit="seconds">{initSeconds}</span>
+    <span class="block text-xs sm:text-[0.8125rem] font-medium text-ink-muted mt-0.5">सेकंड</span>
   </div>
 </div>
 

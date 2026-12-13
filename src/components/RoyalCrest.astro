@@ -2,19 +2,20 @@
 interface Props {
   monogram?: string;
   size?: 'sm' | 'md' | 'lg' | 'hero';
-  tone?: 'brass' | 'indigo';
+  tone?: 'retro' | 'brass' | 'indigo';
 }
 
-const { monogram = 'KK', size = 'md', tone = 'brass' } = Astro.props;
+const { monogram = 'KK', size = 'md', tone = 'retro' } = Astro.props;
 const sizeClasses = {
   sm: 'w-11 h-11',
   md: 'w-20 h-20',
   lg: 'w-28 h-28',
   hero: 'w-16 h-16 sm:w-20 sm:h-20',
 }[size];
-const strokeColor = tone === 'brass' ? '#D4A857' : '#0D1B2A';
-const accentColor = tone === 'brass' ? '#F0CE86' : '#1C3554';
-const textColor = tone === 'brass' ? '#E5BF78' : '#0D1B2A';
+const strokeColor = tone === 'retro' ? '#962828' : '#B8862D';
+const accentColor = tone === 'retro' ? '#B8862D' : '#8F3216';
+const textColor = tone === 'retro' ? '#962828' : '#2B1810';
+const innerFill = '#FFFDF6';
 ---
 
 <div class={`relative inline-flex items-center justify-center shrink-0 ${sizeClasses}`} aria-hidden="true">
@@ -69,8 +70,8 @@ const textColor = tone === 'brass' ? '#E5BF78' : '#0D1B2A';
       cx="60"
       cy="60"
       r="27"
-      fill={tone === 'brass' ? '#0D1B2A' : '#FBF7F0'}
-      fill-opacity="0.78"
+      fill={innerFill}
+      fill-opacity="0.94"
       stroke={strokeColor}
       stroke-width="1.4"
     />

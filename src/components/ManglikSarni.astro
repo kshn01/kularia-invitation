@@ -36,13 +36,13 @@ const ceremonyNoteMatch = weddingData.ceremonyNote?.match(/^([^:]+:)\s*(.+)$/);
 
 <div class="space-y-8 sm:space-y-10">
   <div class="text-center space-y-2 max-w-2xl mx-auto">
-    <p class="text-sm sm:text-base font-semibold text-brass-bright">
+    <p class="text-sm sm:text-base font-bold text-brass-muted">
       शुभ कार्यक्रम एवं मुहूर्त
     </p>
-    <h2 class="font-display section-heading font-bold text-sandstone">
+    <h2 class="font-display section-heading text-sindoor">
       मांगलिक कार्यक्रम सारणी
     </h2>
-    <p class="text-base text-sandstone/90">
+    <p class="text-base font-medium text-ink-muted">
       {weddingData.couple.dateSpan}
     </p>
   </div>
@@ -52,31 +52,36 @@ const ceremonyNoteMatch = weddingData.ceremonyNote?.match(/^([^:]+:)\s*(.+)$/);
       <section
         class:list={[
           'rounded-2xl p-6 sm:p-7 md:p-8 royal-reveal transition-colors motion-reduce:transition-none',
-          group.isMainDay ? 'designer-card-main-day' : 'designer-card-dark',
+          group.isMainDay ? 'designer-card-main-day' : 'retro-card-sarni',
         ]}
       >
-        <div class="flex flex-col items-start sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-2 border-b border-brass/25">
-          <h3 class="font-display text-xl sm:text-2xl font-bold text-brass-bright">
+        <div class="flex flex-col items-start sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-2 border-b border-sindoor/25">
+          <h3 class="font-serif text-xl sm:text-2xl text-sindoor">
             {group.dateLabel}
           </h3>
           <span
             class:list={[
-              'text-[0.8125rem] sm:text-sm font-semibold rounded-full px-3 py-1 border shrink-0',
+              'text-[0.8125rem] sm:text-sm font-semibold rounded-full px-3.5 py-1 border shrink-0',
               group.isMainDay
-                ? 'bg-brass/20 border-brass/55 text-brass-bright'
-                : 'bg-white/5 border-brass/25 text-sandstone/90',
+                ? 'bg-sindoor border-sindoor text-khadi-soft shadow-xs'
+                : 'bg-haldi-wash/80 border-brass/50 text-ink',
             ]}
           >
             {group.roleLabel}
           </span>
         </div>
 
-        <ul class="divide-y divide-brass/15">
+        <ul class="divide-y divide-brass/25">
           {group.events.map((ev) => (
             <li class="py-4 sm:py-5 first:pt-3 last:pb-1 flex items-start sm:items-center gap-3.5 sm:gap-5">
               <!-- Uniform Ceremony Icon -->
               <span
-                class="w-11 h-11 rounded-xl bg-indigo-royal/85 border border-brass/35 text-brass-bright inline-flex items-center justify-center shrink-0"
+                class:list={[
+                  'w-11 h-11 rounded-xl border inline-flex items-center justify-center shrink-0',
+                  group.isMainDay
+                    ? 'bg-sindoor/10 border-sindoor/40 text-sindoor'
+                    : 'bg-haldi-wash border-brass/55 text-sindoor',
+                ]}
                 aria-hidden="true"
               >
                 {ev.icon === 'vinayak' && (
@@ -126,22 +131,22 @@ const ceremonyNoteMatch = weddingData.ceremonyNote?.match(/^([^:]+:)\s*(.+)$/);
               <!-- Title + Time aligned cleanly across mobile and desktop -->
               <div class="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-6">
                 <div class="min-w-0 space-y-1">
-                  <h4 class="font-display text-xl sm:text-2xl font-semibold text-sandstone">
+                  <h4 class="font-bold text-lg sm:text-xl text-ink">
                     {ev.title}
                   </h4>
                   {ev.specialNote && (
-                    <p class="text-[0.9375rem] text-sandstone/90 leading-relaxed">
+                    <p class="text-[0.9375rem] text-ink-muted leading-relaxed">
                       {ev.specialNote}
                     </p>
                   )}
                 </div>
 
                 <div class="flex flex-wrap sm:flex-col items-baseline sm:items-end gap-x-2 gap-y-0.5 shrink-0 sm:text-right">
-                  <span class="text-base font-semibold text-brass-bright tabular-nums min-[360px]:whitespace-nowrap">
+                  <span class="text-base font-bold text-sindoor tabular-nums min-[360px]:whitespace-nowrap">
                     {ev.timeDisplay}
                   </span>
                   {ev.timeNote && (
-                    <span class="text-[0.8125rem] sm:text-sm text-sandstone-warm/90">
+                    <span class="text-[0.8125rem] sm:text-sm text-ink-muted font-medium">
                       ({ev.timeNote})
                     </span>
                   )}
@@ -157,11 +162,11 @@ const ceremonyNoteMatch = weddingData.ceremonyNote?.match(/^([^:]+:)\s*(.+)$/);
   {weddingData.ceremonyNote && (
     <aside
       aria-label="विशेष सूचना"
-      class="designer-card-dark royal-reveal rounded-2xl px-6 py-5 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 sm:gap-5"
+      class="retro-card-sarni royal-reveal rounded-2xl px-6 py-5 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 sm:gap-5"
     >
       <div class="flex items-start sm:items-center gap-3.5 min-w-0">
         <span
-          class="w-9 h-9 rounded-xl bg-brass/15 border border-brass/40 text-brass-bright inline-flex items-center justify-center shrink-0 mt-0.5 sm:mt-0"
+          class="w-9 h-9 rounded-xl bg-haldi-wash border border-brass/55 text-sindoor inline-flex items-center justify-center shrink-0 mt-0.5 sm:mt-0"
           aria-hidden="true"
         >
           <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -170,10 +175,10 @@ const ceremonyNoteMatch = weddingData.ceremonyNote?.match(/^([^:]+:)\s*(.+)$/);
             <path d="M11 12h1v4h1" />
           </svg>
         </span>
-        <p class="text-[0.9375rem] sm:text-base text-sandstone leading-relaxed min-w-0">
+        <p class="text-[0.9375rem] sm:text-base text-ink leading-relaxed min-w-0">
           {ceremonyNoteMatch ? (
             <>
-              <strong class="font-semibold text-brass-bright">{ceremonyNoteMatch[1]}</strong>{' '}
+              <strong class="font-bold text-sindoor">{ceremonyNoteMatch[1]}</strong>{' '}
               {ceremonyNoteMatch[2]}
             </>
           ) : (
@@ -188,7 +193,7 @@ const ceremonyNoteMatch = weddingData.ceremonyNote?.match(/^([^:]+:)\s*(.+)$/);
           target="_blank"
           rel="noopener noreferrer"
           aria-label="बालेसर (जोधपुर) विवाह स्थल का गूगल मैप देखें"
-          class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-brass/50 bg-brass/15 hover:bg-brass/25 text-brass-bright text-sm sm:text-[0.9375rem] font-semibold min-h-[44px] transition-colors"
+          class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-sindoor hover:bg-terracotta text-khadi-soft text-sm sm:text-[0.9375rem] font-semibold min-h-[44px] shadow-xs transition-colors"
         >
           <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" stroke-linejoin="round" />

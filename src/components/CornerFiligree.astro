@@ -1,13 +1,13 @@
 ---
 interface Props {
   position: 'tl' | 'tr' | 'bl' | 'br';
-  tone?: 'gold' | 'bright';
+  tone?: 'retro' | 'gold' | 'bright';
 }
 
-const { position, tone = 'gold' } = Astro.props;
-const stroke = tone === 'bright' ? '#F4D284' : '#D4A145';
-const accent = tone === 'bright' ? '#F59E0B' : '#AD292B';
-const jewel = tone === 'bright' ? '#34D399' : '#19744E';
+const { position, tone = 'retro' } = Astro.props;
+const stroke = tone === 'bright' ? '#B8862D' : tone === 'retro' ? '#962828' : '#B8862D';
+const accent = tone === 'bright' ? '#D97706' : tone === 'retro' ? '#B8862D' : '#962828';
+const jewel = '#1B5E42';
 
 const transformClass = {
   tl: 'top-2.5 left-2.5 sm:top-3 sm:left-3',

@@ -17,16 +17,25 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Noto Serif Devanagari',
+      name: 'Rozha One',
       cssVariable: '--font-astro-display',
-      weights: [400, 600, 700],
+      weights: [400],
+      styles: ['normal'],
+      subsets: ['devanagari', 'latin'],
+      fallbacks: ['Tiro Devanagari Hindi', 'Georgia', 'serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Tiro Devanagari Hindi',
+      cssVariable: '--font-astro-serif',
+      weights: [400],
       styles: ['normal'],
       subsets: ['devanagari', 'latin'],
       fallbacks: ['Georgia', 'serif'],
     },
     {
       provider: fontProviders.google(),
-      name: 'Noto Sans Devanagari',
+      name: 'Mukta',
       cssVariable: '--font-astro-sans',
       weights: [400, 500, 600, 700],
       styles: ['normal'],

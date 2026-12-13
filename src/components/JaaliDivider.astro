@@ -1,11 +1,11 @@
 ---
 interface Props {
-  tone?: 'brass' | 'indigo';
+  tone?: 'retro' | 'brass' | 'indigo';
   className?: string;
 }
 
-const { tone = 'brass', className = '' } = Astro.props;
-const strokeColor = tone === 'brass' ? '#C69749' : '#13263E';
+const { tone = 'retro', className = '' } = Astro.props;
+const strokeColor = tone === 'brass' ? '#B8862D' : '#962828';
 ---
 
 <div class={`flex items-center justify-center gap-3 w-full max-w-md mx-auto ${className}`} aria-hidden="true">

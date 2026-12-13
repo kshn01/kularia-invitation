@@ -29,7 +29,7 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0D1B2A" />
+    <meta name="theme-color" content="#FAF0DC" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="hi_IN" />
@@ -44,12 +44,13 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
 
     <Font cssVariable="--font-astro-display" preload />
+    <Font cssVariable="--font-astro-serif" preload />
     <Font cssVariable="--font-astro-sans" preload />
   </head>
-  <body id="top" class="min-h-screen flex flex-col bg-sandstone text-ink antialiased">
+  <body id="top" class="min-h-screen flex flex-col bg-khadi text-ink antialiased">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-brass-bright focus:text-indigo-royal focus:font-semibold"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-sindoor focus:text-khadi-soft focus:font-semibold"
     >
       सीधे निमंत्रण पर जाएँ
     </a>
@@ -60,16 +61,16 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
       <slot />
     </main>
 
-    <footer id="invitation-footer" class="indigo-palace-surface text-sandstone border-t border-brass/45 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
-      <div class="jodhpuri-arch-border jodhpuri-arch-border-flip w-full" aria-hidden="true"></div>
+    <footer id="invitation-footer" class="retro-haldi-surface text-ink border-t border-sindoor/35 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
+      <div class="retro-chhatri-border retro-chhatri-border-flip w-full" aria-hidden="true"></div>
       <div class="max-w-4xl mx-auto safe-x pt-10 md:pt-12 flex flex-col items-center text-center gap-4">
-        <RoyalCrest monogram={weddingData.couple.monogram} size="md" tone="brass" />
+        <RoyalCrest monogram={weddingData.couple.monogram} size="md" tone="retro" />
 
         <div class="space-y-2 max-w-xl">
-          <p class="font-display text-lg sm:text-xl font-semibold text-brass-bright">
+          <p class="font-serif text-lg sm:text-xl text-sindoor leading-relaxed">
             {weddingData.footer.heading}
           </p>
-          <p class="text-sm sm:text-base text-sandstone/90 leading-relaxed">
+          <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
             {weddingData.footer.message}
           </p>
         </div>
@@ -78,7 +79,7 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
           <button
             type="button"
             id="pushp-varsha-btn"
-            class="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-brass to-brass-bright text-indigo-royal font-bold text-sm sm:text-base shadow-[0_10px_28px_rgba(198,151,73,0.28)] hover:brightness-105 active:scale-[0.98] transition-all motion-reduce:transform-none motion-reduce:transition-none min-h-[46px]"
+            class="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-terracotta to-sindoor text-khadi-soft font-bold text-sm sm:text-base shadow-[0_10px_24px_rgba(150,40,40,0.22)] hover:brightness-105 active:scale-[0.98] transition-all motion-reduce:transform-none motion-reduce:transition-none min-h-[46px]"
           >
             <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3c2 3.2 2 6.3 0 9.5C10 9.3 10 6.2 12 3Z" />
@@ -91,13 +92,13 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
           </button>
         </div>
 
-        <RoyalProcession tone="light" className="pt-2" />
+        <RoyalProcession tone="gold" className="pt-2" />
 
         <div class="space-y-1">
-          <p class="font-display text-base sm:text-lg font-semibold text-brass-bright tracking-wide">
+          <p class="font-display text-lg sm:text-xl text-sindoor tracking-wide">
             ॥ शुभम् भवतु ॥
           </p>
-          <p class="text-xs sm:text-sm text-sandstone-warm/85">
+          <p class="text-xs sm:text-sm text-ink-muted font-medium">
             {weddingData.couple.groomFirst} संग {weddingData.couple.brideFirst} · {weddingData.couple.shortDateDisplay} · निम्बा की ढाणी, बालोतरा
           </p>
         </div>
@@ -113,7 +114,7 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
         aria-label="संगीत बंद करें"
         title="संगीत"
         aria-pressed="false"
-        class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-indigo-royal/90 hover:bg-indigo-mehran backdrop-blur-md text-brass-bright shadow-[0_8px_24px_rgba(0,0,0,0.28)] border border-brass/50 transition-transform active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
+        class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-khadi-soft/95 hover:bg-haldi-wash backdrop-blur-sm text-sindoor shadow-[0_8px_20px_rgba(92,48,22,0.18)] border border-sindoor/40 transition-transform active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
       >
         <svg id="music-icon-on" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke-linejoin="round" />
