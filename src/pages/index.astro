@@ -554,86 +554,93 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
     if (window.location.hash || window.scrollY > 4) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const mainEl = document.getElementById("main-content");
-    if (!mainEl || typeof mainEl.animate !== "function") return;
-
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const root = document.documentElement;
+    const maxScroll = root.scrollHeight - window.innerHeight;
     if (maxScroll < 140) return;
 
     let cancelled = false;
-    let peekAnim: Animation | null = null;
+    let rafId = 0;
     let timerId = 0;
+    const prevScrollBehavior = root.style.scrollBehavior;
 
     const events = ["touchstart", "wheel", "pointerdown", "keydown"] as const;
-    const cleanupListeners = () => {
+    const cleanup = () => {
       events.forEach((evt) => window.removeEventListener(evt, cancelPeek));
+      root.removeAttribute("data-peeking");
+      root.style.scrollBehavior = prevScrollBehavior;
     };
 
     const cancelPeek = () => {
       cancelled = true;
       if (timerId) window.clearTimeout(timerId);
-      if (peekAnim) {
-        peekAnim.cancel();
-        peekAnim = null;
-      }
-      mainEl.style.willChange = "auto";
-      cleanupListeners();
+      if (rafId) cancelAnimationFrame(rafId);
+      cleanup();
     };
 
     events.forEach((evt) =>
       window.addEventListener(evt, cancelPeek, { passive: true, once: true }),
     );
 
-    timerId = window.setTimeout(() => {
+    const easeOutQuint = (t: number) => 1 - Math.pow(1 - t, 5);
+    const easeInOutQuart = (t: number) =>
+      t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+
+    const runPeek = () => {
       if (cancelled || window.scrollY > 4) {
-        cleanupListeners();
+        cleanup();
         return;
       }
 
-      const peekPx = window.innerWidth < 640 ? 64 : 76;
-      mainEl.style.willChange = "transform";
+      const currentMax = root.scrollHeight - window.innerHeight;
+      if (currentMax < 140) {
+        cleanup();
+        return;
+      }
 
-      peekAnim = mainEl.animate(
-        [
-          {
-            transform: "translate3d(0, 0, 0)",
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-            offset: 0,
-          },
-          {
-            transform: `translate3d(0, -${peekPx}px, 0)`,
-            easing: "linear",
-            offset: 0.38,
-          },
-          {
-            transform: `translate3d(0, -${peekPx}px, 0)`,
-            easing: "cubic-bezier(0.25, 1, 0.5, 1)",
-            offset: 0.48,
-          },
-          {
-            transform: "translate3d(0, 3px, 0)",
-            easing: "ease-out",
-            offset: 0.86,
-          },
-          {
-            transform: "translate3d(0, 0, 0)",
-            offset: 1,
-          },
-        ],
-        {
-          duration: 1320,
-          fill: "none",
-        },
-      );
+      const peekDistance = Math.min(136, Math.round(currentMax * 0.25));
+      const downMs = 520;
+      const holdMs = 180;
+      const upMs = 620;
+      const totalMs = downMs + holdMs + upMs;
 
-      peekAnim.finished
-        .catch(() => undefined)
-        .finally(() => {
-          mainEl.style.willChange = "auto";
-          peekAnim = null;
-          cleanupListeners();
-        });
-    }, 850);
+      root.setAttribute("data-peeking", "true");
+      root.style.scrollBehavior = "auto";
+
+      const start = performance.now();
+      const step = (now: number) => {
+        if (cancelled) return;
+        const elapsed = now - start;
+        let y = 0;
+
+        if (elapsed < downMs) {
+          y = peekDistance * easeOutQuint(elapsed / downMs);
+        } else if (elapsed < downMs + holdMs) {
+          y = peekDistance;
+        } else if (elapsed < totalMs) {
+          const backT = (elapsed - downMs - holdMs) / upMs;
+          y = peekDistance * (1 - easeInOutQuart(backT));
+        } else {
+          window.scrollTo(0, 0);
+          cleanup();
+          return;
+        }
+
+        window.scrollTo(0, Math.round(y));
+        rafId = requestAnimationFrame(step);
+      };
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    const schedulePeek = () => {
+      timerId = window.setTimeout(runPeek, 700);
+    };
+
+    if (document.readyState === "complete") {
+      schedulePeek();
+    } else {
+      window.addEventListener("load", schedulePeek, { once: true });
+    }
   }
 
   initInitialScrollPeek();

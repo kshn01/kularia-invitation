@@ -61,6 +61,7 @@ import { weddingData } from '../data/wedding';
   const progressBar = document.getElementById('header-scroll-progress');
   if (progressBar) {
     const updateProgress = () => {
+      if (document.documentElement.hasAttribute('data-peeking')) return;
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
       progressBar.style.width = `${pct.toFixed(1)}%`;
