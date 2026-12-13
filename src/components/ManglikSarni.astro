@@ -1,17 +1,9 @@
 ---
 import { weddingData, type Ceremony } from '../data/wedding';
 
-const dayRoleLabels: Record<Ceremony['dayKey'], string> = {
-  'day-1': 'प्रथम दिवस',
-  'day-2': 'द्वितीय दिवस',
-  'day-3': 'मुख्य विवाह दिवस',
-  'day-4': 'आशीर्वाद दिवस',
-};
-
 const dayGroups: Array<{
   dayKey: Ceremony['dayKey'];
   dateLabel: string;
-  roleLabel: string;
   isMainDay: boolean;
   events: Ceremony[];
 }> = [];
@@ -22,7 +14,6 @@ for (const ceremony of weddingData.ceremonies) {
     group = {
       dayKey: ceremony.dayKey,
       dateLabel: ceremony.dateDisplay,
-      roleLabel: dayRoleLabels[ceremony.dayKey],
       isMainDay: ceremony.dayKey === 'day-3',
       events: [],
     };
@@ -53,20 +44,10 @@ for (const ceremony of weddingData.ceremonies) {
           group.isMainDay ? 'designer-card-main-day' : 'retro-card-sarni',
         ]}
       >
-        <div class="flex flex-col items-start sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-2 border-b border-sindoor/25">
+        <div class="pb-3.5 mb-2 border-b border-sindoor/25">
           <h3 class="font-serif text-xl sm:text-2xl text-sindoor">
             {group.dateLabel}
           </h3>
-          <span
-            class:list={[
-              'text-[0.8125rem] sm:text-sm font-semibold rounded-full px-3.5 py-1 border shrink-0',
-              group.isMainDay
-                ? 'bg-sindoor border-sindoor text-khadi-soft shadow-xs'
-                : 'bg-haldi-wash/80 border-brass/50 text-ink',
-            ]}
-          >
-            {group.roleLabel}
-          </span>
         </div>
 
         <ul class="divide-y divide-brass/25">
