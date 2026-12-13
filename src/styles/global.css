@@ -479,8 +479,8 @@
 
 /* Fluid typographic scale tuned for Devanagari legibility across phones, tablets, desktops & zoom */
 .hero-couple-heading {
-  font-size: clamp(1.75rem, 1.25rem + 2.35vw, 3.45rem);
-  line-height: 1.26;
+  font-size: clamp(1.625rem, 1.2rem + 2.25vw, 3.45rem);
+  line-height: 1.24;
 }
 
 .section-heading {
@@ -492,6 +492,11 @@
   .floating-actions {
     flex-direction: row !important;
     gap: 0.625rem;
+  }
+
+  #hero-swipe-cue {
+    position: static !important;
+    padding-bottom: 1rem;
   }
 
   .hero-section {

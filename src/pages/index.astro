@@ -36,18 +36,18 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
       <CornerFiligree position="br" tone="retro" />
     </div>
 
-    <div class="hero-inner relative z-10 flex-1 w-full max-w-4xl mx-auto px-7 sm:px-12 py-5 sm:py-8 flex items-center justify-center">
-      <div class="w-full grid grid-cols-1 md:grid-cols-12 items-center gap-3.5 sm:gap-5 md:gap-8">
+    <div class="hero-inner relative z-10 flex-1 w-full max-w-4xl mx-auto px-7 sm:px-12 pt-7 pb-16 sm:pt-9 sm:pb-8 md:pb-4 flex items-center justify-center">
+      <div class="w-full grid grid-cols-1 md:grid-cols-12 items-center gap-2 min-[390px]:gap-3 sm:gap-5 md:gap-8">
         <!-- दायाँ / मोबाइल पर शीर्ष: फ्रेम में श्री गणेश जी व शाही मोहर -->
         <div class="order-1 md:order-2 md:col-span-5 flex flex-col items-center">
-          <div class="ganesh-miniature-frame w-40 sm:w-48 md:w-full md:max-w-[18.5rem] aspect-[4/5] rounded-2xl overflow-hidden flex items-center justify-center">
+          <div class="ganesh-miniature-frame w-28 min-[390px]:w-36 sm:w-44 md:w-full md:max-w-[18.5rem] aspect-square md:aspect-[4/5] rounded-2xl overflow-hidden flex items-center justify-center">
             <Image
               src={ganeshHeroArt}
               alt="कमल आसन पर विराजित श्री गणेश जी का पारंपरिक राजस्थानी कंकू-पत्रिका चित्र"
               widths={[400, 760]}
-              sizes="(max-width: 767px) 192px, 296px"
+              sizes="(max-width: 767px) 160px, 296px"
               loading="eager"
-              class="w-full h-full object-cover object-center scale-[1.10] mix-blend-multiply select-none"
+              class="w-full h-full object-cover object-center scale-[1.03] mix-blend-multiply select-none"
             />
           </div>
 
@@ -66,26 +66,26 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
         </div>
 
         <!-- बायाँ / मुख्य निमंत्रण लेख (पूर्णतः केंद्रित) -->
-        <div class="order-2 md:order-1 md:col-span-7 flex flex-col items-center text-center gap-2.5 sm:gap-3.5 min-w-0">
-          <p class="font-display text-lg sm:text-xl text-sindoor">
+        <div class="order-2 md:order-1 md:col-span-7 flex flex-col items-center text-center gap-1.5 min-[390px]:gap-2.5 sm:gap-3.5 min-w-0">
+          <p class="font-display text-base min-[390px]:text-lg sm:text-xl text-sindoor leading-tight">
             {weddingData.auspicious.om}
           </p>
 
-          <div class="space-y-0.5 sm:space-y-1 max-w-full">
+          <div class="space-y-0.5 max-w-full">
             <p
               id="hero-guest-badge"
-              class="text-sm sm:text-base text-ink-muted font-medium break-words"
+              class="text-xs min-[390px]:text-sm sm:text-base text-ink-muted font-medium break-words"
             >
               आप सपरिवार सादर आमंत्रित हैं
             </p>
-            <p class="text-sm sm:text-base font-bold text-brass-muted">
+            <p class="text-xs min-[390px]:text-sm sm:text-base font-bold text-brass-muted">
               {weddingData.auspicious.headerTitle}
             </p>
           </div>
 
           <h1 class="font-display hero-couple-heading text-sindoor max-w-full">
             {weddingData.couple.groomFull}
-            <span class="flex items-center justify-center gap-3 text-sm sm:text-lg text-brass-muted my-0.5 sm:my-1">
+            <span class="flex items-center justify-center gap-3 text-xs min-[390px]:text-sm sm:text-lg text-brass-muted my-0.5 sm:my-1">
               <span class="h-px w-8 bg-brass/70" aria-hidden="true"></span>
               <span>संग</span>
               <span class="h-px w-8 bg-brass/70" aria-hidden="true"></span>
@@ -93,8 +93,8 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
             {weddingData.couple.brideFull}
           </h1>
 
-          <div class="w-full max-w-sm border-y border-brass/45 py-2 sm:py-2.5 space-y-0.5">
-            <p class="font-serif text-base sm:text-xl text-ink">
+          <div class="w-full max-w-sm border-y border-brass/45 py-1.5 sm:py-2.5 space-y-0.5">
+            <p class="font-serif text-[0.9375rem] min-[390px]:text-base sm:text-xl text-ink">
               {weddingData.couple.mainWeddingDateDisplay}
             </p>
             <p class="text-xs sm:text-sm text-ink-muted">
@@ -107,15 +107,15 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
       </div>
     </div>
 
-    <!-- TikTok-style pure CSS swipe-up coachmark -->
+    <!-- TikTok-style pure CSS swipe-up coachmark (always visible above fold on mobile, static on md+) -->
     <div
       id="hero-swipe-cue"
-      class="relative z-10 pt-1 pb-5 sm:pb-7 px-16 flex justify-center shrink-0 transition-opacity duration-300"
+      class="fixed inset-x-0 bottom-[max(0.875rem,env(safe-area-inset-bottom))] md:static z-40 pt-1 md:pb-7 px-16 flex justify-center shrink-0 pointer-events-none transition-opacity duration-300"
     >
       <a
         href="#patrika"
         aria-label="ऊपर स्वाइप करें या टैप कर निमंत्रण पत्रिका देखें"
-        class="inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[44px] rounded-full bg-khadi-soft/95 hover:bg-haldi-wash border border-brass/55 shadow-[0_6px_18px_rgba(92,48,22,0.1)] text-xs sm:text-sm font-bold text-sindoor whitespace-nowrap transition-colors"
+        class="pointer-events-auto inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[44px] rounded-full bg-khadi-soft/95 hover:bg-haldi-wash backdrop-blur-sm border border-brass/55 shadow-[0_6px_18px_rgba(92,48,22,0.14)] text-xs sm:text-sm font-bold text-sindoor whitespace-nowrap transition-colors"
       >
         <svg
           viewBox="0 0 24 24"
