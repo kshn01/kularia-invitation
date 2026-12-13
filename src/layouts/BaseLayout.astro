@@ -267,8 +267,7 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
 
       const shareButtons = document.querySelectorAll<HTMLButtonElement>('[data-share-invite]');
       const shareTitle = 'शुभ विवाह निमंत्रण — कमलेश संग केसर';
-      const shareText =
-        'श्री गणेशाय नमः। कमलेश संग केसर के शुभ विवाह (9 मार्च 2027) में सपरिवार पधारने का सादर निमंत्रण। पूर्ण पत्रिका व स्थान मैप यहाँ देखें:';
+      const shareText = 'कुलरिया परिवार, निम्बा की ढाणी, विवाह निमंत्रण';
 
       shareButtons.forEach((btn) => {
         btn.addEventListener('click', async () => {
