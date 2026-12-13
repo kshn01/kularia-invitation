@@ -409,6 +409,24 @@
   animation: scroll-chevron-glide 1.8s ease-in-out infinite;
 }
 
+.music-eq-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: music-eq 1.1s ease-in-out infinite;
+}
+
+@keyframes music-eq {
+
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
 @keyframes scroll-chevron-glide {
 
   0%,
@@ -449,6 +467,7 @@
   .toran-hang,
   .lotus-pulse,
   .diya-flame,
+  .music-eq-bar,
   .scroll-cue-chevron {
     animation: none !important;
     will-change: auto;
@@ -465,8 +484,7 @@
   .floating-actions,
   .mobile-thumb-dock,
   .pushp-varsha-layer,
-  #pushp-varsha-btn,
-  #kankotri-welcome-gate {
+  #pushp-varsha-btn {
     display: none !important;
   }
 
