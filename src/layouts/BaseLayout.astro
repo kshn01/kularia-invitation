@@ -6,7 +6,7 @@ import { withBase } from '../utils/paths';
 import Navbar from '../components/Navbar.astro';
 import RoyalCrest from '../components/RoyalCrest.astro';
 import RoyalProcession from '../components/RoyalProcession.astro';
-import heroPalace from '../assets/jodhpur-palace-hero.jpg';
+import ogKankotriCard from '../assets/og-kankotri-share.jpg';
 
 interface Props {
   title?: string;
@@ -17,7 +17,7 @@ const {
   title = weddingData.seo.siteTitle,
   description = weddingData.seo.description,
 } = Astro.props;
-const ogImage = await getImage({ src: heroPalace, width: 1200, format: 'jpg' });
+const ogImage = await getImage({ src: ogKankotriCard, width: 1200, format: 'jpg' });
 const ogImageUrl = Astro.site ? new URL(ogImage.src, Astro.site).toString() : ogImage.src;
 const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
 ---
@@ -37,6 +37,8 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${weddingData.couple.groomFirst} संग ${weddingData.couple.brideFirst} — शुभ विवाह निमंत्रण`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImageUrl} />
@@ -61,7 +63,7 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
       <slot />
     </main>
 
-    <footer id="invitation-footer" class="retro-haldi-surface text-ink border-t border-sindoor/35 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
+    <footer id="invitation-footer" class="retro-haldi-surface text-ink border-t border-sindoor/35 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
       <div class="retro-chhatri-border retro-chhatri-border-flip w-full" aria-hidden="true"></div>
       <div class="max-w-4xl mx-auto safe-x pt-10 md:pt-12 flex flex-col items-center text-center gap-4">
         <RoyalCrest monogram={weddingData.couple.monogram} size="md" tone="retro" />
@@ -90,6 +92,14 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
             </svg>
             <span>पुष्प वर्षा कर आशीर्वाद दें</span>
           </button>
+          <p
+            id="pushp-varsha-feedback"
+            role="status"
+            aria-live="polite"
+            class="mt-2 text-xs sm:text-sm font-semibold text-mehendi min-h-[1.25rem] opacity-0 transition-opacity duration-500 motion-reduce:transition-none"
+          >
+            आपका स्नेहपूर्ण आशीर्वाद प्राप्त हुआ
+          </p>
         </div>
 
         <RoyalProcession tone="gold" className="pt-2" />
@@ -107,38 +117,90 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
 
     <audio id="wedding-audio" src={withBase('/wedding-music.mp3')} loop autoplay preload="auto" playsinline></audio>
 
-    <div class="floating-actions fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] md:right-[max(1.5rem,env(safe-area-inset-right))] md:bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-50 flex flex-col items-center gap-3">
+    <!-- Mobile Thumb-Zone Quick Navigation & Share Dock -->
+    <nav
+      aria-label="त्वरित मोबाइल नेविगेशन"
+      class="mobile-thumb-dock md:hidden fixed inset-x-0 bottom-0 z-50 bg-khadi-soft/95 backdrop-blur-md border-t border-sindoor/30 shadow-[0_-6px_24px_rgba(92,48,22,0.12)] pb-[env(safe-area-inset-bottom)]"
+    >
+      <div class="grid grid-cols-4 items-stretch max-w-lg mx-auto">
+        <a
+          href="#karyakram"
+          class="flex flex-col items-center justify-center gap-0.5 py-2 px-1 min-h-[54px] text-ink hover:text-sindoor active:bg-haldi-wash/70 transition-colors"
+        >
+          <svg viewBox="0 0 24 24" class="w-5 h-5 text-sindoor shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          <span class="text-[0.6875rem] font-bold leading-tight">कार्यक्रम</span>
+        </a>
+
+        <a
+          href="#sthal"
+          class="flex flex-col items-center justify-center gap-0.5 py-2 px-1 min-h-[54px] text-ink hover:text-sindoor active:bg-haldi-wash/70 transition-colors"
+        >
+          <svg viewBox="0 0 24 24" class="w-5 h-5 text-sindoor shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+          <span class="text-[0.6875rem] font-bold leading-tight">पता / मैप</span>
+        </a>
+
+        <a
+          href={weddingData.contacts[0].whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex flex-col items-center justify-center gap-0.5 py-2 px-1 min-h-[54px] text-[#14583B] active:bg-haldi-wash/70 transition-colors"
+        >
+          <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.14c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.55-3.7 8.25-8.24 8.25Zm4.52-6.17c-.25-.12-1.47-.73-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z" />
+          </svg>
+          <span class="text-[0.6875rem] font-bold leading-tight">संपर्क</span>
+        </a>
+
+        <button
+          type="button"
+          data-share-invite
+          class="flex flex-col items-center justify-center gap-0.5 py-2 px-1 min-h-[54px] text-sindoor active:bg-haldi-wash/70 transition-colors"
+        >
+          <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+          <span class="text-[0.6875rem] font-bold leading-tight">शेयर करें</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Desktop / Tablet Labeled Floating Action Pills -->
+    <div class="floating-actions hidden md:flex fixed right-[max(1.5rem,env(safe-area-inset-right))] bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-50 flex-col items-end gap-2.5">
       <button
         type="button"
-        id="music-toggle-btn"
-        aria-label="संगीत बंद करें"
-        title="संगीत"
-        aria-pressed="false"
-        class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-khadi-soft/95 hover:bg-haldi-wash backdrop-blur-sm text-sindoor shadow-[0_8px_20px_rgba(92,48,22,0.18)] border border-sindoor/40 transition-transform active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
+        data-share-invite
+        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-sindoor hover:bg-terracotta text-khadi-soft text-sm font-bold min-h-[44px] shadow-[0_8px_22px_rgba(150,40,40,0.28)] border border-white/20 transition-transform active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
       >
-        <svg id="music-icon-on" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke-linejoin="round" />
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke-linecap="round" />
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round" />
+        <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
         </svg>
-        <svg id="music-icon-off" viewBox="0 0 24 24" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke-linejoin="round" />
-          <line x1="22" y1="9" x2="16" y2="15" stroke-linecap="round" />
-          <line x1="16" y1="9" x2="22" y2="15" stroke-linecap="round" />
-        </svg>
+        <span>निमंत्रण शेयर करें</span>
       </button>
 
       <a
         href={weddingData.contacts[0].whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="व्हाट्सऐप पर संपर्क करें"
-        title="व्हाट्सऐप"
-        class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#166845] hover:bg-[#125538] text-white shadow-[0_8px_24px_rgba(0,0,0,0.28)] border border-white/25 transition-transform active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#166845] hover:bg-[#125538] text-white text-sm font-bold min-h-[44px] shadow-[0_8px_24px_rgba(0,0,0,0.26)] border border-white/25 transition-transform active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
       >
-        <svg viewBox="0 0 24 24" class="w-7 h-7" fill="currentColor" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="currentColor" aria-hidden="true">
           <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.14c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.55-3.7 8.25-8.24 8.25Zm4.52-6.17c-.25-.12-1.47-.73-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z" />
         </svg>
+        <span>व्हाट्सऐप संपर्क</span>
       </a>
     </div>
 
@@ -148,23 +210,46 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
       const iconOn = document.getElementById('music-icon-on');
       const iconOff = document.getElementById('music-icon-off');
 
-      let userMuted = false;
+      let userPaused = false;
+      let fadeFrame: number | undefined;
 
       function syncMusicUI() {
         if (!audio || !musicBtn || !iconOn || !iconOff) return;
-        const enabled = !userMuted;
-        iconOn.classList.toggle('hidden', !enabled);
-        iconOff.classList.toggle('hidden', enabled);
-        musicBtn.setAttribute('aria-pressed', String(!enabled));
-        musicBtn.setAttribute('aria-label', enabled ? 'संगीत बंद करें' : 'संगीत चालू करें');
+        const playing = !audio.paused && !audio.muted;
+        iconOn.classList.toggle('hidden', !playing);
+        iconOff.classList.toggle('hidden', playing);
+        musicBtn.setAttribute('aria-pressed', String(playing));
+        musicBtn.setAttribute('aria-label', playing ? 'संगीत बंद करें' : 'मंगल संगीत चलाएँ');
+        musicBtn.classList.toggle('bg-haldi-wash/90', playing);
+        musicBtn.classList.toggle('border-sindoor/45', playing);
+        musicBtn.classList.toggle('text-sindoor', playing);
+        musicBtn.classList.toggle('bg-khadi-soft/80', !playing);
+        musicBtn.classList.toggle('border-brass/50', !playing);
+        musicBtn.classList.toggle('text-ink-muted', !playing);
+      }
+
+      function fadeInAudio(target = 0.42, durationMs = 650) {
+        if (!audio) return;
+        if (fadeFrame !== undefined) cancelAnimationFrame(fadeFrame);
+        audio.volume = 0.04;
+        const start = performance.now();
+        const step = (now: number) => {
+          if (!audio || audio.paused || audio.muted) return;
+          const progress = Math.min(1, (now - start) / durationMs);
+          audio.volume = 0.04 + (target - 0.04) * progress;
+          if (progress < 1) {
+            fadeFrame = requestAnimationFrame(step);
+          }
+        };
+        fadeFrame = requestAnimationFrame(step);
       }
 
       async function tryStartMusic() {
-        if (!audio || userMuted) return false;
+        if (!audio || userPaused) return false;
         try {
-          audio.volume = 0.45;
           audio.muted = false;
           await audio.play();
+          fadeInAudio();
           syncMusicUI();
           return true;
         } catch {
@@ -175,13 +260,16 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
 
       if (audio && musicBtn) {
         syncMusicUI();
+        audio.addEventListener('play', syncMusicUI);
+        audio.addEventListener('pause', syncMusicUI);
+
         tryStartMusic();
 
-        const gestureEvents = ['click', 'touchstart', 'pointerdown', 'keydown'] as const;
+        const gestureEvents = ['click', 'touchend', 'keydown'] as const;
 
         const onFirstGesture = async (ev: Event) => {
           if (musicBtn.contains(ev.target as Node)) return;
-          if (userMuted || !audio.paused) {
+          if (userPaused || !audio.paused) {
             gestureEvents.forEach((evt) => window.removeEventListener(evt, onFirstGesture));
             return;
           }
@@ -196,21 +284,43 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
         );
 
         musicBtn.addEventListener('click', async () => {
-          if (userMuted) {
-            userMuted = false;
-            await tryStartMusic();
+          if (!audio.paused && !audio.muted) {
+            userPaused = true;
+            if (fadeFrame !== undefined) cancelAnimationFrame(fadeFrame);
+            audio.pause();
+            syncMusicUI();
             return;
           }
-          if (audio.paused) {
-            // Browser blocked autoplay until user tapped; first tap on enabled button mutes if already intending mute? No, start playing if paused, else mute
-            const started = await tryStartMusic();
-            if (started) return;
-          }
-          userMuted = true;
-          audio.muted = true;
-          syncMusicUI();
+
+          userPaused = false;
+          await tryStartMusic();
         });
       }
+
+      const shareButtons = document.querySelectorAll<HTMLButtonElement>('[data-share-invite]');
+      const shareTitle = 'शुभ विवाह निमंत्रण — कमलेश संग केसर';
+      const shareText =
+        'श्री गणेशाय नमः। कमलेश संग केसर के शुभ विवाह (9 मार्च 2027) में सपरिवार पधारने का सादर निमंत्रण। पूर्ण पत्रिका व स्थान मैप यहाँ देखें:';
+
+      shareButtons.forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const shareUrl = window.location.href;
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title: shareTitle,
+                text: shareText,
+                url: shareUrl,
+              });
+              return;
+            } catch (err) {
+              if ((err as Error)?.name === 'AbortError') return;
+            }
+          }
+          const waShareUrl = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
+          window.open(waShareUrl, '_blank', 'noopener,noreferrer');
+        });
+      });
     </script>
 
     <script>
@@ -365,7 +475,18 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
           });
         };
 
-        blessBtn.addEventListener('click', () => spawnPushpaVarsha());
+        let feedbackTimer: number | undefined;
+        blessBtn.addEventListener('click', () => {
+          spawnPushpaVarsha();
+          const feedback = document.getElementById('pushp-varsha-feedback');
+          if (feedback) {
+            feedback.classList.remove('opacity-0');
+            if (feedbackTimer !== undefined) window.clearTimeout(feedbackTimer);
+            feedbackTimer = window.setTimeout(() => {
+              feedback.classList.add('opacity-0');
+            }, 3500);
+          }
+        });
 
         // Gentle celebratory surprise once when guest reaches the final royal blessing footer
         const footerEl = document.getElementById('invitation-footer');

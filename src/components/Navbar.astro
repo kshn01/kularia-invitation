@@ -43,9 +43,32 @@ import { weddingData } from '../data/wedding';
       </a>
     </nav>
 
-    <span class="inline-flex items-center justify-center px-2.5 sm:px-3 py-1 rounded-full bg-sindoor/10 border border-sindoor/35 text-[0.6875rem] min-[375px]:text-xs sm:text-sm font-semibold leading-[1.4] text-sindoor whitespace-nowrap shrink-0 tabular-nums">
-      {weddingData.couple.shortDateDisplay}
-    </span>
+    <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+      <span class="inline-flex items-center justify-center h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-full bg-sindoor/10 border border-sindoor/35 text-xs sm:text-[0.8125rem] font-semibold leading-none text-sindoor whitespace-nowrap shrink-0 tabular-nums">
+        <span class="sm:hidden">{weddingData.couple.compactDateDisplay}</span>
+        <span class="hidden sm:inline">{weddingData.couple.shortDateDisplay}</span>
+      </span>
+
+      <button
+        type="button"
+        id="music-toggle-btn"
+        aria-label="संगीत बंद करें"
+        aria-pressed="true"
+        class="relative inline-flex items-center justify-center gap-1.5 h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-full bg-haldi-wash/90 hover:bg-haldi-wash text-sindoor border border-sindoor/45 text-xs sm:text-[0.8125rem] font-semibold leading-none whitespace-nowrap shrink-0 transition-colors active:scale-95 motion-reduce:transform-none motion-reduce:transition-none before:content-[''] before:absolute before:-inset-y-1.5 before:-inset-x-0.5"
+      >
+        <svg id="music-icon-on" viewBox="0 0 24 24" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke-linejoin="round" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke-linecap="round" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round" />
+        </svg>
+        <svg id="music-icon-off" viewBox="0 0 24 24" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke-linejoin="round" />
+          <line x1="22" y1="9" x2="16" y2="15" stroke-linecap="round" />
+          <line x1="16" y1="9" x2="22" y2="15" stroke-linecap="round" />
+        </svg>
+        <span id="music-label">संगीत</span>
+      </button>
+    </div>
   </div>
 
   <!-- Vintage Sindoor & Brass divider + live reading progress -->

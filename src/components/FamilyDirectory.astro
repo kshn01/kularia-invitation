@@ -10,7 +10,25 @@ const orderedBranches: FamilyBranch[] = branchOrder
   .filter((b): b is FamilyBranch => Boolean(b));
 ---
 
-<div class="space-y-8 sm:space-y-10">
+<div class="space-y-6 sm:space-y-10">
+  <!-- त्वरित पारिवारिक अनुभाग सूची -->
+  <nav aria-label="पारिवारिक शाखाएँ" class="flex flex-wrap items-center justify-center gap-2">
+    {orderedBranches.map((branch) => (
+      <a
+        href={`#branch-${branch.id}`}
+        class="inline-flex items-center px-3.5 py-2 min-h-[40px] rounded-full bg-khadi-soft hover:bg-haldi-wash border border-brass/45 text-xs sm:text-sm font-semibold text-sindoor shadow-2xs transition-colors"
+      >
+        {branch.title}
+      </a>
+    ))}
+    <a
+      href="#bal-manuhar"
+      class="inline-flex items-center px-3.5 py-2 min-h-[40px] rounded-full bg-haldi-wash/90 hover:bg-haldi-wash border border-sindoor/35 text-xs sm:text-sm font-semibold text-sindoor shadow-2xs transition-colors"
+    >
+      {weddingData.balManuhar.title}
+    </a>
+  </nav>
+
   <!-- पारिवारिक शाखाएँ: एकसमान चौड़ाई व सुव्यवस्थित क्रम -->
   <div class="space-y-5">
     {orderedBranches.map((branch) => {
@@ -24,7 +42,10 @@ const orderedBranches: FamilyBranch[] = branchOrder
               : 'grid-cols-1 md:grid-cols-2';
 
       return (
-        <section class="designer-card-light royal-reveal rounded-2xl p-6 sm:p-7 flex flex-col gap-4">
+        <section
+          id={`branch-${branch.id}`}
+          class="designer-card-light royal-reveal rounded-2xl p-5 sm:p-7 flex flex-col gap-4 scroll-mt-[calc(4rem+env(safe-area-inset-top))]"
+        >
           <div class="border-b border-brass/30 pb-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
             <h3 class="font-display text-xl sm:text-2xl text-sindoor">
               {branch.title}
@@ -50,7 +71,10 @@ const orderedBranches: FamilyBranch[] = branchOrder
   <RoyalProcession tone="gold" />
 
   <!-- बाल मनुहार -->
-  <div class="max-w-3xl mx-auto designer-card-light royal-reveal rounded-2xl px-6 py-7 sm:px-9 sm:py-9 text-center space-y-5">
+  <div
+    id="bal-manuhar"
+    class="max-w-3xl mx-auto designer-card-light royal-reveal rounded-2xl px-5 py-6 sm:px-9 sm:py-9 text-center space-y-5 scroll-mt-[calc(4rem+env(safe-area-inset-top))]"
+  >
     <div class="space-y-2.5">
       <p class="text-sm sm:text-base font-semibold text-brass-muted">
         {weddingData.balManuhar.title}
@@ -60,21 +84,27 @@ const orderedBranches: FamilyBranch[] = branchOrder
       </p>
     </div>
 
-    <div class="space-y-2.5 pt-1">
-      <div class="flex flex-wrap items-center justify-center gap-2">
-        {weddingData.balManuhar.kakosaChildren.map((child) => (
-          <span class="px-3.5 py-1.5 rounded-full bg-haldi-wash/85 border border-brass/50 text-sm sm:text-base font-medium text-ink max-w-full break-words">
-            {child}
-          </span>
-        ))}
+    <div class="space-y-3.5 pt-1">
+      <div class="space-y-1.5">
+        <p class="text-xs sm:text-sm font-bold text-brass-muted">काकोसा पक्ष से</p>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          {weddingData.balManuhar.kakosaChildren.map((child) => (
+            <span class="px-3.5 py-1.5 rounded-full bg-haldi-wash/85 border border-brass/50 text-sm sm:text-base font-medium text-ink max-w-full break-words">
+              {child}
+            </span>
+          ))}
+        </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-center gap-2">
-        {weddingData.balManuhar.mamosaChildren.map((child) => (
-          <span class="px-3.5 py-1.5 rounded-full bg-[#F6E3DD] border border-sindoor/35 text-sm sm:text-base font-medium text-[#6F1D1D] max-w-full break-words">
-            {child}
-          </span>
-        ))}
+      <div class="space-y-1.5">
+        <p class="text-xs sm:text-sm font-bold text-[#6F1D1D]">मामोसा पक्ष से</p>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          {weddingData.balManuhar.mamosaChildren.map((child) => (
+            <span class="px-3.5 py-1.5 rounded-full bg-[#F6E3DD] border border-sindoor/35 text-sm sm:text-base font-medium text-[#6F1D1D] max-w-full break-words">
+              {child}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   </div>

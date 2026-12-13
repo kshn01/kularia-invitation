@@ -36,16 +36,16 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
       <CornerFiligree position="br" tone="retro" />
     </div>
 
-    <div class="hero-inner relative z-10 flex-1 w-full max-w-5xl mx-auto px-7 sm:px-10 md:px-12 py-6 sm:py-10 flex items-center">
-      <div class="w-full grid grid-cols-1 md:grid-cols-12 items-center gap-3 sm:gap-5 md:gap-8">
+    <div class="hero-inner relative z-10 flex-1 w-full max-w-5xl mx-auto px-5 sm:px-10 md:px-12 py-3.5 sm:py-10 flex items-center">
+      <div class="w-full grid grid-cols-1 md:grid-cols-12 items-center gap-2.5 sm:gap-5 md:gap-8">
         <!-- दायाँ / मोबाइल पर शीर्ष: फ्रेम में श्री गणेश जी व शाही मोहर -->
         <div class="order-1 md:order-2 md:col-span-5 flex flex-col items-center">
-          <div class="ganesh-miniature-frame w-44 sm:w-52 md:w-full md:max-w-[19.5rem] aspect-[4/5] rounded-2xl overflow-hidden flex items-center justify-center">
+          <div class="ganesh-miniature-frame w-36 sm:w-52 md:w-full md:max-w-[19.5rem] aspect-[4/5] rounded-2xl overflow-hidden flex items-center justify-center">
             <Image
               src={ganeshHeroArt}
               alt="कमल आसन पर विराजित श्री गणेश जी का पारंपरिक राजस्थानी कंकू-पत्रिका चित्र"
               widths={[400, 760]}
-              sizes="(max-width: 767px) 208px, 312px"
+              sizes="(max-width: 767px) 160px, 312px"
               loading="eager"
               class="w-full h-full object-cover object-center scale-[1.10] mix-blend-multiply select-none"
             />
@@ -55,7 +55,7 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
             type="button"
             id="hero-crest-trigger"
             aria-label="शाही मोहर पर टैप कर पुष्प-कुमकुम आभा बिखेरें"
-            class="-mt-5 sm:-mt-6 relative z-10 flex items-center justify-center rounded-full bg-khadi p-1 shadow-[0_6px_18px_rgba(92,48,22,0.18)] ring-1 ring-brass/65 transition-transform hover:scale-105 active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
+            class="-mt-4 sm:-mt-6 relative z-10 flex items-center justify-center rounded-full bg-khadi p-1 shadow-[0_6px_18px_rgba(92,48,22,0.18)] ring-1 ring-brass/65 transition-transform hover:scale-105 active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
           >
             <RoyalCrest
               monogram={weddingData.couple.monogram}
@@ -66,12 +66,12 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
         </div>
 
         <!-- बायाँ / मुख्य निमंत्रण लेख -->
-        <div class="order-2 md:order-1 md:col-span-7 flex flex-col items-center md:items-start text-center md:text-left gap-3 sm:gap-3.5 min-w-0">
-          <p class="font-display text-lg sm:text-xl text-sindoor">
+        <div class="order-2 md:order-1 md:col-span-7 flex flex-col items-center md:items-start text-center md:text-left gap-2 sm:gap-3.5 min-w-0">
+          <p class="font-display text-base sm:text-xl text-sindoor">
             {weddingData.auspicious.om}
           </p>
 
-          <div class="space-y-1 max-w-full">
+          <div class="space-y-0.5 sm:space-y-1 max-w-full">
             <p
               id="hero-guest-badge"
               class="text-sm sm:text-base text-ink-muted font-medium break-words"
@@ -85,7 +85,7 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
 
           <h1 class="font-display hero-couple-heading text-sindoor max-w-full">
             {weddingData.couple.groomFull}
-            <span class="flex items-center justify-center md:justify-start gap-3 text-base sm:text-lg text-brass-muted my-1">
+            <span class="flex items-center justify-center md:justify-start gap-3 text-sm sm:text-lg text-brass-muted my-0.5 sm:my-1">
               <span class="h-px w-8 bg-brass/70" aria-hidden="true"></span>
               <span>संग</span>
               <span class="h-px w-8 bg-brass/70" aria-hidden="true"></span>
@@ -93,11 +93,11 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
             {weddingData.couple.brideFull}
           </h1>
 
-          <div class="w-full max-w-sm md:max-w-md border-y border-brass/45 py-2.5 space-y-0.5">
-            <p class="font-serif text-lg sm:text-xl text-ink">
+          <div class="w-full max-w-sm md:max-w-md border-y border-brass/45 py-1.5 sm:py-2.5 space-y-0.5">
+            <p class="font-serif text-base sm:text-xl text-ink">
               {weddingData.couple.mainWeddingDateDisplay}
             </p>
-            <p class="text-sm text-ink-muted">
+            <p class="text-xs sm:text-sm text-ink-muted">
               {weddingData.couple.tithiDisplay}
             </p>
           </div>
@@ -107,7 +107,7 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
             className="md:mx-0"
           />
 
-          <div class="pt-1">
+          <div class="pt-0.5 sm:pt-1">
             <a
               href="#patrika"
               class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-sindoor hover:bg-terracotta text-khadi-soft text-sm sm:text-[0.9375rem] font-semibold min-h-[44px] shadow-[0_6px_18px_rgba(150,40,40,0.2)] transition-colors"
@@ -353,7 +353,12 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
                 target={card.isExternal ? "_blank" : undefined}
                 rel={card.isExternal ? "noopener noreferrer" : undefined}
                 aria-label={card.ctaAriaLabel}
-                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sindoor hover:bg-terracotta text-khadi-soft text-[0.9375rem] sm:text-base font-semibold min-h-[44px] shadow-xs transition-colors"
+                class:list={[
+                  "w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[0.9375rem] sm:text-base font-semibold min-h-[44px] transition-colors",
+                  card.kind === "inviter"
+                    ? "bg-sindoor hover:bg-terracotta text-khadi-soft shadow-xs"
+                    : "bg-khadi-soft hover:bg-haldi-wash text-sindoor border border-sindoor/40",
+                ]}
               >
                 {card.kind === "inviter" ? (
                   <svg
@@ -373,7 +378,7 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
                 ) : (
                   <svg
                     viewBox="0 0 24 24"
-                    class="w-4 h-4 text-brass-bright shrink-0"
+                    class="w-4 h-4 text-sindoor shrink-0"
                     fill="none"
                     stroke="currentColor"
                     stroke-width="2"
@@ -389,58 +394,78 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
           ))}
         </div>
 
-        <!-- आमंत्रण स्थल -->
-        <div class="designer-card-light royal-reveal rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div class="flex items-start sm:items-center gap-3.5 min-w-0">
-            <div
-              class="w-11 h-11 rounded-xl bg-haldi-wash text-sindoor border border-brass/55 flex items-center justify-center shrink-0"
-              aria-hidden="true"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                class="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-              >
-                <path
-                  d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"
-                  stroke-linejoin="round"
-                />
-                <circle cx="12" cy="11" r="2.2" />
-              </svg>
-            </div>
-            <div class="space-y-0.5 min-w-0">
-              <p class="text-sm font-bold text-brass-muted">
-                {weddingData.host.venueLabel}
-              </p>
-              <p class="text-base sm:text-[1.0625rem] text-ink font-semibold leading-relaxed">
-                {weddingData.host.venueAddress}
-              </p>
-            </div>
-          </div>
+        <!-- दोनों आमंत्रण एवं विवाह स्थल स्पष्ट रूप से अलग -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          {[
+            {
+              label: weddingData.host.venueLabel,
+              address: weddingData.host.venueAddress,
+              mapsUrl: weddingData.host.venueMapsUrl,
+              ctaLabel: "बालोतरा मैप देखें",
+              ariaLabel: "निम्बा की ढाणी, बालोतरा का गूगल मैप देखें",
+            },
+            {
+              label: weddingData.host.baratVenueLabel,
+              address: weddingData.host.baratVenueAddress,
+              mapsUrl: weddingData.host.baratVenueMapsUrl,
+              ctaLabel: "बालेसर (जोधपुर) मैप देखें",
+              ariaLabel: "बालेसर, जोधपुर विवाह स्थल का गूगल मैप देखें",
+            },
+          ].map((venue) => (
+            <div class="designer-card-light royal-reveal rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-4 min-w-0">
+              <div class="flex items-start gap-3.5 min-w-0">
+                <div
+                  class="w-11 h-11 rounded-xl bg-haldi-wash text-sindoor border border-brass/55 flex items-center justify-center shrink-0"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path
+                      d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"
+                      stroke-linejoin="round"
+                    />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                </div>
+                <div class="space-y-0.5 min-w-0">
+                  <p class="text-sm font-bold text-brass-muted">
+                    {venue.label}
+                  </p>
+                  <p class="text-base sm:text-[1.0625rem] text-ink font-semibold leading-relaxed">
+                    {venue.address}
+                  </p>
+                </div>
+              </div>
 
-          <a
-            href={weddingData.host.venueMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-terracotta to-sindoor text-khadi-soft hover:brightness-105 text-[0.9375rem] sm:text-base font-bold min-h-[44px] shadow-sm transition-all"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              class="w-4 h-4 shrink-0"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              aria-hidden="true"
-            >
-              <polygon
-                points="3 11 22 2 13 21 11 13 3 11"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <span>गूगल मैप में रास्ता देखें</span>
-          </a>
+              <a
+                href={venue.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={venue.ariaLabel}
+                class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-terracotta to-sindoor text-khadi-soft hover:brightness-105 text-[0.9375rem] sm:text-base font-bold min-h-[44px] shadow-sm transition-all"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="w-4 h-4 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <polygon
+                    points="3 11 22 2 13 21 11 13 3 11"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>{venue.ctaLabel}</span>
+              </a>
+            </div>
+          ))}
         </div>
       </div>
     </div>

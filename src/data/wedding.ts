@@ -63,6 +63,7 @@ export const weddingData = {
     brideHouse: 'भुंदड़ परिवार · बालेसर, जोधपुर',
     tithiDisplay: 'वि.सं. 2083 फाल्गुन शुक्ल पक्ष एकम्',
     dateSpan: '5 – 11 मार्च 2027',
+    compactDateDisplay: '9 मार्च 2027',
     shortDateDisplay: '9 मार्च 2027, मंगलवार',
     mainWeddingDateDisplay: 'मंगलवार, 9 मार्च 2027',
     // नई आगामी विवाह तिथि तय होने पर यहाँ ISO तिथि (जैसे '2027-03-09T16:00:00+05:30') अपडेट करें
@@ -71,9 +72,12 @@ export const weddingData = {
   host: {
     inviterLabel: 'निमंत्रक',
     inviterName: 'श्री मूलाराम पुत्र स्व. श्री पीरारामजी सुथार (कुलरिया परिवार)',
-    venueLabel: 'आमंत्रण स्थल',
+    venueLabel: 'प्रीतिभोज व निमंत्रण स्थल (वर पक्ष)',
     venueAddress: 'मु.पो. निम्बा की ढाणी, बालोतरा (राज.)',
     venueMapsUrl: 'https://maps.app.goo.gl/9UgpkXQE6y5VCZY38',
+    baratVenueLabel: 'विशेष सूचना · बारात एवं विवाह स्थल',
+    baratVenueAddress: 'बारात श्रीमान् खुशालजी भुंदड़, बालेसर (जोधपुर) वालों के यहाँ जाएगी।',
+    baratVenueMapsUrl: 'https://maps.app.goo.gl/sn5s9LW5wNPuyDNBA',
     firmLabel: 'प्रतिष्ठान',
     firmName: 'जय भवानी फर्नीचर, नवसारी',
     firmUrl: 'https://jaybhavanifurniture.github.io/',
@@ -111,7 +115,8 @@ export const weddingData = {
       dayKey: 'day-3',
       title: 'पाणिग्रहण संस्कार',
       dateDisplay: '9 मार्च 2027, मंगलवार',
-      timeDisplay: 'तड़के 3:56 बजे***',
+      timeDisplay: 'तड़के 3:56 बजे',
+      timeNote: '9 मार्च की रात्रि पश्चात् / 10 मार्च भोर',
       icon: 'panigrahan',
     },
     {
@@ -122,9 +127,6 @@ export const weddingData = {
       icon: 'swagat',
     },
   ] satisfies Ceremony[],
-  ceremonyNote:
-    'विशेष सूचना: बारात श्रीमान् खुशालजी भुंदड़, बालेसर (जोधपुर) वालों के यहाँ जाएगी।',
-  ceremonyNoteMapsUrl: 'https://maps.app.goo.gl/sn5s9LW5wNPuyDNBA',
   balManuhar: {
     title: 'बाल मनुहार',
     quote: '“म्हालै काकोसा व मामोसा रे ब्याव में जलुल-जलुल पधारजो सा।”',
@@ -178,13 +180,13 @@ export const weddingData = {
         'श्री देवारामजी सलुण (बाटाडू)', // batadu
         'श्री कानारामजी वंश (सणतरा)', // santara
         'श्री पप्पुरामजी छड़िया (उत्तरणी)', // Uttarni
-        'श्री रेवतरामजी धीर (चेनपुरा)***', // chenpura
-        'श्री खमजी भुंदड़ (जाजवा)***',
+        'श्री रेवतरामजी धीर (चेनपुरा)', // chenpura
+        'श्री खमजी भुंदड़ (जाजवा)',
         'श्री वीरमारामजी धीर (राजगढ़)', // rajgarh
         'श्री जसराजजी आसदेव (सोकड़ा)', // sokda
-        'श्री नरूरामजी धीर (चेनपुरा)**', // chenpura
-        'श्री सुरेशकुमारजी बुढ़ड़ (सणपा)**', // <<
-        'श्री सुरेशकुमारजी वंश (सणतरा)**', //santara
+        'श्री नरूरामजी धीर (चेनपुरा)', // chenpura
+        'श्री सुरेशकुमारजी बुढ़ड़ (सणपा)', // <<
+        'श्री सुरेशकुमारजी वंश (सणतरा)', //santara
         'श्री नरपतजी आसदेव (सोकड़ा)', // sokda
         'श्री अशोकजी धीर (राजगढ़)', // rajgarh
         'श्री सुरेशजी गेंपाल (खरंटिया)', // 
@@ -193,7 +195,7 @@ export const weddingData = {
         'श्री पप्पुरामजी छड़िया (भरिया)', // bhariya
         'श्री कमलेशजी उता (आकाड़ली)', // akarli
         'श्री दुर्गेशजी सलुण (बाटाडू)', // batadu
-        'सुरतारामजी पावणा**', // 
+        'सुरतारामजी पावणा', // 
       ],
     },
     {
@@ -212,7 +214,7 @@ export const weddingData = {
         'श्री बाबुलाल मांडण (भाणेज)',
         'श्री ताराराम माकड़ (भाणेज)',
         'श्री सुतराराम माकड़ (भाणेज)',
-        "premaram s/o padmaram** (भाणेज)"
+        'श्री प्रेमाराम पुत्र पद्मारामजी (भाणेज)',
       ],
     },
     {
@@ -261,7 +263,7 @@ export const weddingData = {
         'जयदेव',
         'अनिल',
         'मनोज',
-        'जैयस**',
+        'जैयस',
       ],
     },
   ] satisfies FamilyBranch[],

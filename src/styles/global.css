@@ -200,12 +200,19 @@
 }
 
 .designer-card-light::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border-radius: 0.75rem;
-  border: 1px dashed rgba(184, 134, 45, 0.5);
-  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .designer-card-light::before {
+    display: block;
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 0.75rem;
+    border: 1px dashed rgba(184, 134, 45, 0.5);
+    pointer-events: none;
+  }
 }
 
 /* Light retro Royal Farman / Panchang cards for Manglik Sarni */
@@ -316,8 +323,8 @@
 
 /* Fluid typographic scale tuned for Devanagari legibility across phones, tablets, desktops & zoom */
 .hero-couple-heading {
-  font-size: clamp(2rem, 1.35rem + 2.5vw, 3.45rem);
-  line-height: 1.28;
+  font-size: clamp(1.75rem, 1.25rem + 2.35vw, 3.45rem);
+  line-height: 1.26;
 }
 
 .section-heading {
@@ -456,6 +463,7 @@
 
   header,
   .floating-actions,
+  .mobile-thumb-dock,
   .pushp-varsha-layer,
   #pushp-varsha-btn {
     display: none !important;
