@@ -23,118 +23,107 @@ for (const ceremony of weddingData.ceremonies) {
 }
 ---
 
-<div class="space-y-8 sm:space-y-10">
-  <div class="text-center space-y-2 max-w-2xl mx-auto">
+<div class="space-y-5 sm:space-y-7">
+  <div class="text-center space-y-1.5 max-w-2xl mx-auto">
     <p class="text-sm sm:text-base font-bold text-brass-muted">
-      शुभ कार्यक्रम एवं मुहूर्त
+      शुभ विवाह उत्सव
     </p>
     <h2 class="font-display section-heading text-sindoor">
-      मांगलिक कार्यक्रम सारणी
+      मांगलिक कार्यक्रम
     </h2>
-    <p class="text-base font-medium text-ink-muted">
+    <p class="text-sm sm:text-base font-medium text-ink-muted">
       {weddingData.couple.dateSpan}
     </p>
   </div>
 
-  <div class="space-y-5 sm:space-y-6">
-    {dayGroups.map((group) => (
-      <section
+  <ol class="sarni-timeline max-w-2xl mx-auto" data-sarni-timeline>
+    {dayGroups.map((group, idx) => (
+      <li
+        style={`--sarni-index: ${idx};`}
         class:list={[
-          'rounded-2xl p-6 sm:p-7 md:p-8 royal-reveal transition-colors motion-reduce:transition-none',
-          group.isMainDay ? 'designer-card-main-day' : 'retro-card-sarni',
+          'sarni-timeline-item',
+          group.isMainDay && 'sarni-timeline-item--main',
         ]}
       >
-        <div class="pb-3.5 mb-2 border-b border-sindoor/25">
-          <h3 class="font-serif text-xl sm:text-2xl text-sindoor">
-            {group.dateLabel}
-          </h3>
+        <div class="sarni-timeline-rail" aria-hidden="true">
+          <span class="sarni-timeline-dot"></span>
         </div>
 
-        <ul class="divide-y divide-brass/25">
-          {group.events.map((ev) => (
-            <li class="py-4 sm:py-5 first:pt-3 last:pb-1 flex items-start sm:items-center gap-3.5 sm:gap-5">
-              <!-- Uniform Ceremony Icon -->
-              <span
-                class:list={[
-                  'w-11 h-11 rounded-xl border inline-flex items-center justify-center shrink-0',
-                  group.isMainDay
-                    ? 'bg-sindoor/10 border-sindoor/40 text-sindoor'
-                    : 'bg-haldi-wash border-brass/55 text-sindoor',
-                ]}
-                aria-hidden="true"
-              >
-                {ev.icon === 'vinayak' && (
-                  <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path class="diya-flame" d="M12 3c1.6 2 2.5 3.6 2.5 5a2.5 2.5 0 0 1-5 0c0-1.4.9-3 2.5-5Z" />
-                    <path d="M5 13h14a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6Z" />
-                    <path d="M8 21h8" />
-                  </svg>
-                )}
-                {ev.icon === 'bandoli' && (
-                  <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 18V5l12-2v13" />
-                    <circle cx="6" cy="18" r="3" />
-                    <circle cx="18" cy="16" r="3" />
-                  </svg>
-                )}
-                {ev.icon === 'preetibhoj' && (
-                  <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 13h16a7 7 0 0 1-14 0Z" />
-                    <path d="M3 13h18M6 20h12" />
-                    <path d="M9 7v2M12 6v3M15 7v2" />
-                  </svg>
-                )}
-                {ev.icon === 'baraat' && (
-                  <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="5" width="18" height="12" rx="2" />
-                    <path d="M3 11h18M8 5v6M16 5v6" />
-                    <circle cx="7" cy="19" r="1.5" />
-                    <circle cx="17" cy="19" r="1.5" />
-                  </svg>
-                )}
-                {ev.icon === 'panigrahan' && (
-                  <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path class="diya-flame" d="M12 3c2 3 4 5.3 4 8.2a4 4 0 1 1-8 0C8 8.3 10 6 12 3Z" />
-                    <path d="M6 18h12M8 21h8" />
-                  </svg>
-                )}
-                {ev.icon === 'swagat' && (
-                  <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m3 11 9-7 9 7" />
-                    <path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10" />
-                    <path d="M10 21v-5a2 2 0 0 1 4 0v5" />
-                  </svg>
-                )}
-              </span>
+        <section
+          class:list={[
+            'sarni-timeline-card rounded-2xl px-3.5 py-3 sm:px-5 sm:py-4 min-w-0',
+            group.isMainDay
+              ? 'bg-haldi-wash/95 border border-sindoor/40 shadow-[0_8px_22px_rgba(150,40,40,0.09)]'
+              : 'bg-khadi-soft/75 border border-brass/35 shadow-[0_4px_14px_rgba(92,48,22,0.05)]',
+          ]}
+        >
+          <h3 class="font-serif text-[1.0625rem] sm:text-xl text-sindoor pb-1.5 mb-0.5 border-b border-sindoor/20 leading-snug">
+            {group.dateLabel}
+          </h3>
 
-              <!-- Title + Time aligned cleanly across mobile and desktop -->
-              <div class="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-6">
-                <div class="min-w-0 space-y-1">
-                  <h4 class="font-bold text-lg sm:text-xl text-ink">
+          <ul class="divide-y divide-brass/20">
+            {group.events.map((ev) => (
+              <li class="sarni-event-row">
+                <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                  <h4 class="font-bold text-[0.9375rem] min-[400px]:text-base sm:text-lg text-ink leading-snug">
                     {ev.title}
                   </h4>
-                  {ev.specialNote && (
-                    <p class="text-[0.9375rem] text-ink-muted leading-relaxed">
-                      {ev.specialNote}
-                    </p>
-                  )}
-                </div>
-
-                <div class="flex flex-wrap sm:flex-col items-baseline sm:items-end gap-x-2 gap-y-0.5 shrink-0 sm:text-right">
-                  <span class="text-base font-bold text-sindoor tabular-nums min-[360px]:whitespace-nowrap">
+                  <span
+                    class:list={[
+                      'ml-auto inline-flex items-center px-2 sm:px-2.5 py-0.5 rounded-lg text-xs min-[400px]:text-[0.8125rem] sm:text-sm font-bold tabular-nums whitespace-nowrap shrink-0 border',
+                      group.isMainDay
+                        ? 'bg-khadi-soft border-sindoor/35 text-sindoor'
+                        : 'bg-haldi-wash/85 border-brass/45 text-sindoor',
+                    ]}
+                  >
                     {ev.timeDisplay}
                   </span>
-                  {ev.timeNote && (
-                    <span class="text-[0.8125rem] sm:text-sm text-ink-muted font-medium">
-                      ({ev.timeNote})
-                    </span>
-                  )}
                 </div>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+
+                {(ev.timeNote || ev.specialNote) && (
+                  <div class="mt-1 space-y-0.5">
+                    {ev.timeNote && (
+                      <p class="text-xs sm:text-[0.8125rem] text-ink-muted font-medium">
+                        ({ev.timeNote})
+                      </p>
+                    )}
+                    {ev.specialNote && (
+                      <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                        {ev.specialNote}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </li>
     ))}
-  </div>
+  </ol>
 </div>
+
+<script>
+  const timeline = document.querySelector<HTMLElement>('[data-sarni-timeline]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (timeline && !reducedMotion && 'IntersectionObserver' in window) {
+    timeline.classList.add('sarni-animate');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              timeline.classList.add('is-visible');
+            });
+          });
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+    );
+
+    observer.observe(timeline);
+  }
+</script>

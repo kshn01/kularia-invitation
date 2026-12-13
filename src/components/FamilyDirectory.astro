@@ -10,25 +10,7 @@ const orderedBranches: FamilyBranch[] = branchOrder
   .filter((b): b is FamilyBranch => Boolean(b));
 ---
 
-<div class="space-y-6 sm:space-y-10">
-  <!-- त्वरित पारिवारिक अनुभाग सूची -->
-  <nav aria-label="पारिवारिक शाखाएँ" class="flex flex-wrap items-center justify-center gap-2">
-    {orderedBranches.map((branch) => (
-      <a
-        href={`#branch-${branch.id}`}
-        class="inline-flex items-center px-3.5 py-2 min-h-[40px] rounded-full bg-khadi-soft hover:bg-haldi-wash border border-brass/45 text-xs sm:text-sm font-semibold text-sindoor shadow-2xs transition-colors"
-      >
-        {branch.title}
-      </a>
-    ))}
-    <a
-      href="#bal-manuhar"
-      class="inline-flex items-center px-3.5 py-2 min-h-[40px] rounded-full bg-haldi-wash/90 hover:bg-haldi-wash border border-sindoor/35 text-xs sm:text-sm font-semibold text-sindoor shadow-2xs transition-colors"
-    >
-      {weddingData.balManuhar.title}
-    </a>
-  </nav>
-
+<div class="space-y-8 sm:space-y-10">
   <!-- पारिवारिक शाखाएँ: एकसमान चौड़ाई व सुव्यवस्थित क्रम -->
   <div class="space-y-5">
     {orderedBranches.map((branch) => {
@@ -85,26 +67,25 @@ const orderedBranches: FamilyBranch[] = branchOrder
     </div>
 
     <div class="space-y-3.5 pt-1">
-      <div class="space-y-1.5">
-        <p class="text-xs sm:text-sm font-bold text-brass-muted">काकोसा पक्ष से</p>
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          {weddingData.balManuhar.kakosaChildren.map((child) => (
-            <span class="px-3.5 py-1.5 rounded-full bg-haldi-wash/85 border border-brass/50 text-sm sm:text-base font-medium text-ink max-w-full break-words">
-              {child}
-            </span>
-          ))}
-        </div>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        {weddingData.balManuhar.kakosaChildren.map((child) => (
+          <span class="px-3.5 py-1.5 rounded-full bg-haldi-wash/85 border border-brass/50 text-sm sm:text-base font-medium text-ink max-w-full break-words">
+            {child}
+          </span>
+        ))}
       </div>
 
-      <div class="space-y-1.5">
-        <p class="text-xs sm:text-sm font-bold text-[#6F1D1D]">मामोसा पक्ष से</p>
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          {weddingData.balManuhar.mamosaChildren.map((child) => (
-            <span class="px-3.5 py-1.5 rounded-full bg-[#F6E3DD] border border-sindoor/35 text-sm sm:text-base font-medium text-[#6F1D1D] max-w-full break-words">
-              {child}
-            </span>
-          ))}
-        </div>
+      <div
+        class="w-40 sm:w-56 h-px mx-auto bg-gradient-to-r from-transparent via-brass/65 to-transparent"
+        aria-hidden="true"
+      ></div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        {weddingData.balManuhar.mamosaChildren.map((child) => (
+          <span class="px-3.5 py-1.5 rounded-full bg-[#F6E3DD] border border-sindoor/35 text-sm sm:text-base font-medium text-[#6F1D1D] max-w-full break-words">
+            {child}
+          </span>
+        ))}
       </div>
     </div>
   </div>

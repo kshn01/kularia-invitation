@@ -106,29 +106,33 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
             targetIso={weddingData.couple.countdownTargetIso}
             className="md:mx-0"
           />
-
-          <div class="pt-0.5 sm:pt-1">
-            <a
-              href="#patrika"
-              class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-sindoor hover:bg-terracotta text-khadi-soft text-sm sm:text-[0.9375rem] font-semibold min-h-[44px] shadow-[0_6px_18px_rgba(150,40,40,0.2)] transition-colors"
-            >
-              <span>निमंत्रण पत्रिका पढ़ें</span>
-              <svg
-                viewBox="0 0 24 24"
-                class="scroll-cue-chevron w-4 h-4 shrink-0"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m7 10 5 5 5-5" />
-              </svg>
-            </a>
-          </div>
         </div>
       </div>
+    </div>
+
+    <!-- बीच का सूक्ष्म स्क्रॉल संकेत -->
+    <div class="relative z-10 pb-4 sm:pb-6 px-4 flex justify-center shrink-0">
+      <a
+        href="#patrika"
+        class="inline-flex items-center gap-2.5 px-3 py-1.5 min-h-[44px] text-xs sm:text-sm font-semibold text-sindoor/90 hover:text-sindoor transition-colors"
+      >
+        <span class="h-px w-6 sm:w-10 bg-brass/65" aria-hidden="true"></span>
+        <span>आगे पढ़ने के लिए नीचे सरकाएँ</span>
+        <svg
+          viewBox="0 0 24 24"
+          class="scroll-cue-chevron w-4 h-4 shrink-0"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m7 7 5 5 5-5" />
+          <path d="m7 13 5 5 5-5" />
+        </svg>
+        <span class="h-px w-6 sm:w-10 bg-brass/65" aria-hidden="true"></span>
+      </a>
     </div>
   </section>
 
@@ -167,56 +171,44 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
 
       <!-- वर एवं वधू पक्ष -->
       <div class="mt-8 sm:mt-9 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 text-center">
-        <div class="designer-card-light royal-reveal rounded-xl p-6 sm:p-7 flex flex-col items-center gap-3 min-w-0">
-          <div class="w-36 h-44 sm:w-40 sm:h-48 mx-auto jharokha-frame overflow-hidden border-2 border-sindoor/55 ring-2 ring-brass/45 ring-offset-2 ring-offset-khadi bg-khadi-soft shadow-md">
+        <div class="designer-card-light royal-reveal rounded-xl p-5 sm:p-6 flex flex-col items-center gap-2.5 min-w-0">
+          <div class="w-24 h-28 sm:w-28 sm:h-34 mx-auto jharokha-frame overflow-hidden border-2 border-sindoor/55 ring-2 ring-brass/45 ring-offset-2 ring-offset-khadi bg-khadi-soft shadow-md">
             <Image
               src={dulhaPortrait}
               alt={`मारवाड़ी शाही साफा व शेरवानी में वर ${weddingData.couple.groomFull} का चित्र`}
-              widths={[320, 640]}
-              sizes="(max-width: 640px) 144px, 160px"
+              widths={[224, 320]}
+              sizes="(max-width: 640px) 96px, 112px"
               loading="lazy"
               class="w-full h-full object-cover object-top retro-photo-grade"
             />
           </div>
           <div class="space-y-1.5 pt-1">
-            <p class="text-sm sm:text-base font-semibold text-brass-muted">
-              {weddingData.couple.groomTitle} पक्ष
-            </p>
             <h2 class="font-display text-2xl sm:text-3xl text-sindoor">
               {weddingData.couple.groomFull}
             </h2>
             <p class="text-base text-ink leading-relaxed">
               {weddingData.couple.groomParents}
             </p>
-            <p class="text-[0.9375rem] sm:text-base text-ink-muted pt-0.5">
-              {weddingData.couple.groomHouse}
-            </p>
           </div>
         </div>
 
-        <div class="designer-card-light royal-reveal rounded-xl p-6 sm:p-7 flex flex-col items-center gap-3 min-w-0">
-          <div class="w-36 h-44 sm:w-40 sm:h-48 mx-auto jharokha-frame overflow-hidden border-2 border-sindoor/55 ring-2 ring-brass/45 ring-offset-2 ring-offset-khadi bg-khadi-soft shadow-md">
+        <div class="designer-card-light royal-reveal rounded-xl p-5 sm:p-6 flex flex-col items-center gap-2.5 min-w-0">
+          <div class="w-24 h-28 sm:w-28 sm:h-34 mx-auto jharokha-frame overflow-hidden border-2 border-sindoor/55 ring-2 ring-brass/45 ring-offset-2 ring-offset-khadi bg-khadi-soft shadow-md">
             <Image
               src={dulhanPortrait}
               alt={`राजपूती पोशाक व बोरला में वधू ${weddingData.couple.brideFull} का चित्र`}
-              widths={[320, 640]}
-              sizes="(max-width: 640px) 144px, 160px"
+              widths={[224, 320]}
+              sizes="(max-width: 640px) 96px, 112px"
               loading="lazy"
               class="w-full h-full object-cover object-top retro-photo-grade"
             />
           </div>
           <div class="space-y-1.5 pt-1">
-            <p class="text-sm sm:text-base font-semibold text-brass-muted">
-              {weddingData.couple.brideTitle} पक्ष
-            </p>
             <h2 class="font-display text-2xl sm:text-3xl text-sindoor">
               {weddingData.couple.brideFull}
             </h2>
             <p class="text-base text-ink leading-relaxed">
               {weddingData.couple.brideParents}
-            </p>
-            <p class="text-[0.9375rem] sm:text-base text-ink-muted pt-0.5">
-              {weddingData.couple.brideHouse}
             </p>
           </div>
         </div>
@@ -233,7 +225,7 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
       class="retro-chhatri-border retro-chhatri-border-flip w-full"
       aria-hidden="true"
     ></div>
-    <div class="max-w-4xl mx-auto py-10 sm:py-16 safe-x">
+    <div class="max-w-4xl mx-auto py-8 sm:py-14 safe-x">
       <ManglikSarni />
     </div>
     <div class="retro-chhatri-border w-full" aria-hidden="true"></div>
@@ -401,7 +393,7 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
               label: weddingData.host.venueLabel,
               address: weddingData.host.venueAddress,
               mapsUrl: weddingData.host.venueMapsUrl,
-              ctaLabel: "बालोतरा मैप देखें",
+              ctaLabel: "निम्बा की ढाणी (बालोतरा) मैप देखें",
               ariaLabel: "निम्बा की ढाणी, बालोतरा का गूगल मैप देखें",
             },
             {
@@ -557,4 +549,92 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
   }
 
   initHeroCrestSurprise();
+
+  function initInitialScrollPeek() {
+    if (window.location.hash || window.scrollY > 4) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const mainEl = document.getElementById("main-content");
+    if (!mainEl || typeof mainEl.animate !== "function") return;
+
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (maxScroll < 140) return;
+
+    let cancelled = false;
+    let peekAnim: Animation | null = null;
+    let timerId = 0;
+
+    const events = ["touchstart", "wheel", "pointerdown", "keydown"] as const;
+    const cleanupListeners = () => {
+      events.forEach((evt) => window.removeEventListener(evt, cancelPeek));
+    };
+
+    const cancelPeek = () => {
+      cancelled = true;
+      if (timerId) window.clearTimeout(timerId);
+      if (peekAnim) {
+        peekAnim.cancel();
+        peekAnim = null;
+      }
+      mainEl.style.willChange = "auto";
+      cleanupListeners();
+    };
+
+    events.forEach((evt) =>
+      window.addEventListener(evt, cancelPeek, { passive: true, once: true }),
+    );
+
+    timerId = window.setTimeout(() => {
+      if (cancelled || window.scrollY > 4) {
+        cleanupListeners();
+        return;
+      }
+
+      const peekPx = window.innerWidth < 640 ? 64 : 76;
+      mainEl.style.willChange = "transform";
+
+      peekAnim = mainEl.animate(
+        [
+          {
+            transform: "translate3d(0, 0, 0)",
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            offset: 0,
+          },
+          {
+            transform: `translate3d(0, -${peekPx}px, 0)`,
+            easing: "linear",
+            offset: 0.38,
+          },
+          {
+            transform: `translate3d(0, -${peekPx}px, 0)`,
+            easing: "cubic-bezier(0.25, 1, 0.5, 1)",
+            offset: 0.48,
+          },
+          {
+            transform: "translate3d(0, 3px, 0)",
+            easing: "ease-out",
+            offset: 0.86,
+          },
+          {
+            transform: "translate3d(0, 0, 0)",
+            offset: 1,
+          },
+        ],
+        {
+          duration: 1320,
+          fill: "none",
+        },
+      );
+
+      peekAnim.finished
+        .catch(() => undefined)
+        .finally(() => {
+          mainEl.style.willChange = "auto";
+          peekAnim = null;
+          cleanupListeners();
+        });
+    }, 850);
+  }
+
+  initInitialScrollPeek();
 </script>
