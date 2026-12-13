@@ -117,8 +117,6 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
       </div>
     </footer>
 
-    <audio id="wedding-audio" src={withBase('/wedding-music.m4a')} loop autoplay preload="auto" playsinline></audio>
-
     <!-- Floating Share & WhatsApp Contact Buttons (icon-only on mobile, labeled pills on sm+) -->
     <div class="floating-actions fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] md:right-[max(1.5rem,env(safe-area-inset-right))] md:bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-50 flex flex-col items-end gap-2.5">
       <button
@@ -154,117 +152,6 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() 
     </div>
 
     <script>
-      const audio = document.getElementById('wedding-audio') as HTMLAudioElement | null;
-      const musicBtn = document.getElementById('music-toggle-btn');
-      const iconReady = document.getElementById('music-icon-ready');
-      const iconPlaying = document.getElementById('music-icon-playing');
-      const iconMuted = document.getElementById('music-icon-muted');
-
-      let userPaused = false;
-      let fadeFrame: number | undefined;
-
-      function syncMusicUI() {
-        if (!audio || !musicBtn || !iconReady || !iconPlaying || !iconMuted) return;
-        const playing = !audio.paused && !audio.muted;
-        const state: 'playing' | 'muted' | 'ready' = playing
-          ? 'playing'
-          : userPaused
-            ? 'muted'
-            : 'ready';
-
-        iconReady.classList.toggle('hidden', state !== 'ready');
-        iconPlaying.classList.toggle('hidden', state !== 'playing');
-        iconMuted.classList.toggle('hidden', state !== 'muted');
-
-        musicBtn.setAttribute('aria-pressed', String(state === 'playing'));
-        musicBtn.setAttribute(
-          'aria-label',
-          state === 'playing'
-            ? 'संगीत बंद करें'
-            : state === 'muted'
-              ? 'संगीत चालू करें'
-              : 'मंगल संगीत चलाएँ'
-        );
-
-        musicBtn.classList.toggle('bg-haldi-wash', state === 'playing');
-        musicBtn.classList.toggle('border-sindoor/50', state === 'playing');
-        musicBtn.classList.toggle('bg-khadi-soft', state === 'ready');
-        musicBtn.classList.toggle('border-brass/55', state === 'ready');
-        musicBtn.classList.toggle('text-sindoor', state !== 'muted');
-        musicBtn.classList.toggle('bg-khadi-soft/75', state === 'muted');
-        musicBtn.classList.toggle('border-brass/45', state === 'muted');
-        musicBtn.classList.toggle('text-ink-muted', state === 'muted');
-      }
-
-      function fadeInAudio(target = 0.42, durationMs = 650) {
-        if (!audio) return;
-        if (fadeFrame !== undefined) cancelAnimationFrame(fadeFrame);
-        audio.volume = 0.04;
-        const start = performance.now();
-        const step = (now: number) => {
-          if (!audio || audio.paused || audio.muted) return;
-          const progress = Math.min(1, (now - start) / durationMs);
-          audio.volume = 0.04 + (target - 0.04) * progress;
-          if (progress < 1) {
-            fadeFrame = requestAnimationFrame(step);
-          }
-        };
-        fadeFrame = requestAnimationFrame(step);
-      }
-
-      async function tryStartMusic() {
-        if (!audio || userPaused) return false;
-        try {
-          audio.muted = false;
-          await audio.play();
-          fadeInAudio();
-          syncMusicUI();
-          return true;
-        } catch {
-          syncMusicUI();
-          return false;
-        }
-      }
-
-      if (audio && musicBtn) {
-        syncMusicUI();
-        audio.addEventListener('play', syncMusicUI);
-        audio.addEventListener('pause', syncMusicUI);
-
-        tryStartMusic();
-
-        const gestureEvents = ['click', 'touchend', 'keydown'] as const;
-
-        const onFirstGesture = async (ev: Event) => {
-          if (musicBtn.contains(ev.target as Node)) return;
-          if (userPaused || !audio.paused) {
-            gestureEvents.forEach((evt) => window.removeEventListener(evt, onFirstGesture));
-            return;
-          }
-          const started = await tryStartMusic();
-          if (started) {
-            gestureEvents.forEach((evt) => window.removeEventListener(evt, onFirstGesture));
-          }
-        };
-
-        gestureEvents.forEach((evt) =>
-          window.addEventListener(evt, onFirstGesture, { passive: true })
-        );
-
-        musicBtn.addEventListener('click', async () => {
-          if (!audio.paused && !audio.muted) {
-            userPaused = true;
-            if (fadeFrame !== undefined) cancelAnimationFrame(fadeFrame);
-            audio.pause();
-            syncMusicUI();
-            return;
-          }
-
-          userPaused = false;
-          await tryStartMusic();
-        });
-      }
-
       const shareButtons = document.querySelectorAll<HTMLButtonElement>('[data-share-invite]');
       const shareTitle = 'शुभ विवाह निमंत्रण — कमलेश संग केसर';
       const shareText = 'कुलरिया परिवार, निम्बा की ढाणी, विवाह निमंत्रण';
