@@ -465,7 +465,8 @@
   .floating-actions,
   .mobile-thumb-dock,
   .pushp-varsha-layer,
-  #pushp-varsha-btn {
+  #pushp-varsha-btn,
+  #kankotri-welcome-gate {
     display: none !important;
   }
 
