@@ -269,103 +269,100 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
   >
     <div class="max-w-4xl mx-auto space-y-6 sm:space-y-8">
       <div class="text-center space-y-1.5">
-        <p class="text-sm font-semibold text-brass-muted">संपर्क एवं स्थान विवरण</p>
+        <p class="text-sm font-semibold text-brass-muted">संपर्क व स्थान</p>
         <h2 class="font-display section-heading text-sindoor">
           निमंत्रक एवं आमंत्रण स्थल
         </h2>
       </div>
 
       <div class="space-y-4 sm:space-y-5">
-        <!-- निमंत्रक व प्रतिष्ठान -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-          {[
-            {
-              kind: "inviter" as const,
-              label: weddingData.host.inviterLabel,
-              text: weddingData.host.inviterName,
-              ctaHref: weddingData.contacts[0].telHref,
-              ctaLabel: "कॉल करें",
-              ctaAriaLabel: `${weddingData.host.inviterLabel} को कॉल करें`,
-              isExternal: false,
-            },
-            {
-              kind: "firm" as const,
-              label: weddingData.host.firmLabel,
-              text: weddingData.host.firmName,
-              ctaHref: weddingData.host.firmUrl,
-              ctaLabel: "वेबसाइट देखें",
-              ctaAriaLabel: `${weddingData.host.firmName} की वेबसाइट देखें`,
-              isExternal: true,
-            },
-          ].map((card) => (
-            <div class="designer-card-light royal-reveal rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-4 min-w-0">
-              <div class="flex items-start gap-3.5">
-                <div
-                  class="w-11 h-11 rounded-xl bg-haldi-wash text-sindoor border border-brass/55 flex items-center justify-center shrink-0"
-                  aria-hidden="true"
-                >
-                  {card.kind === "inviter" ? (
-                    <svg
-                      viewBox="0 0 24 24"
-                      class="w-5 h-5"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                    >
-                      <path
-                        d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                      <circle cx="9" cy="7" r="4" />
-                      <path
-                        d="M22 21v-2a4 4 0 0 0-3-3.87"
-                        stroke-linecap="round"
-                      />
-                      <path
-                        d="M16 3.13a4 4 0 0 1 0 7.75"
-                        stroke-linecap="round"
-                      />
-                    </svg>
-                  ) : (
-                    <svg
-                      viewBox="0 0 24 24"
-                      class="w-5 h-5"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                    >
-                      <path d="M3 21h18" stroke-linecap="round" />
-                      <path d="M5 21V7l7-4 7 4v14" stroke-linejoin="round" />
-                      <path d="M9 21v-6h6v6" stroke-linejoin="round" />
-                      <path d="M10 10h4" stroke-linecap="round" />
-                    </svg>
-                  )}
-                </div>
-                <div class="space-y-0.5 min-w-0">
-                  <p class="text-sm font-bold text-brass-muted">{card.label}</p>
-                  <p class="text-base sm:text-[1.0625rem] text-ink font-semibold leading-relaxed">
-                    {card.text}
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href={card.ctaHref}
-                target={card.isExternal ? "_blank" : undefined}
-                rel={card.isExternal ? "noopener noreferrer" : undefined}
-                aria-label={card.ctaAriaLabel}
-                class:list={[
-                  "w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[0.9375rem] sm:text-base font-semibold min-h-[44px] transition-colors",
-                  card.kind === "inviter"
-                    ? "bg-sindoor hover:bg-terracotta text-khadi-soft shadow-xs"
-                    : "bg-khadi-soft hover:bg-haldi-wash text-sindoor border border-sindoor/40",
-                ]}
+        <!-- निमंत्रक व प्रीतिभोज आमंत्रण स्थल (संयुक्त मुख्य कार्ड) -->
+        <div class="designer-card-light royal-reveal rounded-2xl p-5 sm:p-7 space-y-5 min-w-0">
+          <div class="space-y-4">
+            <!-- निमंत्रक -->
+            <div class="flex items-start gap-3.5 min-w-0">
+              <div
+                class="w-11 h-11 rounded-xl bg-haldi-wash text-sindoor border border-brass/55 flex items-center justify-center shrink-0"
+                aria-hidden="true"
               >
-                {card.kind === "inviter" ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="9" cy="7" r="4" />
+                  <path
+                    d="M22 21v-2a4 4 0 0 0-3-3.87"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M16 3.13a4 4 0 0 1 0 7.75"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="space-y-0.5 min-w-0">
+                <p class="text-sm font-bold text-brass-muted">
+                  {weddingData.host.inviterLabel}
+                </p>
+                <p class="text-base sm:text-[1.0625rem] text-ink font-semibold leading-relaxed">
+                  {weddingData.host.inviterName}
+                </p>
+              </div>
+            </div>
+
+            <div class="border-t border-brass/30" aria-hidden="true"></div>
+
+            <!-- प्रीतिभोज व आमंत्रण स्थल -->
+            <div class="flex items-start gap-3.5 min-w-0">
+              <div
+                class="w-11 h-11 rounded-xl bg-haldi-wash text-sindoor border border-brass/55 flex items-center justify-center shrink-0"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="12" cy="11" r="2.2" />
+                </svg>
+              </div>
+              <div class="space-y-0.5 min-w-0">
+                <p class="text-sm font-bold text-brass-muted">
+                  {weddingData.host.venueLabel}
+                </p>
+                <p class="text-base sm:text-[1.0625rem] text-ink font-semibold leading-relaxed">
+                  {weddingData.host.venueAddress}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- संपर्क व मैप बटन -->
+          <div class="space-y-2.5 pt-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {weddingData.contacts.map((contact) => (
+                <a
+                  href={contact.telHref}
+                  aria-label={`${weddingData.host.inviterLabel} को कॉल करें: ${contact.phoneDisplay}`}
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-khadi-soft hover:bg-haldi-wash text-sindoor border border-sindoor/45 text-[0.9375rem] sm:text-base font-semibold min-h-[44px] shadow-2xs transition-colors"
+                >
                   <svg
                     viewBox="0 0 24 24"
-                    class="w-4 h-4 text-brass-bright shrink-0"
+                    class="w-4 h-4 text-sindoor shrink-0"
                     fill="none"
                     stroke="currentColor"
                     stroke-width="2"
@@ -377,98 +374,125 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
                       stroke-linejoin="round"
                     />
                   </svg>
-                ) : (
-                  <svg
-                    viewBox="0 0 24 24"
-                    class="w-4 h-4 text-sindoor shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" />
-                  </svg>
-                )}
-                <span>{card.ctaLabel}</span>
-              </a>
+                  <span dir="ltr">कॉल · {contact.phoneDisplay}</span>
+                </a>
+              ))}
             </div>
-          ))}
-        </div>
 
-        <!-- दोनों आमंत्रण एवं विवाह स्थल स्पष्ट रूप से अलग -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-          {[
-            {
-              label: weddingData.host.venueLabel,
-              address: weddingData.host.venueAddress,
-              mapsUrl: weddingData.host.venueMapsUrl,
-              ctaLabel: "निम्बा की ढाणी (बालोतरा) मैप देखें",
-              ariaLabel: "निम्बा की ढाणी, बालोतरा का गूगल मैप देखें",
-            },
-            {
-              label: weddingData.host.baratVenueLabel,
-              address: weddingData.host.baratVenueAddress,
-              mapsUrl: weddingData.host.baratVenueMapsUrl,
-              ctaLabel: "बालेसर (जोधपुर) मैप देखें",
-              ariaLabel: "बालेसर, जोधपुर विवाह स्थल का गूगल मैप देखें",
-            },
-          ].map((venue) => (
-            <div class="designer-card-light royal-reveal rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-4 min-w-0">
-              <div class="flex items-start gap-3.5 min-w-0">
-                <div
-                  class="w-11 h-11 rounded-xl bg-haldi-wash text-sindoor border border-brass/55 flex items-center justify-center shrink-0"
-                  aria-hidden="true"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    class="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                  >
-                    <path
-                      d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"
-                      stroke-linejoin="round"
-                    />
-                    <circle cx="12" cy="11" r="2.2" />
-                  </svg>
-                </div>
-                <div class="space-y-0.5 min-w-0">
-                  <p class="text-sm font-bold text-brass-muted">
-                    {venue.label}
-                  </p>
-                  <p class="text-base sm:text-[1.0625rem] text-ink font-semibold leading-relaxed">
-                    {venue.address}
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href={venue.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={venue.ariaLabel}
-                class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-terracotta to-sindoor text-khadi-soft hover:brightness-105 text-[0.9375rem] sm:text-base font-bold min-h-[44px] shadow-sm transition-all"
+            <a
+              href={weddingData.host.venueMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="निम्बा की ढाणी, बालोतरा का गूगल मैप देखें"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-terracotta to-sindoor text-khadi-soft hover:brightness-105 text-[0.9375rem] sm:text-base font-bold min-h-[44px] shadow-sm transition-all"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-4 h-4 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  class="w-4 h-4 shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  aria-hidden="true"
-                >
-                  <polygon
-                    points="3 11 22 2 13 21 11 13 3 11"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-                <span>{venue.ctaLabel}</span>
-              </a>
-            </div>
-          ))}
+                <polygon
+                  points="3 11 22 2 13 21 11 13 3 11"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>निम्बा की ढाणी मैप देखें</span>
+            </a>
+          </div>
         </div>
+
+        <!-- प्रतिष्ठान -->
+        <div class="designer-card-light royal-reveal rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 min-w-0">
+          <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+            <div
+              class="w-11 h-11 rounded-xl bg-haldi-wash text-sindoor border border-brass/55 flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M3 21h18" stroke-linecap="round" />
+                <path d="M5 21V7l7-4 7 4v14" stroke-linejoin="round" />
+                <path d="M9 21v-6h6v6" stroke-linejoin="round" />
+                <path d="M10 10h4" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="space-y-0.5 min-w-0">
+              <p class="text-sm font-bold text-brass-muted">
+                {weddingData.host.firmLabel}
+              </p>
+              <p class="text-base sm:text-[1.0625rem] text-ink font-semibold leading-relaxed">
+                {weddingData.host.firmName}
+              </p>
+            </div>
+          </div>
+
+          <a
+            href={weddingData.host.firmUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${weddingData.host.firmName} की वेबसाइट देखें`}
+            class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-khadi-soft hover:bg-haldi-wash text-sindoor border border-sindoor/40 text-[0.9375rem] sm:text-base font-semibold min-h-[44px] transition-colors"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="w-4 h-4 text-sindoor shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" />
+            </svg>
+            <span>वेबसाइट देखें</span>
+          </a>
+        </div>
+
+        <!-- विशेष सूचना · बारात एवं विवाह स्थल (संक्षिप्त टिप्पणी) -->
+        <aside
+          aria-label="विशेष सूचना"
+          class="retro-card-sarni royal-reveal rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+        >
+          <div class="space-y-0.5 min-w-0">
+            <p class="text-xs sm:text-sm font-bold text-sindoor">
+              {weddingData.host.baratVenueLabel}
+            </p>
+            <p class="text-sm sm:text-[0.9375rem] text-ink font-medium leading-relaxed">
+              {weddingData.host.baratVenueAddress}
+            </p>
+          </div>
+
+          <a
+            href={weddingData.host.baratVenueMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="बालेसर, जोधपुर विवाह स्थल का गूगल मैप देखें"
+            class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-khadi-soft hover:bg-haldi-wash text-sindoor border border-sindoor/45 text-sm font-semibold min-h-[44px] transition-colors"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="w-4 h-4 text-sindoor shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <polygon
+                points="3 11 22 2 13 21 11 13 3 11"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>बालेसर मैप देखें</span>
+          </a>
+        </aside>
       </div>
     </div>
   </section>

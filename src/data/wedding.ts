@@ -274,6 +274,10 @@ export const weddingData = {
       telHref: 'tel:+919825298696',
       whatsappUrl: 'https://wa.me/919825298696?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%21',
     },
+    {
+      phoneDisplay: '+91 95106 31775',
+      telHref: 'tel:+919510631775',
+    },
   ] satisfies ContactPerson[],
   footer: {
     heading: 'कुलरिया परिवार आपका हार्दिक स्वागत एवं अभिनन्दन करता है।',
