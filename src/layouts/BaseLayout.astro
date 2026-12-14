@@ -88,7 +88,7 @@ const pageUrl = Astro.site
 
     <footer
       id="invitation-footer"
-      class="retro-haldi-surface text-ink border-t border-sindoor/35 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-[calc(5rem+env(safe-area-inset-bottom))]"
+      class="retro-haldi-surface text-ink border-t border-sindoor/35 pb-8 sm:pb-10"
     >
       <div
         class="retro-chhatri-border retro-chhatri-border-flip w-full"
@@ -162,10 +162,91 @@ const pageUrl = Astro.site
             {weddingData.couple.shortDateDisplay} · निम्बा की ढाणी, बालोतरा
           </p>
         </div>
+
+        <!-- Centered Share Button at Footer End (Shares Link Only) -->
+        <div class="pt-2 flex flex-col items-center gap-1.5">
+          <button
+            type="button"
+            id="floating-share-btn"
+            aria-label="निमंत्रण लिंक शेयर करें"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-khadi-soft hover:bg-haldi-wash text-sindoor border border-sindoor/45 font-semibold text-sm sm:text-[0.9375rem] min-h-[44px] shadow-2xs transition-transform active:scale-[0.97] motion-reduce:transform-none motion-reduce:transition-none"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="w-4 h-4 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span>निमंत्रण शेयर करें</span>
+          </button>
+          <p
+            id="share-copy-toast"
+            role="status"
+            aria-live="polite"
+            class="min-h-[1.25rem] text-xs font-semibold text-mehendi opacity-0 transition-opacity duration-200 motion-reduce:transition-none"
+          >
+            लिंक कॉपी हो गया
+          </p>
+        </div>
       </div>
     </footer>
 
     <script>
+      const shareBtn = document.getElementById("floating-share-btn");
+      const shareToast = document.getElementById("share-copy-toast");
+      let shareToastTimer: number | undefined;
+
+      const showShareToast = () => {
+        if (!shareToast) return;
+        shareToast.classList.remove("opacity-0");
+        if (shareToastTimer !== undefined) window.clearTimeout(shareToastTimer);
+        shareToastTimer = window.setTimeout(() => {
+          shareToast.classList.add("opacity-0");
+        }, 2200);
+      };
+
+      if (shareBtn) {
+        shareBtn.addEventListener("click", async () => {
+          const shareUrl = window.location.href;
+          if (typeof navigator.share === "function") {
+            try {
+              await navigator.share({ url: shareUrl });
+              return;
+            } catch (err) {
+              if (err instanceof DOMException && err.name === "AbortError") {
+                return;
+              }
+            }
+          }
+
+          if (navigator.clipboard?.writeText) {
+            try {
+              await navigator.clipboard.writeText(shareUrl);
+              showShareToast();
+              return;
+            } catch {
+              // Fall through to WhatsApp link share if clipboard access is blocked
+            }
+          }
+
+          window.open(
+            `https://wa.me/?text=${encodeURIComponent(shareUrl)}`,
+            "_blank",
+            "noopener,noreferrer",
+          );
+        });
+      }
+
       const blessBtn = document.getElementById("pushp-varsha-btn");
 
       if (blessBtn) {
