@@ -217,7 +217,7 @@ const pageUrl = Astro.site
 
       if (shareBtn) {
         shareBtn.addEventListener("click", async () => {
-          const shareUrl = window.location.href;
+          const shareUrl = `${window.location.origin}${window.location.pathname}`;
           if (typeof navigator.share === "function") {
             try {
               await navigator.share({ url: shareUrl });
