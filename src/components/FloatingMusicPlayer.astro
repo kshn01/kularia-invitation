@@ -36,10 +36,10 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
     aria-busy="false"
     aria-label={`${title} चलाएँ`}
     title={`${title} — ${artist}`}
-    class="music-player-btn group relative flex items-center justify-center w-14 h-14 md:w-auto md:h-auto md:gap-3 md:pl-1.5 md:pr-4 md:py-1.5 rounded-full md:backdrop-blur-md active:scale-95 md:hover:-translate-y-0.5 md:active:translate-y-0 md:active:scale-[0.98] transition-[transform,background,border-color,box-shadow] duration-200 motion-reduce:transform-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sindoor"
+    class="music-player-btn group relative flex items-center justify-center w-14 h-14 md:w-auto md:h-auto md:gap-3 md:pl-1.5 md:pr-4 md:py-1.5 rounded-full active:scale-95 md:hover:-translate-y-0.5 md:active:translate-y-0 md:active:scale-[0.98] transition-[transform,background,border-color,box-shadow] duration-200 motion-reduce:transform-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sindoor"
   >
-    <!-- Soft warm ambient aura behind the floating button when playing -->
-    <span class="music-glow-aura pointer-events-none absolute -inset-1 rounded-full" aria-hidden="true"></span>
+    <!-- Crisp expanding ring halo when playing (no blur) -->
+    <span class="music-pulse-ring pointer-events-none absolute inset-0 rounded-full" aria-hidden="true"></span>
 
     <!-- Rotating CD disc + progress ring + center Play/Pause hub -->
     <span class="cd-stage relative flex items-center justify-center w-14 h-14 md:w-12 md:h-12 shrink-0 rounded-full transition-transform duration-200 group-hover:scale-[1.04] md:group-hover:scale-[1.05] motion-reduce:transform-none">
@@ -150,7 +150,7 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
 
   @media (min-width: 768px) {
     .music-player-btn {
-      background: linear-gradient(165deg, rgba(255, 253, 246, 0.98) 0%, rgba(250, 239, 216, 0.95) 100%);
+      background: linear-gradient(165deg, #FFFDF6 0%, #FAEFD8 100%);
       border: 1px solid rgba(184, 134, 45, 0.72);
       box-shadow:
         inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
@@ -162,7 +162,7 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
 
     .music-player-btn:hover {
       border-color: rgba(150, 40, 40, 0.58);
-      background: linear-gradient(165deg, rgba(255, 253, 246, 1) 0%, rgba(249, 232, 190, 0.97) 100%);
+      background: linear-gradient(165deg, #FFFDF6 0%, #F9E8BE 100%);
       box-shadow:
         inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
         inset 0 -2px 4px rgba(143, 50, 22, 0.14),
@@ -218,12 +218,9 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
       0 3px 10px rgba(24, 12, 6, 0.44);
   }
 
-  .music-glow-aura {
+  .music-pulse-ring {
     opacity: 0;
-    background: radial-gradient(circle, rgba(217, 119, 6, 0.42) 0%, rgba(150, 40, 40, 0.18) 55%, transparent 74%);
-    filter: blur(8px);
-    transform: scale(0.95);
-    transition: opacity 250ms ease;
+    border: 1.5px solid rgba(184, 134, 45, 0.55);
   }
 
   #floating-music-player[data-state="playing"] .cd-disc {
@@ -241,8 +238,8 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
       0 4px 12px rgba(150, 40, 40, 0.52);
   }
 
-  #floating-music-player[data-state="playing"] .music-glow-aura {
-    animation: music-aura-breathe 2.4s ease-in-out infinite;
+  #floating-music-player[data-state="playing"] .music-pulse-ring {
+    animation: music-ring-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     will-change: transform, opacity;
   }
 
@@ -250,20 +247,20 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
     box-shadow:
       0 0 0 1px rgba(230, 184, 92, 0.55),
       0 4px 10px rgba(43, 24, 16, 0.22),
-      0 14px 30px -4px rgba(150, 40, 40, 0.34),
-      0 0 26px rgba(217, 119, 6, 0.24);
+      0 14px 30px -4px rgba(150, 40, 40, 0.32),
+      0 22px 42px -8px rgba(43, 24, 16, 0.22);
   }
 
   @media (min-width: 768px) {
     #floating-music-player[data-state="playing"] .music-player-btn {
       border-color: rgba(150, 40, 40, 0.62);
-      background: linear-gradient(165deg, rgba(255, 251, 236, 0.99) 0%, rgba(249, 232, 190, 0.97) 100%);
+      background: linear-gradient(165deg, #FFFBEC 0%, #F9E8BE 100%);
       box-shadow:
         inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
         inset 0 -2px 4px rgba(150, 40, 40, 0.14),
         0 4px 10px rgba(43, 24, 16, 0.18),
-        0 16px 32px -4px rgba(150, 40, 40, 0.28),
-        0 0 24px rgba(217, 119, 6, 0.18);
+        0 16px 32px -4px rgba(150, 40, 40, 0.26),
+        0 24px 44px -10px rgba(43, 24, 16, 0.18);
     }
   }
 
@@ -281,16 +278,16 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
     }
   }
 
-  @keyframes music-aura-breathe {
-    0%,
-    100% {
-      opacity: 0.45;
-      transform: scale(0.96);
+  @keyframes music-ring-pulse {
+    0% {
+      opacity: 0.65;
+      transform: scale(1);
     }
 
-    50% {
-      opacity: 0.85;
-      transform: scale(1.1);
+    75%,
+    100% {
+      opacity: 0;
+      transform: scale(1.16);
     }
   }
 
@@ -307,15 +304,11 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
 
   @media (prefers-reduced-motion: reduce) {
     .cd-disc,
-    #floating-music-player[data-state="playing"] .music-glow-aura,
+    #floating-music-player[data-state="playing"] .music-pulse-ring,
     #floating-music-player[data-state="loading"] #music-progress-ring {
       animation: none !important;
+      opacity: 0 !important;
       will-change: auto;
-    }
-
-    #floating-music-player[data-state="playing"] .music-glow-aura {
-      opacity: 0.55;
-      transform: scale(1.02);
     }
   }
 
