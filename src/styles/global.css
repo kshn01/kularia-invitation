@@ -48,6 +48,7 @@
     overflow-x: clip;
     overflow-wrap: break-word;
     background-color: var(--color-khadi);
+    font-synthesis-weight: none;
     line-height: 1.75;
   }
 

@@ -44,9 +44,13 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
             <Image
               src={ganeshHeroArt}
               alt="कमल आसन पर विराजित श्री गणेश जी का पारंपरिक राजस्थानी कंकू-पत्रिका चित्र"
-              widths={[400, 760]}
+              format="webp"
+              widths={[320, 400, 640]}
               sizes="(max-width: 767px) 160px, 296px"
+              quality={75}
               loading="eager"
+              fetchpriority="high"
+              decoding="async"
               class="w-full h-full object-cover object-center scale-[1.03] mix-blend-multiply select-none"
             />
           </div>
@@ -196,9 +200,12 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
               <Image
                 src={person.portrait}
                 alt={person.alt}
-                widths={[224, 320]}
+                format="webp"
+                widths={[160, 224]}
                 sizes="(max-width: 767px) 80px, 112px"
+                quality={75}
                 loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover object-top retro-photo-grade"
               />
             </div>
