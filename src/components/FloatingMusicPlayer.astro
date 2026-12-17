@@ -36,14 +36,17 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
     aria-busy="false"
     aria-label={`${title} चलाएँ`}
     title={`${title} — ${artist}`}
-    class="music-player-btn group relative flex items-center justify-center w-14 h-14 md:w-auto md:h-auto md:gap-3 md:pl-1.5 md:pr-4 md:py-1.5 rounded-full md:bg-khadi-soft/95 md:backdrop-blur-md md:border md:border-brass/65 shadow-[0_10px_28px_rgba(92,48,22,0.22)] md:shadow-[0_10px_28px_rgba(92,48,22,0.16)] md:hover:bg-haldi-wash/95 md:hover:border-sindoor/55 active:scale-95 md:active:scale-[0.98] transition-[transform,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sindoor"
+    class="music-player-btn group relative flex items-center justify-center w-14 h-14 md:w-auto md:h-auto md:gap-3 md:pl-1.5 md:pr-4 md:py-1.5 rounded-full md:backdrop-blur-md active:scale-95 md:hover:-translate-y-0.5 md:active:translate-y-0 md:active:scale-[0.98] transition-[transform,background,border-color,box-shadow] duration-200 motion-reduce:transform-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sindoor"
   >
+    <!-- Soft warm ambient aura behind the floating button when playing -->
+    <span class="music-glow-aura pointer-events-none absolute -inset-1 rounded-full" aria-hidden="true"></span>
+
     <!-- Rotating CD disc + progress ring + center Play/Pause hub -->
-    <span class="relative flex items-center justify-center w-14 h-14 md:w-12 md:h-12 shrink-0 rounded-full transition-transform duration-200 group-hover:scale-[1.04] md:group-hover:scale-[1.05] motion-reduce:transform-none">
+    <span class="cd-stage relative flex items-center justify-center w-14 h-14 md:w-12 md:h-12 shrink-0 rounded-full transition-transform duration-200 group-hover:scale-[1.04] md:group-hover:scale-[1.05] motion-reduce:transform-none">
       <!-- Outer circular playback progress ring around the CD -->
       <svg
         viewBox="0 0 64 64"
-        class="pointer-events-none absolute -inset-1 w-[calc(100%+0.5rem)] h-[calc(100%+0.5rem)] -rotate-90"
+        class="pointer-events-none absolute -inset-1 w-[calc(100%+0.5rem)] h-[calc(100%+0.5rem)] -rotate-90 drop-shadow-[0_1px_2px_rgba(43,24,16,0.18)]"
         aria-hidden="true"
       >
         <circle
@@ -68,32 +71,34 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
         />
       </svg>
 
-      <!-- Rotating CD disc with album banner artwork -->
-      <span
-        class="cd-disc relative block w-full h-full rounded-full overflow-hidden bg-ink ring-2 ring-brass/80"
-        aria-hidden="true"
-      >
-        <Image
-          id="music-cd-artwork"
-          src={vinayakAlbumCover}
-          alt="गढ़ रणत भंवर सु आवो विनायक एल्बम कवर"
-          format="webp"
-          widths={[112, 144]}
-          sizes="56px"
-          quality={75}
-          loading="eager"
-          decoding="async"
-          class="w-full h-full object-cover object-center select-none pointer-events-none"
-        />
+      <!-- Raised metallic brass bezel framing the spinning disc -->
+      <span class="cd-bezel relative block w-full h-full rounded-full p-[2px]" aria-hidden="true">
+        <!-- Rotating CD disc with album banner artwork -->
+        <span
+          class="cd-disc relative block w-full h-full rounded-full overflow-hidden bg-ink"
+        >
+          <Image
+            id="music-cd-artwork"
+            src={vinayakAlbumCover}
+            alt="गढ़ रणत भंवर सु आवो विनायक एल्बम कवर"
+            format="webp"
+            widths={[112, 144]}
+            sizes="56px"
+            quality={75}
+            loading="eager"
+            decoding="async"
+            class="w-full h-full object-cover object-center select-none pointer-events-none"
+          />
 
-        <!-- Optical CD sheen & concentric grooves -->
-        <span class="cd-sheen pointer-events-none absolute inset-0 rounded-full"></span>
+          <!-- Optical CD sheen, specular catchlight & inner recess shadow -->
+          <span class="cd-sheen pointer-events-none absolute inset-0 rounded-full"></span>
+        </span>
       </span>
 
-      <!-- Stationary Play / Pause button right in the center of the CD -->
+      <!-- Stationary 3D domed Play / Pause hub right in the center of the CD -->
       <span
         id="music-center-hub"
-        class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center w-7 h-7 md:w-6 md:h-6 rounded-full bg-khadi-soft/95 text-sindoor ring-2 ring-brass/85 shadow-[0_2px_10px_rgba(43,24,16,0.34)] transition-colors duration-200"
+        class="cd-center-hub pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center w-7 h-7 md:w-6 md:h-6 rounded-full text-sindoor transition-[background,color,box-shadow] duration-200"
         aria-hidden="true"
       >
         <!-- Play icon -->
@@ -135,15 +140,64 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
 </aside>
 
 <style>
+  /* Multi-layered contact + mid-ground + ambient elevation so the control pops off light khadi */
+  .music-player-btn {
+    box-shadow:
+      0 3px 6px rgba(43, 24, 16, 0.24),
+      0 12px 24px -4px rgba(92, 48, 22, 0.28),
+      0 22px 42px -8px rgba(43, 24, 16, 0.22);
+  }
+
+  @media (min-width: 768px) {
+    .music-player-btn {
+      background: linear-gradient(165deg, rgba(255, 253, 246, 0.98) 0%, rgba(250, 239, 216, 0.95) 100%);
+      border: 1px solid rgba(184, 134, 45, 0.72);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -2px 4px rgba(143, 50, 22, 0.12),
+        0 3px 8px rgba(43, 24, 16, 0.16),
+        0 14px 28px -4px rgba(92, 48, 22, 0.24),
+        0 24px 44px -10px rgba(43, 24, 16, 0.18);
+    }
+
+    .music-player-btn:hover {
+      border-color: rgba(150, 40, 40, 0.58);
+      background: linear-gradient(165deg, rgba(255, 253, 246, 1) 0%, rgba(249, 232, 190, 0.97) 100%);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(143, 50, 22, 0.14),
+        0 6px 12px rgba(43, 24, 16, 0.18),
+        0 18px 34px -4px rgba(92, 48, 22, 0.28),
+        0 28px 50px -10px rgba(43, 24, 16, 0.22);
+    }
+  }
+
+  .cd-bezel {
+    background: linear-gradient(
+      135deg,
+      #FFF5D6 0%,
+      #E6B85C 24%,
+      #B8862D 52%,
+      #7A5110 78%,
+      #E6B85C 100%
+    );
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.78),
+      inset 0 -1px 2px rgba(43, 24, 16, 0.35),
+      0 2px 6px rgba(43, 24, 16, 0.28);
+  }
+
   .cd-disc {
     animation: cd-disc-spin 7s linear infinite;
     animation-play-state: paused;
+    box-shadow: inset 0 2px 5px rgba(24, 12, 6, 0.45);
   }
 
   .cd-sheen {
     background:
-      radial-gradient(circle at center, rgba(43, 24, 16, 0.25) 0%, transparent 40%),
-      radial-gradient(circle at center, transparent 58%, rgba(184, 134, 45, 0.24) 60%, transparent 62%),
+      radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.3) 0%, transparent 42%),
+      radial-gradient(circle at center, rgba(43, 24, 16, 0.28) 0%, transparent 42%),
+      radial-gradient(circle at center, transparent 58%, rgba(230, 184, 92, 0.28) 60%, transparent 62%),
       conic-gradient(
         from 20deg,
         rgba(255, 255, 255, 0.28) 0deg,
@@ -155,22 +209,61 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
       );
   }
 
+  .cd-center-hub {
+    background: linear-gradient(145deg, #FFFDF6 0%, #F5E6C8 100%);
+    border: 1.5px solid rgba(184, 134, 45, 0.9);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.9),
+      inset 0 -1.5px 2px rgba(92, 48, 22, 0.22),
+      0 3px 10px rgba(24, 12, 6, 0.44);
+  }
+
+  .music-glow-aura {
+    opacity: 0;
+    background: radial-gradient(circle, rgba(217, 119, 6, 0.42) 0%, rgba(150, 40, 40, 0.18) 55%, transparent 74%);
+    filter: blur(8px);
+    transform: scale(0.95);
+    transition: opacity 250ms ease;
+  }
+
   #floating-music-player[data-state="playing"] .cd-disc {
     animation-play-state: running;
     will-change: transform;
   }
 
   #floating-music-player[data-state="playing"] #music-center-hub {
-    background-color: #962828;
+    background: linear-gradient(145deg, #B83A2E 0%, #962828 55%, #6E1A1A 100%);
+    border-color: rgba(255, 245, 214, 0.85);
     color: #FFFDF6;
-    box-shadow: 0 2px 12px rgba(150, 40, 40, 0.45);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 220, 200, 0.55),
+      inset 0 -1.5px 2px rgba(43, 12, 12, 0.4),
+      0 4px 12px rgba(150, 40, 40, 0.52);
+  }
+
+  #floating-music-player[data-state="playing"] .music-glow-aura {
+    animation: music-aura-breathe 2.4s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  #floating-music-player[data-state="playing"] .music-player-btn {
+    box-shadow:
+      0 0 0 1px rgba(230, 184, 92, 0.55),
+      0 4px 10px rgba(43, 24, 16, 0.22),
+      0 14px 30px -4px rgba(150, 40, 40, 0.34),
+      0 0 26px rgba(217, 119, 6, 0.24);
   }
 
   @media (min-width: 768px) {
     #floating-music-player[data-state="playing"] .music-player-btn {
-      border-color: rgba(150, 40, 40, 0.55);
-      background-color: rgba(249, 232, 190, 0.96);
-      box-shadow: 0 10px 28px rgba(150, 40, 40, 0.2);
+      border-color: rgba(150, 40, 40, 0.62);
+      background: linear-gradient(165deg, rgba(255, 251, 236, 0.99) 0%, rgba(249, 232, 190, 0.97) 100%);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(150, 40, 40, 0.14),
+        0 4px 10px rgba(43, 24, 16, 0.18),
+        0 16px 32px -4px rgba(150, 40, 40, 0.28),
+        0 0 24px rgba(217, 119, 6, 0.18);
     }
   }
 
@@ -188,6 +281,19 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
     }
   }
 
+  @keyframes music-aura-breathe {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(0.96);
+    }
+
+    50% {
+      opacity: 0.85;
+      transform: scale(1.1);
+    }
+  }
+
   @keyframes cd-loading-pulse {
     0%,
     100% {
@@ -201,9 +307,15 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
 
   @media (prefers-reduced-motion: reduce) {
     .cd-disc,
+    #floating-music-player[data-state="playing"] .music-glow-aura,
     #floating-music-player[data-state="loading"] #music-progress-ring {
       animation: none !important;
       will-change: auto;
+    }
+
+    #floating-music-player[data-state="playing"] .music-glow-aura {
+      opacity: 0.55;
+      transform: scale(1.02);
     }
   }
 
