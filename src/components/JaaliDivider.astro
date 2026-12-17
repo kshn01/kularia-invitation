@@ -9,7 +9,7 @@ const strokeColor = tone === 'brass' ? '#B8862D' : '#962828';
 ---
 
 <div class={`flex items-center justify-center gap-3 w-full max-w-md mx-auto ${className}`} aria-hidden="true">
-  <div class="h-px flex-1 bg-gradient-to-r from-transparent via-brass/60 to-brass"></div>
+  <div class="h-px flex-1 bg-linear-to-r from-transparent via-brass/60 to-brass"></div>
   <svg viewBox="0 0 64 24" class="w-16 h-6 shrink-0" fill="none">
     <path
       d="M4 12H18L24 6L32 2L40 6L46 12H60"
@@ -27,5 +27,5 @@ const strokeColor = tone === 'brass' ? '#B8862D' : '#962828';
     <circle cx="12" cy="12" r="1.5" fill={strokeColor} fill-opacity="0.7" />
     <circle cx="52" cy="12" r="1.5" fill={strokeColor} fill-opacity="0.7" />
   </svg>
-  <div class="h-px flex-1 bg-gradient-to-l from-transparent via-brass/60 to-brass"></div>
+  <div class="h-px flex-1 bg-linear-to-l from-transparent via-brass/60 to-brass"></div>
 </div>
