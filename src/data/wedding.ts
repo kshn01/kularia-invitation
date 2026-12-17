@@ -265,7 +265,6 @@ export const weddingData = {
         'जयदेव',
         'अनिल',
         'मनोज',
-        'जैयस***',
       ],
     },
   ] satisfies FamilyBranch[],

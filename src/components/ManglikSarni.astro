@@ -108,22 +108,32 @@ for (const ceremony of weddingData.ceremonies) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (timeline && !reducedMotion && 'IntersectionObserver' in window) {
+    const items = Array.from(timeline.querySelectorAll<HTMLElement>('.sarni-timeline-item'));
     timeline.classList.add('sarni-animate');
+
+    const revealItem = (item: HTMLElement) => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          item.classList.add('is-visible');
+        });
+      });
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          observer.disconnect();
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              timeline.classList.add('is-visible');
-            });
-          });
+        for (const entry of entries) {
+          const item = entry.target as HTMLElement;
+          if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
+            observer.unobserve(item);
+            revealItem(item);
+          }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+      { threshold: 0.18, rootMargin: '0px 0px -14% 0px' }
     );
 
-    observer.observe(timeline);
+    for (const item of items) {
+      observer.observe(item);
+    }
   }
 </script>

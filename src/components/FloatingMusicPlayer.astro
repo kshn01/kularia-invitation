@@ -1,0 +1,431 @@
+---
+import { Image } from "astro:assets";
+import vinayakAlbumCover from "../assets/vinayak-album-cover.jpg";
+
+interface Props {
+  src: string;
+  title?: string;
+  artist?: string;
+}
+
+const {
+  src,
+  title = "गढ़ रणत भंवर सु आवो विनायक",
+  artist = "सीमा मिश्रा",
+} = Astro.props;
+
+const ringRadius = 30;
+const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
+---
+
+<aside
+  id="floating-music-player"
+  data-state="paused"
+  data-title={title}
+  data-artist={artist}
+  data-circumference={ringCircumference}
+  aria-label="मंगल संगीत वादक"
+  class="floating-music-player fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] md:right-[max(1.5rem,env(safe-area-inset-right))] md:bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-50"
+>
+  <audio id="wedding-music-audio" src={src} loop preload="none" playsinline></audio>
+
+  <button
+    type="button"
+    id="music-player-toggle"
+    aria-pressed="false"
+    aria-busy="false"
+    aria-label={`${title} चलाएँ`}
+    title={`${title} — ${artist}`}
+    class="music-player-btn group relative flex items-center justify-center w-14 h-14 md:w-auto md:h-auto md:gap-3 md:pl-1.5 md:pr-4 md:py-1.5 rounded-full md:bg-khadi-soft/95 md:backdrop-blur-md md:border md:border-brass/65 shadow-[0_10px_28px_rgba(92,48,22,0.22)] md:shadow-[0_10px_28px_rgba(92,48,22,0.16)] md:hover:bg-haldi-wash/95 md:hover:border-sindoor/55 active:scale-95 md:active:scale-[0.98] transition-[transform,background-color,border-color,box-shadow] duration-200 motion-reduce:transform-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sindoor"
+  >
+    <!-- Rotating CD disc + progress ring + center Play/Pause hub -->
+    <span class="relative flex items-center justify-center w-14 h-14 md:w-12 md:h-12 shrink-0 rounded-full transition-transform duration-200 group-hover:scale-[1.04] md:group-hover:scale-[1.05] motion-reduce:transform-none">
+      <!-- Outer circular playback progress ring around the CD -->
+      <svg
+        viewBox="0 0 64 64"
+        class="pointer-events-none absolute -inset-1 w-[calc(100%+0.5rem)] h-[calc(100%+0.5rem)] -rotate-90"
+        aria-hidden="true"
+      >
+        <circle
+          cx="32"
+          cy="32"
+          r={ringRadius}
+          fill="none"
+          stroke="rgba(184, 134, 45, 0.35)"
+          stroke-width="2.25"
+        />
+        <circle
+          id="music-progress-ring"
+          cx="32"
+          cy="32"
+          r={ringRadius}
+          fill="none"
+          stroke="#962828"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-dasharray={ringCircumference}
+          stroke-dashoffset={ringCircumference}
+        />
+      </svg>
+
+      <!-- Rotating CD disc with album banner artwork -->
+      <span
+        class="cd-disc relative block w-full h-full rounded-full overflow-hidden bg-ink ring-2 ring-brass/80"
+        aria-hidden="true"
+      >
+        <Image
+          id="music-cd-artwork"
+          src={vinayakAlbumCover}
+          alt="गढ़ रणत भंवर सु आवो विनायक एल्बम कवर"
+          format="webp"
+          widths={[112, 144]}
+          sizes="56px"
+          quality={75}
+          loading="eager"
+          decoding="async"
+          class="w-full h-full object-cover object-center select-none pointer-events-none"
+        />
+
+        <!-- Optical CD sheen & concentric grooves -->
+        <span class="cd-sheen pointer-events-none absolute inset-0 rounded-full"></span>
+      </span>
+
+      <!-- Stationary Play / Pause button right in the center of the CD -->
+      <span
+        id="music-center-hub"
+        class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center w-7 h-7 md:w-6 md:h-6 rounded-full bg-khadi-soft/95 text-sindoor ring-2 ring-brass/85 shadow-[0_2px_10px_rgba(43,24,16,0.34)] transition-colors duration-200"
+        aria-hidden="true"
+      >
+        <!-- Play icon -->
+        <svg
+          id="music-icon-play"
+          viewBox="0 0 24 24"
+          class="w-3.5 h-3.5 md:w-3 md:h-3 translate-x-[1px]"
+          fill="currentColor"
+        >
+          <path d="M8 5.5v13l10.5-6.5L8 5.5Z" />
+        </svg>
+
+        <!-- Pause icon -->
+        <svg
+          id="music-icon-pause"
+          viewBox="0 0 24 24"
+          class="hidden w-3.5 h-3.5 md:w-3 md:h-3"
+          fill="currentColor"
+        >
+          <rect x="6.5" y="5.5" width="3.75" height="13" rx="1" />
+          <rect x="13.75" y="5.5" width="3.75" height="13" rx="1" />
+        </svg>
+      </span>
+    </span>
+
+    <!-- Music details shown alongside the CD on desktop (md+) -->
+    <span class="hidden md:flex flex-col items-start text-left min-w-0 max-w-[12.5rem] leading-tight">
+      <span class="w-full text-xs font-bold text-ink truncate">{title}</span>
+      <span
+        id="music-player-status"
+        class="w-full text-[0.6875rem] font-medium text-ink-muted truncate mt-0.5"
+      >
+        {artist} · चलाने हेतु दबाएँ
+      </span>
+    </span>
+  </button>
+
+  <span id="music-sr-status" class="sr-only" aria-live="polite" aria-atomic="true"></span>
+</aside>
+
+<style>
+  .cd-disc {
+    animation: cd-disc-spin 7s linear infinite;
+    animation-play-state: paused;
+  }
+
+  .cd-sheen {
+    background:
+      radial-gradient(circle at center, rgba(43, 24, 16, 0.25) 0%, transparent 40%),
+      radial-gradient(circle at center, transparent 58%, rgba(184, 134, 45, 0.24) 60%, transparent 62%),
+      conic-gradient(
+        from 20deg,
+        rgba(255, 255, 255, 0.28) 0deg,
+        transparent 45deg,
+        transparent 165deg,
+        rgba(255, 255, 255, 0.22) 195deg,
+        transparent 240deg,
+        transparent 360deg
+      );
+  }
+
+  #floating-music-player[data-state="playing"] .cd-disc {
+    animation-play-state: running;
+    will-change: transform;
+  }
+
+  #floating-music-player[data-state="playing"] #music-center-hub {
+    background-color: #962828;
+    color: #FFFDF6;
+    box-shadow: 0 2px 12px rgba(150, 40, 40, 0.45);
+  }
+
+  @media (min-width: 768px) {
+    #floating-music-player[data-state="playing"] .music-player-btn {
+      border-color: rgba(150, 40, 40, 0.55);
+      background-color: rgba(249, 232, 190, 0.96);
+      box-shadow: 0 10px 28px rgba(150, 40, 40, 0.2);
+    }
+  }
+
+  #floating-music-player[data-state="loading"] #music-progress-ring {
+    animation: cd-loading-pulse 1s ease-in-out infinite;
+  }
+
+  @keyframes cd-disc-spin {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes cd-loading-pulse {
+    0%,
+    100% {
+      opacity: 0.4;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cd-disc,
+    #floating-music-player[data-state="loading"] #music-progress-ring {
+      animation: none !important;
+      will-change: auto;
+    }
+  }
+
+  @media print {
+    .floating-music-player {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  function initFloatingMusicPlayer() {
+    const player = document.getElementById("floating-music-player");
+    const audio = document.getElementById(
+      "wedding-music-audio",
+    ) as HTMLAudioElement | null;
+    const toggleBtn = document.getElementById("music-player-toggle");
+    const playIcon = document.getElementById("music-icon-play");
+    const pauseIcon = document.getElementById("music-icon-pause");
+    const progressRing = document.getElementById(
+      "music-progress-ring",
+    ) as SVGCircleElement | null;
+    const statusText = document.getElementById("music-player-status");
+    const srStatus = document.getElementById("music-sr-status");
+    const artworkImg = document.getElementById(
+      "music-cd-artwork",
+    ) as HTMLImageElement | null;
+
+    if (!player || !audio || !toggleBtn || !playIcon || !pauseIcon) return;
+
+    const trackTitle = player.dataset.title || "मंगल संगीत";
+    const trackArtist = player.dataset.artist || "सीमा मिश्रा";
+    const circumference = Number(player.dataset.circumference) || 188.5;
+    let fadeFrame: number | undefined;
+    let hasUserInteracted = false;
+
+    type PlayerState = "paused" | "loading" | "playing" | "error";
+
+    const isMobileDevice = () =>
+      window.matchMedia("(hover: none) and (pointer: coarse)").matches ||
+      /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    const syncMediaSessionMetadata = () => {
+      if (!("mediaSession" in navigator)) return;
+      const artworkSrc = artworkImg?.currentSrc || artworkImg?.src;
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: trackTitle,
+        artist: trackArtist,
+        album: "कमलेश संग केसर — शुभ विवाह निमंत्रण",
+        artwork: artworkSrc ? [{ src: artworkSrc, type: "image/webp" }] : [],
+      });
+    };
+
+    const syncMediaSessionPosition = () => {
+      if (
+        !("mediaSession" in navigator) ||
+        typeof navigator.mediaSession.setPositionState !== "function"
+      ) {
+        return;
+      }
+      if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+      try {
+        navigator.mediaSession.setPositionState({
+          duration: audio.duration,
+          playbackRate: audio.playbackRate || 1,
+          position: Math.min(audio.duration, Math.max(0, audio.currentTime)),
+        });
+      } catch {
+        // Ignore browsers that reject position updates before playback stabilizes
+      }
+    };
+
+    const updateProgress = () => {
+      syncMediaSessionPosition();
+      if (!progressRing) return;
+      if (!Number.isFinite(audio.duration) || audio.duration <= 0) {
+        progressRing.style.strokeDashoffset = String(circumference);
+        return;
+      }
+      const ratio = Math.min(1, Math.max(0, audio.currentTime / audio.duration));
+      progressRing.style.strokeDashoffset = String(circumference * (1 - ratio));
+    };
+
+    const setState = (state: PlayerState, announce = hasUserInteracted) => {
+      player.dataset.state = state;
+      const isPlaying = state === "playing";
+      const isLoading = state === "loading";
+
+      playIcon.classList.toggle("hidden", isPlaying);
+      pauseIcon.classList.toggle("hidden", !isPlaying);
+
+      toggleBtn.setAttribute("aria-pressed", String(isPlaying));
+      toggleBtn.setAttribute("aria-busy", String(isLoading));
+      toggleBtn.setAttribute(
+        "aria-label",
+        isPlaying ? `${trackTitle} रोकें` : `${trackTitle} चलाएँ`,
+      );
+
+      if ("mediaSession" in navigator) {
+        navigator.mediaSession.playbackState = isPlaying
+          ? "playing"
+          : state === "paused"
+            ? "paused"
+            : "none";
+      }
+
+      const desktopStatusMap: Record<PlayerState, string> = {
+        paused: `${trackArtist} · चलाने हेतु दबाएँ`,
+        loading: "लोड हो रहा है…",
+        playing: `${trackArtist} · बज रहा है`,
+        error: "लोड नहीं हो सका · पुनः दबाएँ",
+      };
+
+      const srLabelMap: Record<PlayerState, string> = {
+        paused: `${trackTitle} रुका हुआ है`,
+        loading: `${trackTitle} लोड हो रहा है`,
+        playing: `${trackTitle} बज रहा है`,
+        error: `${trackTitle} लोड नहीं हो सका`,
+      };
+
+      if (statusText) statusText.textContent = desktopStatusMap[state];
+      if (srStatus && announce) srStatus.textContent = srLabelMap[state];
+    };
+
+    const fadeInVolume = (target = 0.55, durationMs = 550) => {
+      if (fadeFrame !== undefined) cancelAnimationFrame(fadeFrame);
+      audio.volume = 0.05;
+      const start = performance.now();
+
+      const step = (now: number) => {
+        if (audio.paused) return;
+        const progress = Math.min(1, (now - start) / durationMs);
+        audio.volume = 0.05 + (target - 0.05) * progress;
+        if (progress < 1) {
+          fadeFrame = requestAnimationFrame(step);
+        }
+      };
+
+      fadeFrame = requestAnimationFrame(step);
+    };
+
+    const startPlayback = async () => {
+      if (document.hidden && isMobileDevice()) return;
+      hasUserInteracted = true;
+      try {
+        if (audio.readyState < 2) setState("loading");
+        await audio.play();
+        if (document.hidden && isMobileDevice()) {
+          audio.pause();
+          setState("paused", false);
+          return;
+        }
+        fadeInVolume();
+        setState("playing");
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") {
+          setState("paused", false);
+          return;
+        }
+        setState("error");
+      }
+    };
+
+    const pausePlayback = (announce = true) => {
+      if (announce) hasUserInteracted = true;
+      if (fadeFrame !== undefined) cancelAnimationFrame(fadeFrame);
+      audio.pause();
+      setState("paused", announce);
+    };
+
+    toggleBtn.addEventListener("click", () => {
+      if (audio.paused && player.dataset.state !== "loading") {
+        void startPlayback();
+      } else {
+        pausePlayback();
+      }
+    });
+
+    audio.addEventListener("timeupdate", updateProgress);
+    audio.addEventListener("loadedmetadata", updateProgress);
+    audio.addEventListener("playing", () => setState("playing"));
+    audio.addEventListener("pause", () => {
+      if (player.dataset.state !== "error") setState("paused");
+    });
+    audio.addEventListener("waiting", () => {
+      if (!audio.paused) setState("loading");
+    });
+    audio.addEventListener("error", () => setState("error"));
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && isMobileDevice()) {
+        if (!audio.paused || player.dataset.state === "loading") {
+          pausePlayback(false);
+        }
+      }
+    });
+
+    window.addEventListener("pagehide", () => {
+      if (!audio.paused || player.dataset.state === "loading") {
+        pausePlayback(false);
+      }
+    });
+
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) {
+        setState(audio.paused ? "paused" : "playing", false);
+        updateProgress();
+      }
+    });
+
+    if ("mediaSession" in navigator) {
+      syncMediaSessionMetadata();
+      artworkImg?.addEventListener("load", syncMediaSessionMetadata, { once: true });
+      navigator.mediaSession.setActionHandler("play", () => {
+        void startPlayback();
+      });
+      navigator.mediaSession.setActionHandler("pause", () => pausePlayback());
+    }
+
+    setState("paused", false);
+    updateProgress();
+  }
+
+  initFloatingMusicPlayer();
+</script>

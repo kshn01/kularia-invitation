@@ -353,41 +353,41 @@
   }
 }
 
-/* Progressive scroll-triggered timeline reveal (no hidden fallback if JS is slow/off) */
+/* Progressive scroll-triggered timeline reveal (per-item trigger as each day enters view) */
 .sarni-timeline.sarni-animate .sarni-timeline-rail::before {
   transform: scaleY(0);
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--sarni-index, 0) * 90ms + 110ms);
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
   will-change: transform;
 }
 
 .sarni-timeline.sarni-animate .sarni-timeline-dot {
-  opacity: 0.25;
+  opacity: 0.2;
   transform: scale(0.7);
   transition:
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--sarni-index, 0) * 90ms),
-    opacity 260ms ease-out calc(var(--sarni-index, 0) * 90ms);
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease-out;
   will-change: transform, opacity;
 }
 
 .sarni-timeline.sarni-animate .sarni-timeline-card {
   opacity: 0.01;
-  transform: translate3d(0, 12px, 0);
+  transform: translate3d(0, 18px, 0);
   transition:
-    transform 480ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--sarni-index, 0) * 90ms + 40ms),
-    opacity 400ms ease-out calc(var(--sarni-index, 0) * 90ms + 40ms);
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1) 60ms,
+    opacity 440ms ease-out 60ms;
   will-change: transform, opacity;
 }
 
-.sarni-timeline.sarni-animate.is-visible .sarni-timeline-rail::before {
+.sarni-timeline.sarni-animate .sarni-timeline-item.is-visible .sarni-timeline-rail::before {
   transform: scaleY(1);
 }
 
-.sarni-timeline.sarni-animate.is-visible .sarni-timeline-dot {
+.sarni-timeline.sarni-animate .sarni-timeline-item.is-visible .sarni-timeline-dot {
   opacity: 1;
   transform: scale(1);
 }
 
-.sarni-timeline.sarni-animate.is-visible .sarni-timeline-card {
+.sarni-timeline.sarni-animate .sarni-timeline-item.is-visible .sarni-timeline-card {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
@@ -440,15 +440,15 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .royal-reveal {
-      animation: royal-card-enter linear both;
+      animation: royal-card-enter ease-out both;
       animation-timeline: view();
-      animation-range: entry 0% cover 20%;
+      animation-range: entry 15% cover 42%;
     }
 
     @keyframes royal-card-enter {
       from {
-        opacity: 0.72;
-        transform: translate3d(0, 18px, 0) scale(0.985);
+        opacity: 0.55;
+        transform: translate3d(0, 22px, 0) scale(0.98);
       }
 
       to {
@@ -480,7 +480,7 @@
 
 /* Fluid typographic scale tuned for Devanagari legibility across phones, tablets, desktops & zoom */
 .hero-couple-heading {
-  font-size: clamp(1.625rem, 1.2rem + 2.25vw, 3.45rem);
+  font-size: clamp(1.55rem, 1.1rem + 1.9vw, 2.9rem);
   line-height: 1.24;
 }
 
@@ -496,7 +496,8 @@
   }
 
   #hero-swipe-cue {
-    position: static !important;
+    position: static;
+    padding-top: 0.25rem;
     padding-bottom: 1rem;
   }
 
@@ -673,51 +674,19 @@
   }
 }
 
-.swipe-up-hand {
-  animation: swipe-up-motion 1.75s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  will-change: transform, opacity;
+.swipe-up-arrow {
+  animation: swipe-up-glide 1.5s ease-in-out infinite;
+  will-change: transform;
 }
 
-.swipe-up-trail {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: swipe-up-trail-fade 1.75s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  will-change: transform, opacity;
-}
-
-@keyframes swipe-up-motion {
-  0% {
-    transform: translate3d(0, 5px, 0);
-    opacity: 0.45;
-  }
-
-  55% {
-    transform: translate3d(0, -5px, 0);
-    opacity: 1;
-  }
-
-  85%,
+@keyframes swipe-up-glide {
+  0%,
   100% {
-    transform: translate3d(0, -5px, 0);
-    opacity: 0.35;
-  }
-}
-
-@keyframes swipe-up-trail-fade {
-  0% {
-    transform: scaleY(0.4);
-    opacity: 0.25;
+    transform: translate3d(0, 2.5px, 0);
   }
 
-  55% {
-    transform: scaleY(1);
-    opacity: 0.9;
-  }
-
-  85%,
-  100% {
-    transform: scaleY(0.6);
-    opacity: 0.2;
+  50% {
+    transform: translate3d(0, -3px, 0);
   }
 }
 
@@ -741,8 +710,7 @@
   .pushp-tap-btn::after,
   .pushp-tap-hand,
   .pushp-tap-ring,
-  .swipe-up-hand,
-  .swipe-up-trail,
+  .swipe-up-arrow,
   .sarni-timeline-item--main .sarni-timeline-dot::after,
   .scroll-cue-chevron {
     animation: none !important;

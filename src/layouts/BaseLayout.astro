@@ -6,6 +6,7 @@ import { withBase } from "../utils/paths";
 import Navbar from "../components/Navbar.astro";
 import RoyalCrest from "../components/RoyalCrest.astro";
 import RoyalProcession from "../components/RoyalProcession.astro";
+import FloatingMusicPlayer from "../components/FloatingMusicPlayer.astro";
 import ogKankotriCard from "../assets/og-kankotri-vertical.jpg";
 
 interface Props {
@@ -94,7 +95,7 @@ const pageUrl = Astro.site
 
     <footer
       id="invitation-footer"
-      class="retro-haldi-surface text-ink border-t border-sindoor/35 pb-8 sm:pb-10"
+      class="retro-haldi-surface text-ink border-t border-sindoor/35 pb-20 sm:pb-12"
     >
       <div
         class="retro-chhatri-border retro-chhatri-border-flip w-full"
@@ -206,6 +207,8 @@ const pageUrl = Astro.site
         </div>
       </div>
     </footer>
+
+    <FloatingMusicPlayer src={withBase("/wedding-music.m4a")} />
 
     <script>
       const shareBtn = document.getElementById("floating-share-btn");
@@ -457,7 +460,7 @@ const pageUrl = Astro.site
                 spawnPushpaVarsha(window.innerWidth < 640 ? 22 : 34);
               }
             },
-            { threshold: 0.45 },
+            { threshold: 0.5, rootMargin: "0px 0px -8% 0px" },
           );
           observer.observe(footerEl);
         }
