@@ -320,6 +320,8 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
 </style>
 
 <script>
+  import { trackEvent, type MusicTrigger } from "../lib/analytics";
+
   function initFloatingMusicPlayer() {
     const player = document.getElementById("floating-music-player");
     const audio = document.getElementById(
@@ -344,6 +346,7 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
     const circumference = Number(player.dataset.circumference) || 188.5;
     let fadeFrame: number | undefined;
     let hasUserInteracted = false;
+    const trackedMilestones = new Set<25 | 50 | 75 | 100>();
 
     type PlayerState = "paused" | "loading" | "playing" | "error";
 
@@ -390,6 +393,18 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
       }
       const ratio = Math.min(1, Math.max(0, audio.currentTime / audio.duration));
       progressRing.style.strokeDashoffset = String(circumference * (1 - ratio));
+
+      if (!audio.paused) {
+        const pct = ratio * 100;
+        const milestones: ReadonlyArray<25 | 50 | 75 | 100> = [25, 50, 75, 100];
+        for (const milestone of milestones) {
+          const threshold = milestone === 100 ? 98 : milestone;
+          if (pct >= threshold && !trackedMilestones.has(milestone)) {
+            trackedMilestones.add(milestone);
+            trackEvent("music_milestone", { milestone_pct: milestone });
+          }
+        }
+      }
     };
 
     const setState = (state: PlayerState, announce = hasUserInteracted) => {
@@ -450,7 +465,9 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
       fadeFrame = requestAnimationFrame(step);
     };
 
-    const startPlayback = async () => {
+    const startPlayback = async (
+      trigger: "button" | "media_session" = "button",
+    ) => {
       if (document.hidden && isMobileDevice()) return;
       hasUserInteracted = true;
       try {
@@ -463,27 +480,36 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
         }
         fadeInVolume();
         setState("playing");
+        trackEvent("music_play", { trigger });
       } catch (err) {
         if (err instanceof DOMException && err.name === "AbortError") {
           setState("paused", false);
           return;
         }
         setState("error");
+        trackEvent("music_error", {});
       }
     };
 
-    const pausePlayback = (announce = true) => {
+    const pausePlayback = (
+      announce = true,
+      trigger: MusicTrigger = "button",
+    ) => {
+      const wasActive = !audio.paused || player.dataset.state === "loading";
       if (announce) hasUserInteracted = true;
       if (fadeFrame !== undefined) cancelAnimationFrame(fadeFrame);
       audio.pause();
       setState("paused", announce);
+      if (wasActive) {
+        trackEvent("music_pause", { trigger });
+      }
     };
 
     toggleBtn.addEventListener("click", () => {
       if (audio.paused && player.dataset.state !== "loading") {
-        void startPlayback();
+        void startPlayback("button");
       } else {
-        pausePlayback();
+        pausePlayback(true, "button");
       }
     });
 
@@ -496,19 +522,22 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
     audio.addEventListener("waiting", () => {
       if (!audio.paused) setState("loading");
     });
-    audio.addEventListener("error", () => setState("error"));
+    audio.addEventListener("error", () => {
+      setState("error");
+      trackEvent("music_error", { code: audio.error?.code });
+    });
 
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && isMobileDevice()) {
         if (!audio.paused || player.dataset.state === "loading") {
-          pausePlayback(false);
+          pausePlayback(false, "background");
         }
       }
     });
 
     window.addEventListener("pagehide", () => {
       if (!audio.paused || player.dataset.state === "loading") {
-        pausePlayback(false);
+        pausePlayback(false, "background");
       }
     });
 
@@ -523,9 +552,11 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
       syncMediaSessionMetadata();
       artworkImg?.addEventListener("load", syncMediaSessionMetadata, { once: true });
       navigator.mediaSession.setActionHandler("play", () => {
-        void startPlayback();
+        void startPlayback("media_session");
       });
-      navigator.mediaSession.setActionHandler("pause", () => pausePlayback());
+      navigator.mediaSession.setActionHandler("pause", () =>
+        pausePlayback(true, "media_session"),
+      );
     }
 
     setState("paused", false);

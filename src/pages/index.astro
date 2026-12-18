@@ -18,7 +18,11 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
 
 <BaseLayout>
   <!-- १. मुख्य स्वागत (राजस्थानी कंकू-पत्रिका व धरोहर झरोखा संपादकीय शैली) -->
-  <section class="hero-section relative overflow-clip patrika-surface text-ink min-h-[calc(100svh-3.375rem)] pb-5 sm:pb-7 flex flex-col border-b border-brass/40">
+  <section
+    data-analytics-section="hero"
+    data-analytics-order="1"
+    class="hero-section relative overflow-clip patrika-surface text-ink min-h-[calc(100svh-3.375rem)] pb-5 sm:pb-7 flex flex-col border-b border-brass/40"
+  >
     <div class="retro-leheriya-border w-full shrink-0" aria-hidden="true"></div>
     <div
       class="pointer-events-none absolute inset-0 jaali-pattern opacity-30"
@@ -143,6 +147,8 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
   <!-- २. अभिमंत्रण पत्रिका -->
   <section
     id="patrika"
+    data-analytics-section="patrika"
+    data-analytics-order="2"
     class="patrika-surface jaali-pattern py-8 sm:py-16 safe-x scroll-mt-[calc(3.75rem+env(safe-area-inset-top))]"
   >
     <div class="max-w-4xl mx-auto royal-frame rounded-2xl px-5 pb-7 pt-10 sm:px-11 md:px-12 sm:pb-12 sm:pt-12 text-center">
@@ -234,6 +240,8 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
   <!-- ३. मांगलिक कार्यक्रम सारणी (हल्की हल्दी-चंदन व सिंदूरी पत्रिका शैली) -->
   <section
     id="karyakram"
+    data-analytics-section="karyakram"
+    data-analytics-order="3"
     class="relative retro-haldi-surface text-ink border-y border-sindoor/30 scroll-mt-[calc(3.75rem+env(safe-area-inset-top))]"
   >
     <div
@@ -249,6 +257,8 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
   <!-- ४. स्वजन एवं पारिवारिक विवरण (सभी नाम सीधे खुले हुए) -->
   <section
     id="swajan"
+    data-analytics-section="swajan"
+    data-analytics-order="4"
     class="patrika-surface jaali-pattern py-9 sm:py-16 safe-x scroll-mt-[calc(3.75rem+env(safe-area-inset-top))]"
   >
     <div class="max-w-4xl mx-auto space-y-6 sm:space-y-9">
@@ -270,6 +280,8 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
   <!-- ५. निमंत्रक, प्रतिष्ठान एवं आमंत्रण स्थल -->
   <section
     id="sthal"
+    data-analytics-section="sthal"
+    data-analytics-order="5"
     class="retro-parchment-surface py-9 sm:py-16 safe-x scroll-mt-[calc(3.75rem+env(safe-area-inset-top))]"
   >
     <div class="max-w-4xl mx-auto space-y-6 sm:space-y-8">
@@ -359,9 +371,12 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
           <!-- संपर्क व मैप बटन -->
           <div class="space-y-2.5 pt-1">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {weddingData.contacts.map((contact) => (
+              {weddingData.contacts.map((contact, idx) => (
                 <a
                   href={contact.telHref}
+                  data-analytics-event="outbound_click"
+                  data-analytics-target="phone_call"
+                  data-analytics-label={`contact_${idx + 1}`}
                   aria-label={`${weddingData.host.inviterLabel} को कॉल करें: ${contact.phoneDisplay}`}
                   class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-khadi-soft hover:bg-haldi-wash text-sindoor border border-sindoor/45 text-[0.9375rem] sm:text-base font-semibold min-h-[44px] shadow-2xs transition-colors"
                 >
@@ -388,6 +403,9 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
               href={weddingData.host.venueMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-analytics-event="outbound_click"
+              data-analytics-target="venue_map"
+              data-analytics-label="nimba_ki_dhani"
               aria-label="निम्बा की ढाणी, बालोतरा का गूगल मैप देखें"
               class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-linear-to-r from-terracotta to-sindoor text-khadi-soft hover:brightness-105 text-[0.9375rem] sm:text-base font-bold min-h-[44px] shadow-sm transition-all"
             >
@@ -443,6 +461,9 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
             href={weddingData.host.firmUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-analytics-event="outbound_click"
+            data-analytics-target="firm_website"
+            data-analytics-label="jay_bhavani_furniture"
             aria-label={`${weddingData.host.firmName} की वेबसाइट देखें`}
             class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-khadi-soft hover:bg-haldi-wash text-sindoor border border-sindoor/40 text-[0.9375rem] sm:text-base font-semibold min-h-[44px] transition-colors"
           >
@@ -479,6 +500,9 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
             href={weddingData.host.baratVenueMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-analytics-event="outbound_click"
+            data-analytics-target="barat_map"
+            data-analytics-label="balesar"
             aria-label="बालेसर, जोधपुर विवाह स्थल का गूगल मैप देखें"
             class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-khadi-soft hover:bg-haldi-wash text-sindoor border border-sindoor/45 text-sm font-semibold min-h-[44px] transition-colors"
           >
@@ -504,6 +528,8 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
 </BaseLayout>
 
 <script>
+  import { trackEvent } from "../lib/analytics";
+
   function initGuestPersonalization() {
     const guestEl = document.getElementById("hero-guest-badge");
     if (!guestEl) return;
@@ -528,6 +554,7 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
     const colors = ["#962828", "#D97706", "#B8862D", "#1B5E42"];
 
     crestBtn.addEventListener("click", () => {
+      trackEvent("hero_crest_tap", { reduced_motion: reducedMotion.matches });
       if (reducedMotion.matches) return;
 
       const rect = crestBtn.getBoundingClientRect();
@@ -595,7 +622,8 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
     if (!swipeBtn || !targetSection) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const scrollToPatrika = () => {
+    const scrollToPatrika = (trigger: "click" | "swipe") => {
+      trackEvent("hero_scroll_cue", { trigger });
       targetSection.scrollIntoView({
         behavior: reducedMotion.matches ? "auto" : "smooth",
         block: "start",
@@ -604,7 +632,7 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
 
     swipeBtn.addEventListener("click", (event) => {
       event.preventDefault();
-      scrollToPatrika();
+      scrollToPatrika("click");
     });
 
     let touchStartY = 0;
@@ -625,7 +653,7 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
           const deltaY = touchStartY - event.changedTouches[0].clientY;
           if (deltaY > 20) {
             if (event.cancelable) event.preventDefault();
-            scrollToPatrika();
+            scrollToPatrika("swipe");
           }
         }
       },

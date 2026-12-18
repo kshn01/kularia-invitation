@@ -31,6 +31,14 @@ const ogImageUrl = Astro.site
 const pageUrl = Astro.site
   ? new URL(Astro.url.pathname, Astro.site).toString()
   : undefined;
+
+const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim() || "";
+const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID?.trim() || "";
+const umamiScriptUrl =
+  import.meta.env.PUBLIC_UMAMI_SCRIPT_URL?.trim() ||
+  "https://cloud.umami.is/script.js";
+const cfAnalyticsToken =
+  import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN?.trim() || "";
 ---
 
 <!doctype html>
@@ -75,6 +83,54 @@ const pageUrl = Astro.site
       cssVariable="--font-astro-sans"
       preload={[{ subset: "devanagari", weight: 400 }]}
     />
+
+    {gaMeasurementId && (
+      <script is:inline define:vars={{ gaMeasurementId }}>
+        (function () {
+          if (navigator.globalPrivacyControl === true || navigator.doNotTrack === "1") return;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () {
+            window.dataLayer.push(arguments);
+          };
+          window.gtag("js", new Date());
+          window.gtag("config", gaMeasurementId, {
+            send_page_view: false,
+            anonymize_ip: true,
+          });
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gaMeasurementId);
+          document.head.appendChild(s);
+        })();
+      </script>
+    )}
+
+    {umamiWebsiteId && (
+      <script is:inline define:vars={{ umamiWebsiteId, umamiScriptUrl }}>
+        (function () {
+          if (navigator.globalPrivacyControl === true || navigator.doNotTrack === "1") return;
+          var s = document.createElement("script");
+          s.defer = true;
+          s.src = umamiScriptUrl;
+          s.setAttribute("data-website-id", umamiWebsiteId);
+          s.setAttribute("data-auto-track", "false");
+          document.head.appendChild(s);
+        })();
+      </script>
+    )}
+
+    {cfAnalyticsToken && (
+      <script is:inline define:vars={{ cfAnalyticsToken }}>
+        (function () {
+          if (navigator.globalPrivacyControl === true || navigator.doNotTrack === "1") return;
+          var s = document.createElement("script");
+          s.defer = true;
+          s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+          s.setAttribute("data-cf-beacon", JSON.stringify({ token: cfAnalyticsToken }));
+          document.head.appendChild(s);
+        })();
+      </script>
+    )}
   </head>
   <body
     id="top"
@@ -95,6 +151,8 @@ const pageUrl = Astro.site
 
     <footer
       id="invitation-footer"
+      data-analytics-section="footer"
+      data-analytics-order="6"
       class="retro-haldi-surface text-ink border-t border-sindoor/35 pb-20 sm:pb-12"
     >
       <div
@@ -211,6 +269,10 @@ const pageUrl = Astro.site
     <FloatingMusicPlayer src={withBase("/wedding-music.m4a")} />
 
     <script>
+      import { initAnalytics, trackEvent } from "../lib/analytics";
+
+      initAnalytics();
+
       const shareBtn = document.getElementById("floating-share-btn");
       const shareToast = document.getElementById("share-copy-toast");
       let shareToastTimer: number | undefined;
@@ -230,6 +292,7 @@ const pageUrl = Astro.site
           if (typeof navigator.share === "function") {
             try {
               await navigator.share({ url: shareUrl });
+              trackEvent("invite_share", { method: "web_share" });
               return;
             } catch (err) {
               if (err instanceof DOMException && err.name === "AbortError") {
@@ -241,6 +304,7 @@ const pageUrl = Astro.site
           if (navigator.clipboard?.writeText) {
             try {
               await navigator.clipboard.writeText(shareUrl);
+              trackEvent("invite_share", { method: "clipboard" });
               showShareToast();
               return;
             } catch {
@@ -248,6 +312,7 @@ const pageUrl = Astro.site
             }
           }
 
+          trackEvent("invite_share", { method: "whatsapp_fallback" });
           window.open(
             `https://wa.me/?text=${encodeURIComponent(shareUrl)}`,
             "_blank",
@@ -343,18 +408,19 @@ const pageUrl = Astro.site
         const spawnPushpaVarsha = (customCount?: number) => {
           if (reducedMotionQuery.matches) return;
 
-          // Cap concurrent active layers to keep GPU memory bounded on rapid taps
-          const activeLayers = document.querySelectorAll(".pushp-varsha-layer");
-          if (activeLayers.length >= 2) {
-            activeLayers[0].remove();
-          }
+          const isCompact = window.innerWidth < 640;
+          const maxActiveNodes = isCompact ? 160 : 240;
+          const currentActiveNodes = document.querySelectorAll(".pushp-node").length;
+          const remainingBudget = maxActiveNodes - currentActiveNodes;
+          if (remainingBudget <= 0) return;
+
+          const requestedCount = customCount ?? (isCompact ? 42 : 64);
+          const count = Math.min(requestedCount, remainingBudget);
 
           const layer = document.createElement("div");
           layer.className = "pushp-varsha-layer";
           layer.setAttribute("aria-hidden", "true");
 
-          const isCompact = window.innerWidth < 640;
-          const count = customCount ?? (isCompact ? 42 : 64);
           const fragment = document.createDocumentFragment();
           const animations: Animation[] = [];
           const vw = window.innerWidth;
@@ -436,6 +502,7 @@ const pageUrl = Astro.site
 
         let feedbackTimer: number | undefined;
         blessBtn.addEventListener("click", () => {
+          trackEvent("blessing_tap", { source: "footer_button" });
           spawnPushpaVarsha();
           const feedback = document.getElementById("pushp-varsha-feedback");
           if (feedback) {
