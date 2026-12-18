@@ -1,0 +1,255 @@
+{
+  "$schema": "https://analyticsadmin.googleapis.com/$discovery/rest?version=v1beta",
+  "property": {
+    "measurementId": "G-8EJX9L8S6K",
+    "description": "Declarative GA4 property configuration for Kamlesh & Kesar Wedding Invitation"
+  },
+  "dataRetention": {
+    "eventDataRetention": "FOURTEEN_MONTHS",
+    "userDataRetention": "FOURTEEN_MONTHS",
+    "resetUserDataOnNewActivity": true
+  },
+  "customDimensions": [
+    {
+      "parameterName": "entry_source_hint",
+      "displayName": "Entry Source Hint",
+      "description": "In-app browser or referrer hint (whatsapp, instagram, facebook, telegram, browser)",
+      "scope": "USER"
+    },
+    {
+      "parameterName": "viewport_tier",
+      "displayName": "Viewport Tier",
+      "description": "Responsive breakpoint bucket at entry (mobile, tablet, desktop)",
+      "scope": "USER"
+    },
+    {
+      "parameterName": "connection_type",
+      "displayName": "Connection Type",
+      "description": "Effective network type reported by Navigator.connection (4g, 3g, 2g, unknown)",
+      "scope": "USER"
+    },
+    {
+      "parameterName": "reduced_motion_pref",
+      "displayName": "Reduced Motion Preference",
+      "description": "Whether visitor prefers-reduced-motion is enabled (true or false)",
+      "scope": "USER"
+    },
+    {
+      "parameterName": "is_personalized",
+      "displayName": "Is Personalized Invite",
+      "description": "Whether URL included a non-empty personalization query parameter (true or false)",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "personalization_param",
+      "displayName": "Personalization Parameter",
+      "description": "Which query parameter personalized the greeting (to, guest, name, none)",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "section_id",
+      "displayName": "Section ID",
+      "description": "Logical invitation section viewed or copied from",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "day_key",
+      "displayName": "Ceremony Day Key",
+      "description": "Ceremony timeline day identifier viewed by guest (day-1 through day-4)",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "branch_id",
+      "displayName": "Family Branch ID",
+      "description": "Family directory card viewed by guest (nanihal, bhuada, jawai, vinit, darshanabhilashi, bal_manuhar)",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "target_section",
+      "displayName": "Navigation Target Section",
+      "description": "Target anchor ID clicked in navbar or skip link",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "source",
+      "displayName": "Interaction Source",
+      "description": "UI element source of click/tap (navbar, skip_link, footer_button)",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "trigger",
+      "displayName": "Interaction Trigger",
+      "description": "Input mechanism triggering playback or scroll cue (click, swipe, button, media_session, background)",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "method",
+      "displayName": "Share Method",
+      "description": "Mechanism used for invite share or cancellation (web_share, clipboard, whatsapp_fallback)",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "target",
+      "displayName": "Outbound Target",
+      "description": "Category of outbound action (venue_map, barat_map, firm_website, phone_call)",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "label",
+      "displayName": "Action Label",
+      "description": "Anonymized target label for outbound links (e.g. contact_1, nimba_ki_dhani, balesar)",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "countdown_state",
+      "displayName": "Countdown State",
+      "description": "State of the wedding countdown widget on load (active or expired)",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "metric_name",
+      "displayName": "Web Vital Name",
+      "description": "Core Web Vital identifier (LCP, CLS, FCP, TTFB, INP)",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "metric_rating",
+      "displayName": "Web Vital Rating",
+      "description": "Web Vital threshold rating (good, needs_improvement, poor)",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "error_source",
+      "displayName": "JS Error Source",
+      "description": "Runtime error origin (window_error or unhandled_rejection)",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "error_message",
+      "displayName": "JS Error Message",
+      "description": "Sanitized truncated runtime error message",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "error_code",
+      "displayName": "Media Error Code",
+      "description": "HTMLMediaElement error code when audio playback fails",
+      "scope": "EVENT"
+    }
+  ],
+  "customMetrics": [
+    {
+      "parameterName": "section_order",
+      "displayName": "Section Order",
+      "description": "1-based sequential index of the viewed section",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "time_to_section_sec",
+      "displayName": "Time To Section",
+      "description": "Seconds elapsed from page load until section entered viewport",
+      "measurementUnit": "SECONDS",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "scroll_pct",
+      "displayName": "Scroll Depth Percent",
+      "description": "Scroll milestone percentage reached (25, 50, 75, 90, 100)",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "max_scroll_pct",
+      "displayName": "Max Scroll Percent",
+      "description": "Maximum scroll depth percentage reached during session or before print",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "engaged_seconds",
+      "displayName": "Engaged Milestone Seconds",
+      "description": "Visible engagement milestone reached (10, 30, 60, 120)",
+      "measurementUnit": "SECONDS",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "active_seconds",
+      "displayName": "Active Session Seconds",
+      "description": "Total visible active time in seconds reported at pagehide",
+      "measurementUnit": "SECONDS",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "sections_viewed_count",
+      "displayName": "Sections Viewed Count",
+      "description": "Distinct primary sections viewed during the session",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "tap_count",
+      "displayName": "Interaction Tap Count",
+      "description": "Cumulative tap count within the session for crest or blessing buttons",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "play_count",
+      "displayName": "Music Play Count",
+      "description": "Cumulative music playback starts within the session",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "played_seconds",
+      "displayName": "Music Played Seconds",
+      "description": "Audio currentTime position in seconds when paused",
+      "measurementUnit": "SECONDS",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "milestone_pct",
+      "displayName": "Music Completion Percent",
+      "description": "Audio playback progress milestone (25, 50, 75, 100)",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "selection_length",
+      "displayName": "Copied Text Length",
+      "description": "Character count of text copied by user (without capturing text)",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "metric_value",
+      "displayName": "Web Vital Value",
+      "description": "Numeric Core Web Vital measurement (ms for timing metrics, unitless score for CLS)",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    }
+  ],
+  "keyEvents": [
+    {
+      "eventName": "invite_share",
+      "countingMethod": "ONCE_PER_EVENT"
+    },
+    {
+      "eventName": "outbound_click",
+      "countingMethod": "ONCE_PER_EVENT"
+    },
+    {
+      "eventName": "blessing_tap",
+      "countingMethod": "ONCE_PER_SESSION"
+    },
+    {
+      "eventName": "music_play",
+      "countingMethod": "ONCE_PER_SESSION"
+    },
+    {
+      "eventName": "print_intent",
+      "countingMethod": "ONCE_PER_SESSION"
+    }
+  ]
+}

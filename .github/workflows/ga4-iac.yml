@@ -1,0 +1,54 @@
+name: GA4 Infrastructure as Code
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'analytics/**'
+      - '.github/workflows/ga4-iac.yml'
+  pull_request:
+    paths:
+      - 'analytics/**'
+      - '.github/workflows/ga4-iac.yml'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Apply changes to GA4 (leave unchecked for dry-run plan)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  reconcile-ga4:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate GA4 IaC schema & limits
+        run: node analytics/apply-ga4-config.mjs --validate
+
+      - name: Plan or apply GA4 property settings
+        env:
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_APPLY: ${{ inputs.apply }}
+        run: |
+          if [ -z "$GA4_PROPERTY_ID" ] || [ -z "$GA4_SERVICE_ACCOUNT_JSON" ]; then
+            echo "Skipping remote GA4 reconciliation: configure GA4_PROPERTY_ID (variable) and GA4_SERVICE_ACCOUNT_JSON (secret) to enable."
+            exit 0
+          fi
+
+          if [ "$EVENT_NAME" = "pull_request" ] || { [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$INPUT_APPLY" != "true" ]; }; then
+            node analytics/apply-ga4-config.mjs --dry-run
+          else
+            node analytics/apply-ga4-config.mjs
+          fi

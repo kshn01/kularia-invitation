@@ -552,9 +552,14 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const colors = ["#962828", "#D97706", "#B8862D", "#1B5E42"];
+    let crestTapCount = 0;
 
     crestBtn.addEventListener("click", () => {
-      trackEvent("hero_crest_tap", { reduced_motion: reducedMotion.matches });
+      crestTapCount += 1;
+      trackEvent("hero_crest_tap", {
+        reduced_motion_pref: reducedMotion.matches ? "true" : "false",
+        tap_count: crestTapCount,
+      });
       if (reducedMotion.matches) return;
 
       const rect = crestBtn.getBoundingClientRect();

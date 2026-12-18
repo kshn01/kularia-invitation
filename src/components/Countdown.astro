@@ -41,9 +41,12 @@ const initSeconds = isFutureAtBuild ? pad(Math.floor((initialDiff / 1000) % 60))
 </div>
 
 <script>
+  import { trackEvent } from '../lib/analytics';
+
   function initCountdowns() {
     const containers = document.querySelectorAll<HTMLElement>('[data-countdown]');
     if (!containers.length) return;
+    let stateReported = false;
 
     const update = () => {
       const now = Date.now();
@@ -51,8 +54,16 @@ const initSeconds = isFutureAtBuild ? pad(Math.floor((initialDiff / 1000) % 60))
         const targetStr = el.dataset.countdown;
         if (!targetStr) return;
         const diff = new Date(targetStr).getTime() - now;
+        const isActive = Number.isFinite(diff) && diff > 0;
 
-        if (!Number.isFinite(diff) || diff <= 0) {
+        if (!stateReported) {
+          stateReported = true;
+          trackEvent('countdown_state', {
+            countdown_state: isActive ? 'active' : 'expired',
+          });
+        }
+
+        if (!isActive) {
           el.hidden = true;
           return;
         }

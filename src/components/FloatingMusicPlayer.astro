@@ -346,6 +346,7 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
     const circumference = Number(player.dataset.circumference) || 188.5;
     let fadeFrame: number | undefined;
     let hasUserInteracted = false;
+    let playCount = 0;
     const trackedMilestones = new Set<25 | 50 | 75 | 100>();
 
     type PlayerState = "paused" | "loading" | "playing" | "error";
@@ -480,14 +481,15 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
         }
         fadeInVolume();
         setState("playing");
-        trackEvent("music_play", { trigger });
+        playCount += 1;
+        trackEvent("music_play", { trigger, play_count: playCount });
       } catch (err) {
         if (err instanceof DOMException && err.name === "AbortError") {
           setState("paused", false);
           return;
         }
         setState("error");
-        trackEvent("music_error", {});
+        trackEvent("music_error", { error_code: audio.error?.code });
       }
     };
 
@@ -496,12 +498,15 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
       trigger: MusicTrigger = "button",
     ) => {
       const wasActive = !audio.paused || player.dataset.state === "loading";
+      const playedSeconds = Number.isFinite(audio.currentTime)
+        ? Math.round(audio.currentTime)
+        : 0;
       if (announce) hasUserInteracted = true;
       if (fadeFrame !== undefined) cancelAnimationFrame(fadeFrame);
       audio.pause();
       setState("paused", announce);
       if (wasActive) {
-        trackEvent("music_pause", { trigger });
+        trackEvent("music_pause", { trigger, played_seconds: playedSeconds });
       }
     };
 
@@ -524,7 +529,7 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
     });
     audio.addEventListener("error", () => {
       setState("error");
-      trackEvent("music_error", { code: audio.error?.code });
+      trackEvent("music_error", { error_code: audio.error?.code });
     });
 
     document.addEventListener("visibilitychange", () => {

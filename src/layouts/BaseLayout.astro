@@ -138,6 +138,9 @@ const cfAnalyticsToken =
   >
     <a
       href="#main-content"
+      data-analytics-event="nav_click"
+      data-analytics-target="main-content"
+      data-analytics-source="skip_link"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-sindoor focus:text-khadi-soft focus:font-semibold"
     >
       सीधे निमंत्रण पर जाएँ
@@ -296,6 +299,7 @@ const cfAnalyticsToken =
               return;
             } catch (err) {
               if (err instanceof DOMException && err.name === "AbortError") {
+                trackEvent("invite_share_cancel", { method: "web_share" });
                 return;
               }
             }
@@ -501,8 +505,13 @@ const cfAnalyticsToken =
         };
 
         let feedbackTimer: number | undefined;
+        let blessingTapCount = 0;
         blessBtn.addEventListener("click", () => {
-          trackEvent("blessing_tap", { source: "footer_button" });
+          blessingTapCount += 1;
+          trackEvent("blessing_tap", {
+            source: "footer_button",
+            tap_count: blessingTapCount,
+          });
           spawnPushpaVarsha();
           const feedback = document.getElementById("pushp-varsha-feedback");
           if (feedback) {
@@ -524,6 +533,7 @@ const cfAnalyticsToken =
               if (entries.some((entry) => entry.isIntersecting)) {
                 triggeredOnce = true;
                 observer.disconnect();
+                trackEvent("footer_auto_petals", { section_id: "footer" });
                 spawnPushpaVarsha(window.innerWidth < 640 ? 22 : 34);
               }
             },

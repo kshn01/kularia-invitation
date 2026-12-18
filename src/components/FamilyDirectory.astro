@@ -25,6 +25,7 @@ const orderedBranches: FamilyBranch[] = branchOrder
       return (
         <section
           id={`branch-${branch.id}`}
+          data-analytics-branch={branch.id}
           class:list={[
             "designer-card-light royal-reveal rounded-2xl flex flex-col scroll-mt-[calc(4rem+env(safe-area-inset-top))]",
             usesPreviousLayout ? "p-5 sm:p-7 gap-4" : "p-4 sm:p-6 gap-3",
@@ -104,6 +105,7 @@ const orderedBranches: FamilyBranch[] = branchOrder
   <!-- बाल मनुहार (संक्षिप्त एवं स्नेहिल स्वरूप) -->
   <div
     id="bal-manuhar"
+    data-analytics-branch="bal_manuhar"
     class="max-w-2xl mx-auto rounded-xl bg-haldi-wash/65 border border-dashed border-brass/75 royal-reveal px-3.5 py-2.5 sm:px-5 sm:py-3 text-center space-y-1.5 shadow-2xs scroll-mt-[calc(4rem+env(safe-area-inset-top))]"
   >
     <div class="space-y-0.5">

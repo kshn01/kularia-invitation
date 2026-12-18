@@ -40,6 +40,7 @@ for (const ceremony of weddingData.ceremonies) {
     {dayGroups.map((group, idx) => (
       <li
         style={`--sarni-index: ${idx};`}
+        data-analytics-day={group.dayKey}
         class:list={[
           'sarni-timeline-item',
           group.isMainDay && 'sarni-timeline-item--main',
