@@ -212,7 +212,7 @@ export function isAnalyticsSuppressed(): boolean {
     return true;
   }
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
-  return nav.globalPrivacyControl === true || navigator.doNotTrack === '1';
+  return nav.globalPrivacyControl === true;
 }
 
 function isDebugEnabled(): boolean {
@@ -220,7 +220,8 @@ function isDebugEnabled(): boolean {
   try {
     return (
       typeof window !== 'undefined' &&
-      window.localStorage.getItem('analytics_debug') === '1'
+      (window.location.search.includes('debug_analytics=1') ||
+        window.localStorage.getItem('analytics_debug') === '1')
     );
   } catch {
     return false;
@@ -356,16 +357,22 @@ export function trackEvent<E extends AnalyticsEventName>(
   eventName: E,
   params: AnalyticsEventMap[E],
 ): void {
-  if (isAnalyticsSuppressed()) return;
-
+  const debug = isDebugEnabled();
+  const suppressed = isAnalyticsSuppressed();
   const payload = compactPayload(params as Record<string, unknown>);
 
-  if (isDebugEnabled()) {
-    console.debug('[analytics]', eventName, payload);
+  if (debug) {
+    console.debug(
+      suppressed ? '[analytics:suppressed-gpc]' : '[analytics]',
+      eventName,
+      payload,
+    );
   }
 
+  if (suppressed) return;
+
   if (typeof window.gtag === 'function') {
-    window.gtag('event', eventName, payload);
+    window.gtag('event', eventName, debug ? { ...payload, debug_mode: true } : payload);
   }
 
   if (

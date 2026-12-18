@@ -16,7 +16,7 @@ Astro 7, Tailwind CSS v4 और GitHub Pages (`withastro/action@v6`) पर आ�
 Site traffic, reading funnel, and interaction telemetry are handled by [`src/lib/analytics.ts`](src/lib/analytics.ts) and loaded conditionally in [`src/layouts/BaseLayout.astro`](src/layouts/BaseLayout.astro).
 
 - **PII sanitization**: Personalization query parameters (`?to=`, `?guest=`, `?name=`) are stripped before sending `page_location` / `page_path` to external providers; only boolean `is_personalized` and `personalization_param` metadata are recorded.
-- **Privacy signals**: Honors `navigator.globalPrivacyControl` and `navigator.doNotTrack === '1'` before injecting third-party scripts or sending events.
+- **Privacy signals**: Honors `navigator.globalPrivacyControl` before injecting third-party scripts or sending events.
 - **Providers supported**:
   - **Google Analytics 4**: Set `PUBLIC_GA_MEASUREMENT_ID` (e.g. `G-XXXXXXXXXX`)
   - **Umami**: Set `PUBLIC_UMAMI_WEBSITE_ID` (and optional `PUBLIC_UMAMI_SCRIPT_URL`)
