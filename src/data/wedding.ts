@@ -203,7 +203,7 @@ export const weddingData = {
     {
       id: 'vishesh-prarthi',
       title: 'विशेष प्रार्थी',
-      subtitle: 'स्नेह निवेदनकर्ता',
+      subtitle: 'आत्मीय स्वजन एवं भाणेज',
       members: [
         'श्री लालुरामजी आसदेव',
         'श्री पोकररामजी आसदेव',
@@ -222,7 +222,7 @@ export const weddingData = {
     {
       id: 'darshanabhilashi',
       title: 'दर्शनाभिलाषी',
-      subtitle: 'समस्त कुलरिया परिवार व स्वजन',
+      subtitle: 'स्वागतोत्सुक कुलरिया परिवार',
       members: [
         'ऊमाराम',
         'राणाराम',
@@ -239,7 +239,7 @@ export const weddingData = {
     {
       id: 'vinit',
       title: 'विनीत',
-      subtitle: 'समस्त कुलरिया परिवार',
+      subtitle: 'विनम्र निवेदक · समस्त कुलरिया परिवार',
       members: [
         'अमुराम',
         'डुंगरराम',
