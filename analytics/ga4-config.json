@@ -61,7 +61,7 @@
     {
       "parameterName": "branch_id",
       "displayName": "Family Branch ID",
-      "description": "Family directory card viewed by guest (nanihal, bhuada, jawai, vinit, darshanabhilashi, bal_manuhar)",
+      "description": "Family directory card viewed by guest (nanihal, bhuada, jawai, vishesh-prarthi, darshanabhilashi, vinit, bal_manuhar)",
       "scope": "EVENT"
     },
     {

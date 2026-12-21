@@ -4,7 +4,14 @@ import RoyalProcession from "./RoyalProcession.astro";
 
 // Authentic cultural sequence with consistent full-width cards so no card has
 // uneven neighbor whitespace and every name fits cleanly without cramped wrapping.
-const branchOrder = ["nanihal", "bhuada", "jawai", "vinit", "darshanabhilashi"];
+const branchOrder = [
+  "nanihal",
+  "bhuada",
+  "jawai",
+  "vishesh-prarthi",
+  "darshanabhilashi",
+  "vinit",
+];
 const orderedBranches: FamilyBranch[] = branchOrder
   .map((id) => weddingData.familyBranches.find((b) => b.id === id))
   .filter((b): b is FamilyBranch => Boolean(b));
@@ -14,9 +21,11 @@ const orderedBranches: FamilyBranch[] = branchOrder
   <!-- पारिवारिक शाखाएँ: एकसमान चौड़ाई व सुव्यवस्थित क्रम -->
   <div class="space-y-4 sm:space-y-5">
     {orderedBranches.map((branch) => {
-      const usesPreviousLayout = ["bhuada", "jawai", "vinit"].includes(
-        branch.id,
-      );
+      const usesPreviousLayout = [
+        "bhuada",
+        "jawai",
+        "vishesh-prarthi",
+      ].includes(branch.id);
       const previousListGridClass =
         branch.id === "bhuada"
           ? "grid-cols-1 sm:grid-cols-2"
