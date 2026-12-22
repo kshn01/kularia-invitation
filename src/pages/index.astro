@@ -82,12 +82,14 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
             {weddingData.auspicious.om}
           </p>
 
-          <div class="w-full space-y-0.5 text-center">
+          <div class="w-full space-y-0.5 text-center min-w-0">
             <p
               id="hero-guest-badge"
-              class="text-xs min-[390px]:text-sm sm:text-base text-ink-muted font-medium break-words text-center"
+              class="guest-marquee-badge w-full overflow-hidden py-0.5 text-xs min-[390px]:text-sm sm:text-base text-ink-muted font-medium leading-relaxed whitespace-nowrap text-center"
             >
-              आप सपरिवार सादर आमंत्रित हैं
+              <span id="hero-guest-track" class="guest-marquee-track inline-block whitespace-nowrap">
+                <span class="guest-marquee-item inline-block">आप सपरिवार सादर आमंत्रित हैं</span>
+              </span>
             </p>
             <p class="text-xs min-[390px]:text-sm sm:text-base font-bold text-brass-muted text-center">
               {weddingData.auspicious.headerTitle}
@@ -507,16 +509,61 @@ import dulhanPortrait from "../assets/dulhan-marwari.jpg";
 
   function initGuestPersonalization() {
     const guestEl = document.getElementById("hero-guest-badge");
-    if (!guestEl) return;
+    const trackEl = document.getElementById("hero-guest-track");
+    const primaryEl = trackEl?.querySelector<HTMLElement>(".guest-marquee-item");
+    if (!guestEl || !trackEl || !primaryEl) return;
+
     const params = new URLSearchParams(window.location.search);
     const rawGuest =
       params.get("to") || params.get("guest") || params.get("name");
     if (rawGuest) {
       const cleanName = rawGuest.replace(/[_+]+/g, " ").trim();
       if (cleanName) {
-        guestEl.textContent = `आदरणीय ${cleanName} — आप सपरिवार सादर आमंत्रित हैं`;
+        const nameSpan = document.createElement("span");
+        nameSpan.className =
+          "underline decoration-sindoor/85 decoration-[1.5px] underline-offset-4";
+        nameSpan.textContent = cleanName;
+
+        primaryEl.replaceChildren(
+          document.createTextNode("आदरणीय "),
+          nameSpan,
+          document.createTextNode(" — आप सपरिवार सादर आमंत्रित हैं"),
+        );
       }
     }
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const syncOverflowMarquee = () => {
+      trackEl.querySelector("[data-marquee-clone]")?.remove();
+      guestEl.classList.remove("is-sliding", "overflow-x-auto");
+      trackEl.style.removeProperty("--marquee-duration");
+
+      if (trackEl.scrollWidth <= guestEl.clientWidth + 2) return;
+
+      if (reducedMotion.matches) {
+        guestEl.classList.add("overflow-x-auto");
+        return;
+      }
+
+      const clone = primaryEl.cloneNode(true) as HTMLElement;
+      clone.setAttribute("aria-hidden", "true");
+      clone.setAttribute("data-marquee-clone", "true");
+      trackEl.appendChild(clone);
+      guestEl.classList.add("is-sliding");
+
+      const durationSec = Math.max(8, Math.round(trackEl.scrollWidth / 42));
+      trackEl.style.setProperty("--marquee-duration", `${durationSec}s`);
+    };
+
+    syncOverflowMarquee();
+    document.fonts?.ready?.then(syncOverflowMarquee);
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(syncOverflowMarquee).observe(guestEl);
+    } else {
+      window.addEventListener("resize", syncOverflowMarquee, { passive: true });
+    }
+    reducedMotion.addEventListener("change", syncOverflowMarquee);
   }
 
   initGuestPersonalization();
