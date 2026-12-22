@@ -1,7 +1,4 @@
 ---
-import { Image } from "astro:assets";
-import vinayakAlbumCover from "../assets/vinayak-album-cover.jpg";
-
 interface Props {
   src: string;
   title?: string;
@@ -71,26 +68,13 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
         />
       </svg>
 
-      <!-- Raised metallic brass bezel framing the spinning disc -->
+      <!-- Raised metallic brass bezel framing the spinning vinyl disc -->
       <span class="cd-bezel relative block w-full h-full rounded-full p-[2px]" aria-hidden="true">
-        <!-- Rotating CD disc with album banner artwork -->
+        <!-- Rotating vinyl disc with subtle grooves (no album photo) -->
         <span
-          class="cd-disc relative block w-full h-full rounded-full overflow-hidden bg-ink"
+          class="cd-disc relative block w-full h-full rounded-full overflow-hidden"
         >
-          <Image
-            id="music-cd-artwork"
-            src={vinayakAlbumCover}
-            alt="गढ़ रणत भंवर सु आवो विनायक एल्बम कवर"
-            format="webp"
-            widths={[112, 144]}
-            sizes="56px"
-            quality={75}
-            loading="eager"
-            decoding="async"
-            class="w-full h-full object-cover object-center select-none pointer-events-none"
-          />
-
-          <!-- Optical CD sheen, specular catchlight & inner recess shadow -->
+          <!-- Optical disc sheen, specular catchlight & inner recess shadow -->
           <span class="cd-sheen pointer-events-none absolute inset-0 rounded-full"></span>
         </span>
       </span>
@@ -188,6 +172,15 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
   }
 
   .cd-disc {
+    background:
+      repeating-radial-gradient(
+        circle at center,
+        rgba(230, 184, 92, 0.1) 0px,
+        rgba(230, 184, 92, 0.1) 1px,
+        transparent 1px,
+        transparent 3.5px
+      ),
+      radial-gradient(circle at center, #5E1D1A 0%, #361913 55%, #22110C 100%);
     animation: cd-disc-spin 7s linear infinite;
     animation-play-state: paused;
     box-shadow: inset 0 2px 5px rgba(24, 12, 6, 0.45);
@@ -335,9 +328,6 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
     ) as SVGCircleElement | null;
     const statusText = document.getElementById("music-player-status");
     const srStatus = document.getElementById("music-sr-status");
-    const artworkImg = document.getElementById(
-      "music-cd-artwork",
-    ) as HTMLImageElement | null;
 
     if (!player || !audio || !toggleBtn || !playIcon || !pauseIcon) return;
 
@@ -357,12 +347,10 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
 
     const syncMediaSessionMetadata = () => {
       if (!("mediaSession" in navigator)) return;
-      const artworkSrc = artworkImg?.currentSrc || artworkImg?.src;
       navigator.mediaSession.metadata = new MediaMetadata({
         title: trackTitle,
         artist: trackArtist,
         album: "कमलेश संग केसर — शुभ विवाह निमंत्रण",
-        artwork: artworkSrc ? [{ src: artworkSrc, type: "image/webp" }] : [],
       });
     };
 
@@ -555,7 +543,6 @@ const ringCircumference = Number((2 * Math.PI * ringRadius).toFixed(2));
 
     if ("mediaSession" in navigator) {
       syncMediaSessionMetadata();
-      artworkImg?.addEventListener("load", syncMediaSessionMetadata, { once: true });
       navigator.mediaSession.setActionHandler("play", () => {
         void startPlayback("media_session");
       });
