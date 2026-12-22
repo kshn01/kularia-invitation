@@ -495,12 +495,6 @@
     gap: 0.625rem;
   }
 
-  #hero-swipe-cue {
-    position: static;
-    padding-top: 0.25rem;
-    padding-bottom: 1rem;
-  }
-
   .hero-section {
     min-height: auto !important;
     padding-block: 0.75rem;
@@ -674,22 +668,6 @@
   }
 }
 
-.swipe-up-arrow {
-  animation: swipe-up-glide 1.5s ease-in-out infinite;
-  will-change: transform;
-}
-
-@keyframes swipe-up-glide {
-  0%,
-  100% {
-    transform: translate3d(0, 2.5px, 0);
-  }
-
-  50% {
-    transform: translate3d(0, -3px, 0);
-  }
-}
-
 .pushp-node {
   position: fixed;
   top: 0;
@@ -710,7 +688,6 @@
   .pushp-tap-btn::after,
   .pushp-tap-hand,
   .pushp-tap-ring,
-  .swipe-up-arrow,
   .sarni-timeline-item--main .sarni-timeline-dot::after,
   .scroll-cue-chevron {
     animation: none !important;

@@ -81,9 +81,6 @@ export interface AnalyticsEventMap {
     target_section: string;
     source: 'navbar' | 'skip_link';
   };
-  hero_scroll_cue: {
-    trigger: 'click' | 'swipe';
-  };
   hero_crest_tap: {
     reduced_motion_pref: string;
     tap_count: number;

@@ -1,0 +1,316 @@
+---
+/**
+ * Instagram Reels-style first-launch dark overlay instructing guests to swipe/scroll up
+ * to read the full wedding invitation below the hero fold.
+ */
+---
+
+<div
+  id="launch-scroll-overlay"
+  hidden
+  role="dialog"
+  aria-label="ऊपर सरकाएँ"
+  class="launch-scroll-overlay fixed inset-0 z-[60] flex items-center justify-center select-none pointer-events-none"
+>
+  <div class="relative w-28 h-72 flex items-center justify-center" aria-hidden="true">
+    <!-- Backward fading vertical swipe trail -->
+    <span class="swipe-trail"></span>
+
+    <!-- Soft fingertip contact halo -->
+    <span class="swipe-glow"></span>
+
+    <!-- Tilted pointing hand / finger icon -->
+    <svg
+      viewBox="0 0 48 48"
+      class="swipe-finger w-14 h-14 text-white drop-shadow-[0_6px_16px_rgba(0,0,0,0.65)]"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path
+        d="M19 23V11a3 3 0 0 1 6 0v10a2.8 2.8 0 0 1 5.5.4v1.2a2.8 2.8 0 0 1 5 .8v1.5a2.7 2.7 0 0 1 4.5 1.8v6.3c0 5.5-4.3 9.8-10 9.8h-4.2c-3.4 0-6.5-1.6-8.4-4.3l-4.8-6.8a2.7 2.7 0 0 1 4.2-3.4l2.2 2.4Z"
+        fill="rgba(255, 255, 255, 0.18)"
+      />
+    </svg>
+  </div>
+</div>
+
+<style>
+  .launch-scroll-overlay {
+    background: rgba(0, 0, 0, 0.72);
+    opacity: 0;
+    transition: opacity 260ms ease-out;
+  }
+
+  .launch-scroll-overlay.is-visible {
+    opacity: 1;
+  }
+
+  .swipe-trail {
+    position: absolute;
+    left: 50%;
+    bottom: 80px;
+    width: 6px;
+    height: 164px;
+    border-radius: 9999px;
+    transform-origin: 50% 100%;
+    background: linear-gradient(
+      to top,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.24) 45%,
+      rgba(255, 255, 255, 0.85) 100%
+    );
+    animation: swipe-trail-rise 2.15s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    will-change: transform, opacity;
+  }
+
+  .swipe-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 26px;
+    height: 26px;
+    margin-left: -13px;
+    margin-top: -30px;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.65) 0%,
+      rgba(255, 255, 255, 0) 72%
+    );
+    animation: swipe-glow-move 2.15s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    will-change: transform, opacity;
+  }
+
+  .swipe-finger {
+    position: relative;
+    z-index: 1;
+    animation: swipe-finger-move 2.15s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    will-change: transform, opacity;
+  }
+
+  @keyframes swipe-finger-move {
+    0% {
+      transform: translate3d(4px, 74px, 0) rotate(-12deg) scale(0.96);
+      opacity: 0;
+    }
+
+    14% {
+      transform: translate3d(4px, 82px, 0) rotate(-12deg) scale(0.9);
+      opacity: 1;
+    }
+
+    68% {
+      transform: translate3d(4px, -82px, 0) rotate(-8deg) scale(0.96);
+      opacity: 1;
+    }
+
+    86%,
+    100% {
+      transform: translate3d(4px, -96px, 0) rotate(-8deg) scale(1.02);
+      opacity: 0;
+    }
+  }
+
+  @keyframes swipe-glow-move {
+    0% {
+      transform: translate3d(0, 74px, 0) scale(0.6);
+      opacity: 0;
+    }
+
+    14% {
+      transform: translate3d(0, 82px, 0) scale(1);
+      opacity: 0.9;
+    }
+
+    68% {
+      transform: translate3d(0, -82px, 0) scale(0.95);
+      opacity: 0.85;
+    }
+
+    86%,
+    100% {
+      transform: translate3d(0, -96px, 0) scale(1.25);
+      opacity: 0;
+    }
+  }
+
+  @keyframes swipe-trail-rise {
+    0%,
+    12% {
+      transform: translateX(-50%) scaleY(0.05);
+      opacity: 0;
+    }
+
+    24% {
+      opacity: 0.95;
+    }
+
+    68% {
+      transform: translateX(-50%) scaleY(1);
+      opacity: 0.95;
+    }
+
+    86%,
+    100% {
+      transform: translateX(-50%) translateY(-18px) scaleY(0.75);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .launch-scroll-overlay {
+      transition: none;
+    }
+
+    .swipe-finger,
+    .swipe-glow,
+    .swipe-trail {
+      animation: none !important;
+      will-change: auto;
+    }
+
+    .swipe-trail {
+      transform: translateX(-50%) scaleY(1);
+      opacity: 0.7;
+    }
+  }
+
+  @media print {
+    .launch-scroll-overlay {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  function initLaunchScrollOverlay() {
+    const overlay = document.getElementById("launch-scroll-overlay");
+    if (!overlay) return;
+
+    const storageKey = "kankotri_scroll_hint_seen_at";
+    const cooldownMs = 24 * 60 * 60 * 1000; // 24-hour cooldown
+
+    try {
+      window.sessionStorage.removeItem("kankotri_scroll_hint_seen");
+      const rawSeenAt = window.localStorage.getItem(storageKey);
+      if (rawSeenAt !== null) {
+        const seenAt = Number(rawSeenAt);
+        if (Number.isFinite(seenAt) && Date.now() - seenAt < cooldownMs) {
+          return;
+        }
+        window.localStorage.removeItem(storageKey);
+      }
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+
+    // Do not cover deep-linked sections or already-scrolled reloads
+    if (window.scrollY > 40 || (window.location.hash && window.location.hash !== "#top")) {
+      return;
+    }
+
+    let dismissed = false;
+    let shown = false;
+    let showTimer: number | undefined;
+    let touchStartY = 0;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const dismiss = () => {
+      if (dismissed) return;
+      dismissed = true;
+
+      if (showTimer !== undefined) {
+        window.clearTimeout(showTimer);
+        showTimer = undefined;
+      }
+
+      window.removeEventListener("scroll", onWindowScroll);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKeyDown);
+
+      try {
+        window.localStorage.setItem(storageKey, String(Date.now()));
+      } catch {
+        // Ignore storage failures
+      }
+
+      if (!shown) return;
+
+      overlay.classList.remove("is-visible");
+
+      window.setTimeout(
+        () => {
+          overlay.hidden = true;
+        },
+        reducedMotion ? 0 : 280,
+      );
+    };
+
+    const onWindowScroll = () => {
+      if (window.scrollY > 12) {
+        dismiss();
+      }
+    };
+
+    const onWheel = (event: WheelEvent) => {
+      if (event.deltaY > 4) {
+        dismiss();
+      }
+    };
+
+    const onTouchStart = (event: TouchEvent) => {
+      if (event.touches.length > 0) {
+        touchStartY = event.touches[0].clientY;
+      }
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      if (event.touches.length > 0) {
+        const deltaY = touchStartY - event.touches[0].clientY;
+        if (deltaY > 16) {
+          dismiss();
+        }
+      }
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (
+        event.key === "Escape" ||
+        event.key === "ArrowDown" ||
+        event.key === "PageDown" ||
+        event.key === " "
+      ) {
+        dismiss();
+      }
+    };
+
+    window.addEventListener("scroll", onWindowScroll, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("keydown", onKeyDown);
+
+    // Wait 2s before showing so natural scrollers aren't interrupted
+    showTimer = window.setTimeout(() => {
+      if (dismissed || window.scrollY > 12) {
+        dismiss();
+        return;
+      }
+      shown = true;
+      overlay.hidden = false;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (!dismissed) overlay.classList.add("is-visible");
+        });
+      });
+    }, 2000);
+  }
+
+  initLaunchScrollOverlay();
+</script>
